@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Food</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin_dashboard.css') }}">
+
+    <style>
+
+        body {
+            background: #f4f7fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .form-card {
+            max-width: 850px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-card h1 {
+            margin-bottom: 25px;
+            color: #111827;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #374151;
+        }
+
+        .form-group input[type="text"], 
+.form-group input[type="number"],
+.form-group select { 
+    width: 100%; 
+    padding: 12px; 
+    border: 1px solid #d1d5db; 
+    border-radius: 8px; 
+    outline: none; 
+    background: white;
+}
+
+        .form-group input:focus,
+.form-group select:focus { 
+    border-color: #2563eb; 
+}
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .checkbox-section {
+            margin-top: 10px;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: normal !important;
+        }
+
+        .checkbox-item input {
+            width: auto;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .save-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .cancel-btn {
+            background: #6b7280;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+
+            .main {
+                margin-left: 0;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .checkbox-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+{% include 'components/admin_sidebar.html' %}
+
+
+<div class="main">
+
+    <div class="form-card">
+
+        <h1>Add Food</h1>
+
+        <form method="POST" action="{{ url_for('admin_add_food') }}">
+
+            <div class="form-grid">
+
+                <!-- FOOD NAME -->
+
+                <div class="form-group full">
+
+                    <label>Food Name</label>
+
+                    <input
+                        type="text"
+                        name="meal_name"
+                        placeholder="Enter food name"
+                        required>
+
+                </div>
+
+
+                <!-- INGREDIENTS -->
+
+                <div class="form-group">
+
+                    <label>
+                        Number of Ingredients
+                    </label>
+
+                    <input
+                        type="number"
+                        name="num_ingredients"
+                        min="0"
+                        value="0">
+
+                </div>
+
+
+                <!-- PREP TIME -->
+
+                <div class="form-group">
+
+                    <label>
+                        Preparation Time (minutes)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="prep_time"
+                        min="0"
+                        value="0">
+
+                </div>
+
+
+                <!-- CALORIES -->
+
+                <div class="form-group">
+
+                    <label>Calories</label>
+
+                    <input
+                        type="number"
+                        step="0.01"
+                        name="calories"
+                        min="0"
+                        value="0">
+
+                </div>
+
+
+                <!-- PROTEIN -->
+
+                <div class="form-group">
+
+                    <label>Protein (g)</label>
+
+                    <input
+                        type="number"
+                        step="0.01"
+                        name="protein"
+                        min="0"
+                        value="0">
+
+                </div>
+
+
+                <!-- FAT -->
+
+                <div class="form-group">
+
+                    <label>Fat (g)</label>
+
+                    <input
+                        type="number"
+                        step="0.01"
+                        name="fat"
+                        min="0"
+                        value="0">
+
+                </div>
+
+
+                <!-- CARBS -->
+
+                <div class="form-group">
+
+                    <label>Carbs (g)</label>
+
+                    <input
+                        type="number"
+                        step="0.01"
+                        name="carbs"
+                        min="0"
+                        value="0">
+
+                </div>
+<!-- CUISINE -->
+
+<div class="form-group">
+
+    <label>Cuisine</label>
+
+    <select name="cuisine" required>
+        <option value="">Select Cuisine</option>
+        <option value="Indian">Indian</option>
+        <option value="Chinese">Chinese</option>
+        <option value="Mexican">Mexican</option>
+        <option value="Mediterranean">Mediterranean</option>
+    </select>
+
+</div>
+<!-- FOOD CATEGORY -->
+
+<div class="form-group">
+
+    <label>Food Category</label>
+
+    <select name="food_category">
+
+        <option value="">Select Food Category</option>
+
+        <option value="Breakfast">Breakfast</option>
+
+        <option value="Seafood">Seafood</option>
+
+        <option value="Poultry">Poultry</option>
+
+    </select>
+
+</div>
+
+                <!-- DIET OPTIONS -->
+
+                <div class="form-group full">
+
+                    <label>
+                        Food Options
+                    </label>
+
+                    <div class="checkbox-grid">
+
+                        <label class="checkbox-item">
+
+                            <input
+                                type="checkbox"
+                                name="vegan">
+
+                            Vegan
+
+                        </label>
+
+
+                        <label class="checkbox-item">
+
+                            <input
+                                type="checkbox"
+                                name="vegetarian">
+
+                            Vegetarian
+
+                        </label>
+
+
+                        <label class="checkbox-item">
+
+                            <input
+                                type="checkbox"
+                                name="keto">
+
+                            Keto
+
+                        </label>
+
+
+                        <label class="checkbox-item">
+
+                            <input
+                                type="checkbox"
+                                name="paleo">
+
+                            Paleo
+
+                        </label>
+
+
+                        <label class="checkbox-item">
+
+                            <input
+                                type="checkbox"
+                                name="gluten_free">
+
+                            Gluten Free
+
+                        </label>
+
+
+                        <label class="checkbox-item">
+
+                            <input
+                                type="checkbox"
+                                name="is_healthy">
+
+                            Healthy
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+<h1>Add Food</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+        {% for category, message in messages %}
+
+            <div class="alert {{ category }}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+{% endwith %}
+            <div class="buttons">
+<button type="submit" class="save-btn">
+    Add Food
+</button>
+
+
+                <a href="{{ url_for('manage_foods') }}" class="cancel-btn">
+    Cancel
+</a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>

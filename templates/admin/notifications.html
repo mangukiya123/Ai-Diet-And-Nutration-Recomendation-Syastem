@@ -1,0 +1,79 @@
+
+<link rel="stylesheet" href="{{ url_for('static', filename='admin_dashboard.css') }}">
+{% include 'components/admin_sidebar.html' %}
+<div class="main">
+<!DOCTYPE html>
+<html>
+<head>
+<title>Notifications</title>
+<style>
+body{background:#f4f7fb;font-family:Arial;padding:30px;}
+.card{
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+table{
+width:100%;
+border-collapse:collapse;
+}
+th{
+background:#2563eb;
+color:white;
+padding:14px;
+}
+td{
+padding:12px;
+border-bottom:1px solid #ddd;
+text-align:center;
+}
+.delete{
+background:#dc2626;
+padding:7px 12px;
+color:white;
+text-decoration:none;
+border-radius:5px;
+}
+</style>
+</head>
+<body>
+
+<h1>Notifications</h1>
+
+<div class="card">
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Message</th>
+<th>Date</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>New Diet Plan</td>
+<td>Your diet plan is ready</td>
+<td>23-06-2026</td>
+<td>Sent</td>
+<td>
+<a href="#" class="delete">Delete</a>
+</td>
+</tr>
+
+</table>
+
+</div>
+
+</body>
+</html>
+</div>
+
+
+
+
+

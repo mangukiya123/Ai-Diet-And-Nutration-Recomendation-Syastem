@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plan Reviews | AI Diet Admin</title>
+
+    <!-- Admin Dashboard CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='admin_dashboard.css') }}"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+    >
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+
+        body {
+            background: #f4f7fb;
+        }
+
+
+        /* =========================
+           MAIN CONTENT
+        ========================= */
+
+        .reviews-main {
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+
+        .page-header-left h1 {
+            color: #111827;
+            font-size: 30px;
+            margin-bottom: 7px;
+        }
+
+
+        .page-header-left p {
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+
+        /* =========================
+           STAT CARDS
+        ========================= */
+
+        .stats-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+
+        .stats-card {
+            background: white;
+            width: 230px;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+        }
+
+
+        .stats-card h3 {
+            font-size: 15px;
+            color: #6b7280;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+
+        .stats-card p {
+            font-size: 30px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+
+        /* =========================
+           SEARCH SECTION
+        ========================= */
+
+        .search-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+            margin-bottom: 20px;
+        }
+
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+
+        .search-container select {
+            width: 220px;
+            height: 45px;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+            color: #374151;
+        }
+
+
+        .search-container input {
+            width: 350px;
+            height: 45px;
+            padding: 10px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+
+        .search-container input:focus,
+        .search-container select:focus {
+            border-color: #2563eb;
+        }
+
+
+        .search-btn {
+            height: 45px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+
+        .search-btn:hover {
+            background: #1d4ed8;
+        }
+
+
+        /* =========================
+           TABLE CARD
+        ========================= */
+
+        .table-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+            overflow-x: auto;
+        }
+
+
+        table {
+            width: 100%;
+            min-width: 1200px;
+            border-collapse: collapse;
+        }
+
+
+        th {
+            background: #2563eb;
+            color: white;
+            padding: 14px 12px;
+            font-size: 14px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+
+        td {
+            padding: 14px 12px;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+            color: #374151;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+
+        /* =========================
+           USER
+        ========================= */
+
+        .user-name {
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+
+
+        .user-email {
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+
+        /* =========================
+           RATING
+        ========================= */
+
+        .rating {
+            color: #f59e0b;
+            font-size: 18px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+
+        .rating-number {
+            display: block;
+            margin-top: 4px;
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+
+        /* =========================
+           REVIEW MESSAGE
+        ========================= */
+
+        .review-message {
+            max-width: 260px;
+            margin: auto;
+            text-align: left;
+            line-height: 1.5;
+            color: #374151;
+        }
+
+
+        /* =========================
+           STATUS
+        ========================= */
+
+        .status {
+            display: inline-block;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+
+        .status.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+
+        .status.approved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+
+        .status.rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+
+        /* =========================
+           ACTION BUTTONS
+        ========================= */
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+
+        .action-buttons form {
+            margin: 0;
+        }
+
+
+        .action-btn {
+            border: none;
+            padding: 7px 11px;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+
+        .pending-btn {
+            background: #f59e0b;
+        }
+
+
+        .pending-btn:hover {
+            background: #d97706;
+        }
+
+
+        .approve-btn {
+            background: #16a34a;
+        }
+
+
+        .approve-btn:hover {
+            background: #15803d;
+        }
+
+
+        .reject-btn {
+            background: #dc2626;
+        }
+
+
+        .reject-btn:hover {
+            background: #b91c1c;
+        }
+
+
+        /* =========================
+           EMPTY STATE
+        ========================= */
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6b7280;
+        }
+
+
+        .empty-state i {
+            font-size: 45px;
+            margin-bottom: 15px;
+            color: #9ca3af;
+        }
+
+
+        .empty-state h3 {
+            color: #374151;
+            margin-bottom: 7px;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .reviews-main {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px;
+            }
+
+            .search-container input {
+                width: 100%;
+            }
+
+            .search-container select {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         ADMIN SIDEBAR
+    ========================= -->
+
+    {% include 'components/admin_sidebar.html' %}
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================= -->
+
+    <div class="reviews-main">
+
+
+        <!-- =========================
+             PAGE HEADER
+        ========================= -->
+
+        <div class="page-header">
+
+            <div class="page-header-left">
+
+                <h1>
+                    <i class="fa-solid fa-comments"></i>
+                    Plan Reviews
+                </h1>
+
+                <p>
+                    View and manage user feedback and diet plan reviews.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             STATISTICS
+        ========================= -->
+
+        <div class="stats-container">
+
+            <div class="stats-card">
+
+                <h3>
+                    <i class="fa-solid fa-comments"></i>
+                    Total Reviews
+                </h3>
+
+                <p>
+                    {{ reviews|length }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             SEARCH
+        ========================= -->
+
+        <div class="search-card">
+
+            <form
+                method="GET"
+                action="{{ url_for('admin_plan_reviews') }}"
+                class="search-container"
+            >
+
+
+                <select name="status">
+
+                    <option
+                        value="all"
+                        {% if request.args.get('status', 'all') == 'all' %}
+                            selected
+                        {% endif %}
+                    >
+                        All Reviews
+                    </option>
+
+
+                    <option
+                        value="pending"
+                        {% if request.args.get('status') == 'pending' %}
+                            selected
+                        {% endif %}
+                    >
+                        Pending
+                    </option>
+
+
+                    <option
+                        value="approved"
+                        {% if request.args.get('status') == 'approved' %}
+                            selected
+                        {% endif %}
+                    >
+                        Approved
+                    </option>
+
+
+                    <option
+                        value="rejected"
+                        {% if request.args.get('status') == 'rejected' %}
+                            selected
+                        {% endif %}
+                    >
+                        Rejected
+                    </option>
+
+                </select>
+
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search user or review..."
+                    value="{{ request.args.get('search', '') }}"
+                >
+
+
+                <button
+                    type="submit"
+                    class="search-btn"
+                >
+
+                    <i class="fa-solid fa-search"></i>
+                    Search
+
+                </button>
+
+
+            </form>
+
+        </div>
+
+
+        <!-- =========================
+             REVIEW TABLE
+        ========================= -->
+
+        <div class="table-card">
+
+
+            {% if reviews %}
+
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>User</th>
+
+                        <th>Rating</th>
+
+                        <th>Goal</th>
+
+                        <th>Diet</th>
+
+                        <th>Cuisine</th>
+
+                        <th>Review</th>
+
+                        <th>Status</th>
+
+                        <th>Submitted</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                {% for review in reviews %}
+
+
+                    <tr>
+
+
+                        <!-- ID -->
+
+                        <td>
+                            #{{ review[0] }}
+                        </td>
+
+
+                        <!-- USER -->
+
+                        <td>
+
+                            <div class="user-name">
+
+                                {{ review[2] or 'User' }}
+
+                            </div>
+
+                            <div class="user-email">
+
+                                {{ review[3] or 'No email available' }}
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- RATING -->
+
+                        <td>
+
+                            <div class="rating">
+
+                                {% for i in range(1, 6) %}
+
+                                    {% if i <= review[7] %}
+                                        ★
+                                    {% else %}
+                                        ☆
+                                    {% endif %}
+
+                                {% endfor %}
+
+                            </div>
+
+                            <span class="rating-number">
+
+                                {{ review[7] }}/5
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- GOAL -->
+
+                        <td>
+
+                            {{ review[4] or '-' }}
+
+                        </td>
+
+
+                        <!-- DIET -->
+
+                        <td>
+
+                            {{ review[5] or '-' }}
+
+                        </td>
+
+
+                        <!-- CUISINE -->
+
+                        <td>
+
+                            {{ review[6] or '-' }}
+
+                        </td>
+
+
+                        <!-- REVIEW -->
+
+                        <td>
+
+                            <div class="review-message">
+
+                                {{ review[12] or 'No review message' }}
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+                            <span
+                                class="status {{ review[13] or 'pending' }}"
+                            >
+
+                                {{ (review[13] or 'pending')|capitalize }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- DATE -->
+
+                        <td>
+
+                            {{ review[14] }}
+
+                        </td>
+
+
+                        <!-- ACTION -->
+
+                        <td>
+
+                            <div class="action-buttons">
+
+
+                                <!-- PENDING -->
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for(
+                                        'admin_update_review_status',
+                                        review_id=review[0]
+                                    ) }}"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="status"
+                                        value="pending"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="action-btn pending-btn"
+                                        title="Set Pending"
+                                    >
+
+                                        <i class="fa-solid fa-clock"></i>
+
+                                    </button>
+
+                                </form>
+
+
+                                <!-- APPROVED -->
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for(
+                                        'admin_update_review_status',
+                                        review_id=review[0]
+                                    ) }}"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="status"
+                                        value="approved"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="action-btn approve-btn"
+                                        title="Approve Review"
+                                    >
+
+                                        <i class="fa-solid fa-check"></i>
+
+                                    </button>
+
+                                </form>
+
+
+                                <!-- REJECTED -->
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for(
+                                        'admin_update_review_status',
+                                        review_id=review[0]
+                                    ) }}"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="status"
+                                        value="rejected"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="action-btn reject-btn"
+                                        title="Reject Review"
+                                    >
+
+                                        <i class="fa-solid fa-xmark"></i>
+
+                                    </button>
+
+                                </form>
+
+
+                            </div>
+
+                        </td>
+
+
+                    </tr>
+
+
+                {% endfor %}
+
+
+                </tbody>
+
+            </table>
+
+
+            {% else %}
+
+
+                <div class="empty-state">
+
+                    <i class="fa-solid fa-comments"></i>
+
+                    <h3>
+                        No Reviews Found
+                    </h3>
+
+                    <p>
+                        There are currently no plan reviews to display.
+                    </p>
+
+                </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>

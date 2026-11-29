@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Meal Progress | AI Diet</title>
+
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+{% include 'components/sidebar.html' %}
+
+
+<div class="main">
+
+
+<style>
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.progress-container {
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding-bottom: 50px;
+
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.page-header {
+
+    margin-bottom: 20px;
+
+}
+
+.page-header h1 {
+
+    margin-bottom: 5px;
+
+}
+
+.page-header p {
+
+    color: #777;
+
+    margin: 0;
+
+}
+
+
+/* =========================================================
+   SUMMARY CARDS
+========================================================= */
+
+.summary-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.summary-card {
+
+    background: white;
+
+    border-radius: 15px;
+
+    padding: 18px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.07);
+
+}
+
+
+.summary-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    border-radius: 10px;
+
+    background: #dcfce7;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #16a34a;
+
+    margin-bottom: 10px;
+
+}
+
+
+.summary-label {
+
+    color: #777;
+
+    font-size: 13px;
+
+    margin-bottom: 5px;
+
+}
+
+
+.summary-value {
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+}
+
+
+.summary-small {
+
+    color: #888;
+
+    font-size: 12px;
+
+    margin-top: 4px;
+
+}
+
+
+/* =========================================================
+   TARGET CARD
+========================================================= */
+
+.targets-card {
+
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.07);
+
+}
+
+
+.targets-card h2 {
+
+    margin-bottom: 15px;
+
+    font-size: 18px;
+
+}
+
+
+.target-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 12px;
+
+}
+
+
+.target-item {
+
+    background: #f8fafc;
+
+    border-radius: 10px;
+
+    padding: 15px;
+
+    text-align: center;
+
+}
+
+
+.target-item span {
+
+    display: block;
+
+    color: #777;
+
+    font-size: 12px;
+
+    margin-bottom: 5px;
+
+}
+
+
+.target-item strong {
+
+    color: #16a34a;
+
+    font-size: 18px;
+
+}
+
+
+/* =========================================================
+   PROGRESS SUMMARY
+========================================================= */
+
+.progress-summary {
+
+    background: white;
+
+    padding: 22px;
+
+    border-radius: 15px;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.07);
+
+}
+
+
+.progress-circle-wrapper {
+
+    text-align: center;
+
+}
+
+
+.progress-circle {
+
+    width: 105px;
+
+    height: 105px;
+
+    border-radius: 50%;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-direction: column;
+
+    background:
+        #dcfce7;
+
+    border:
+        7px solid #86efac;
+
+}
+
+
+.progress-circle strong {
+
+    font-size: 22px;
+
+    color: #16a34a;
+
+}
+
+
+.progress-circle span {
+
+    font-size: 10px;
+
+    color: #555;
+
+}
+
+
+.progress-message {
+
+    text-align: center;
+
+    margin-top: 12px;
+
+}
+
+
+.progress-message h3 {
+
+    margin-bottom: 5px;
+
+}
+
+
+.progress-message p {
+
+    color: #777;
+
+    font-size: 13px;
+
+}
+
+
+/* =========================================================
+   VERIFICATION
+========================================================= */
+
+.verification-card {
+
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.07);
+
+}
+
+
+.verification-header {
+
+    margin-bottom: 18px;
+
+}
+
+
+.verification-header h2 {
+
+    margin-bottom: 5px;
+
+}
+
+
+.verification-header p {
+
+    color: #777;
+
+    font-size: 13px;
+
+}
+
+
+.question-card {
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    padding: 15px;
+
+    margin-bottom: 12px;
+
+}
+
+
+.question-number {
+
+    display: inline-block;
+
+    background: #dcfce7;
+
+    color: #16a34a;
+
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+
+}
+
+
+.question-text {
+
+    font-weight: 600;
+
+    font-size: 14px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.option {
+
+    display: block;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 9px;
+
+    padding: 11px;
+
+    margin-top: 7px;
+
+    cursor: pointer;
+
+    font-size: 13px;
+
+    transition: .2s;
+
+}
+
+
+.option:hover {
+
+    background: #f0fdf4;
+
+    border-color: #16a34a;
+
+}
+
+
+.option input {
+
+    margin-right: 7px;
+
+}
+
+
+.submit-button {
+
+    width: 100%;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #16a34a;
+
+    color: white;
+
+    padding: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    margin-top: 8px;
+
+}
+
+
+.submit-button:hover {
+
+    background: #15803d;
+
+}
+
+
+/* =========================================================
+   RESULT
+========================================================= */
+
+.result-card {
+
+    background: #f0fdf4;
+
+    border:
+        1px solid #bbf7d0;
+
+    padding: 18px;
+
+    border-radius: 12px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.result-card h3 {
+
+    color: #15803d;
+
+    margin-bottom: 8px;
+
+}
+
+
+.result-score {
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+    color: #16a34a;
+
+}
+
+
+/* =========================================================
+   CHART CARDS
+========================================================= */
+
+.chart-card {
+
+    background: white;
+
+    padding: 22px;
+
+    border-radius: 15px;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.07);
+
+}
+
+
+.chart-card h2 {
+
+    margin-bottom: 5px;
+
+    font-size: 18px;
+
+}
+
+
+.chart-card p {
+
+    color: #777;
+
+    font-size: 13px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.chart-container {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 300px;
+
+}
+
+
+/* =========================================================
+   TRACKING CARDS
+========================================================= */
+
+.tracking-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.tracking-card {
+
+    background: white;
+
+    padding: 18px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.07);
+
+}
+
+
+.tracking-card h3 {
+
+    font-size: 14px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.tracking-value {
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+}
+
+
+.tracking-description {
+
+    color: #888;
+
+    font-size: 12px;
+
+    margin-top: 5px;
+
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.empty-state {
+
+    text-align: center;
+
+    color: #888;
+
+    padding: 30px;
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .summary-grid,
+    .tracking-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .summary-grid,
+    .tracking-grid,
+    .target-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+</style>
+
+
+<div class="progress-container">
+
+
+    <!-- =====================================================
+         PAGE HEADER
+    ====================================================== -->
+
+    <div class="page-header">
+
+        <h1>
+            📊 Meal Progress
+        </h1>
+
+        <p>
+            Verify your daily meal plan and track your nutrition adherence.
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         TOP SUMMARY
+    ====================================================== -->
+
+    <div class="summary-grid">
+
+
+        <!-- HEALTH GOAL -->
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                <i class="fa-solid fa-bullseye"></i>
+            </div>
+
+            <div class="summary-label">
+                Health Goal
+            </div>
+
+            <div class="summary-value">
+                {{ goal }}
+            </div>
+
+        </div>
+
+
+        <!-- DIET -->
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+
+            <div class="summary-label">
+                Diet Preference
+            </div>
+
+            <div class="summary-value">
+                {{ diet }}
+            </div>
+
+        </div>
+
+
+        <!-- CALORIES -->
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                <i class="fa-solid fa-fire"></i>
+            </div>
+
+            <div class="summary-label">
+                Daily Calories
+            </div>
+
+            <div class="summary-value">
+                {{ daily_calories }} kcal
+            </div>
+
+        </div>
+
+
+        <!-- PROTEIN -->
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                <i class="fa-solid fa-dumbbell"></i>
+            </div>
+
+            <div class="summary-label">
+                Protein Target
+            </div>
+
+            <div class="summary-value">
+                {{ protein_target }} g
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =====================================================
+         DAILY TARGETS
+    ====================================================== -->
+
+    <div class="targets-card">
+
+        <h2>
+            🎯 Your Daily Targets
+        </h2>
+
+
+        <div class="target-grid">
+
+
+            <div class="target-item">
+
+                <span>
+                    Daily Calories
+                </span>
+
+                <strong>
+                    {{ daily_calories }} kcal
+                </strong>
+
+            </div>
+
+
+            <div class="target-item">
+
+                <span>
+                    Protein
+                </span>
+
+                <strong>
+                    {{ protein_target }} g
+                </strong>
+
+            </div>
+
+
+            <div class="target-item">
+
+                <span>
+                    BMI
+                </span>
+
+                <strong>
+                    {{ current_bmi }}
+                </strong>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         TRACKING SUMMARY
+    ====================================================== -->
+
+    <div class="tracking-grid">
+
+
+        <div class="tracking-card">
+
+            <h3>
+                ⚖️ Current Weight
+            </h3>
+
+            <div class="tracking-value">
+                {{ current_weight }} kg
+            </div>
+
+            <div class="tracking-description">
+
+                Starting:
+                {{ starting_weight }} kg
+
+            </div>
+
+        </div>
+
+
+        <div class="tracking-card">
+
+            <h3>
+                📉 Weight Change
+            </h3>
+
+            <div class="tracking-value">
+
+                {% if weight_change > 0 %}
+                    +{{ weight_change }} kg
+                {% else %}
+                    {{ weight_change }} kg
+                {% endif %}
+
+            </div>
+
+            <div class="tracking-description">
+                {{ weight_status }}
+            </div>
+
+        </div>
+
+
+        <div class="tracking-card">
+
+            <h3>
+                📊 BMI Change
+            </h3>
+
+            <div class="tracking-value">
+
+                {% if bmi_change > 0 %}
+                    +{{ bmi_change }}
+                {% else %}
+                    {{ bmi_change }}
+                {% endif %}
+
+            </div>
+
+            <div class="tracking-description">
+
+                Starting BMI:
+                {{ starting_bmi }}
+
+            </div>
+
+        </div>
+
+
+        <div class="tracking-card">
+
+            <h3>
+                📅 Days Tracked
+            </h3>
+
+            <div class="tracking-value">
+                {{ days_tracked }}
+            </div>
+
+            <div class="tracking-description">
+                Verified meal days
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =====================================================
+         ADHERENCE SUMMARY
+    ====================================================== -->
+
+    <div class="progress-summary">
+
+
+        <div class="progress-circle-wrapper">
+
+
+            <div class="progress-circle">
+
+                <strong>
+                    {{ average_adherence }}%
+                </strong>
+
+                <span>
+                    Adherence
+                </span>
+
+            </div>
+
+
+            <div class="progress-message">
+
+                {% if average_adherence >= 80 %}
+
+                    <h3 style="color:#16a34a;">
+                        🎉 Excellent Progress
+                    </h3>
+
+                    <p>
+                        You are following your meal plan consistently.
+                    </p>
+
+                {% elif average_adherence >= 60 %}
+
+                    <h3 style="color:#ca8a04;">
+                        👍 Good Progress
+                    </h3>
+
+                    <p>
+                        Keep improving your daily meal adherence.
+                    </p>
+
+                {% else %}
+
+                    <h3 style="color:#ef4444;">
+                        💪 Needs Improvement
+                    </h3>
+
+                    <p>
+                        Try to follow your assigned meal plan more consistently.
+                    </p>
+
+                {% endif %}
+
+
+                <p>
+
+                    Best adherence:
+                    <strong>
+                        {{ best_adherence }}%
+                    </strong>
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         LATEST VERIFICATION RESULT
+    ====================================================== -->
+
+   {% if today_verification %}
+
+<div class="result-card">
+
+    <h3>
+        ✅ Today's Meal Verification
+    </h3>
+
+    <div class="result-score">
+
+        {{ "%.0f"|format(today_verification[2]) }}%
+
+    </div>
+
+    <p>
+
+        You answered
+
+        <strong>
+            {{ today_verification[1] }}
+        </strong>
+
+        out of
+
+        <strong>
+            {{ today_verification[0] }}
+        </strong>
+
+        questions correctly.
+
+    </p>
+
+    <p style="color:#15803d; font-weight:600;">
+
+        Today's progress has been saved successfully.
+
+    </p>
+
+</div>
+
+{% endif %}
+
+
+    <!-- =====================================================
+         TODAY'S MEAL VERIFICATION
+         
+         This section works if the progress route passes
+         `questions`.
+    ====================================================== -->
+
+    {% if questions is defined and questions %}
+
+    <div class="verification-card">
+
+
+        <div class="verification-header">
+
+            <h2>
+                🧩 Today's Meal Verification
+            </h2>
+
+            <p>
+                Answer the questions based on your assigned meal plan.
+            </p>
+
+        </div>
+
+
+        <form
+            method="POST"
+            action="{{ url_for('meal_verification') }}"
+            autocomplete="off"
+        >
+
+
+            {% for question in questions %}
+
+            <div class="question-card">
+
+
+                <div class="question-number">
+
+                    Question {{ loop.index }}
+
+                </div>
+
+
+                <div class="question-text">
+
+                    {{ question.question }}
+
+                </div>
+
+
+                {% for option in question.options %}
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="{{ question.id }}"
+                        value="{{ option }}"
+                        required
+                    >
+
+                    {{ option }}
+
+                </label>
+
+                {% endfor %}
+
+
+            </div>
+
+            {% endfor %}
+
+
+            <button
+                type="submit"
+                class="submit-button"
+            >
+
+                ✓ Submit Meal Verification
+
+            </button>
+
+
+        </form>
+
+
+    </div>
+
+    {% else %}
+
+
+    <!-- =====================================================
+         NO QUESTIONS / VERIFY BUTTON
+    ====================================================== -->
+
+    <div class="verification-card">
+
+
+        <div class="verification-header">
+
+            <h2>
+                🧩 Today's Meal Verification
+            </h2>
+
+            <p>
+                Answer the questions based on your assigned meal plan.
+            </p>
+
+        </div>
+
+
+        <a
+            href="{{ url_for('meal_verification') }}"
+            style="
+                display:block;
+                text-align:center;
+                text-decoration:none;
+                background:#16a34a;
+                color:white;
+                padding:13px;
+                border-radius:9px;
+                font-weight:700;
+            "
+        >
+
+            ✓ Verify Today's Meals
+
+        </a>
+
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         MEAL ADHERENCE CHART
+    ====================================================== -->
+
+    <div class="chart-card">
+
+        <h2>
+            📝 Meal Adherence Progress
+        </h2>
+
+        <p>
+            Your daily meal verification score over time.
+        </p>
+
+
+        {% if verification_history %}
+
+        <div class="chart-container">
+
+            <canvas id="adherenceChart"></canvas>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            No meal verification data available yet.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =====================================================
+         WEIGHT CHART
+    ====================================================== -->
+
+    <div class="chart-card">
+
+        <h2>
+            ⚖️ Weight Progress
+        </h2>
+
+        <p>
+            Your recorded weight over time.
+        </p>
+
+
+        {% if health_history %}
+
+        <div class="chart-container">
+
+            <canvas id="weightChart"></canvas>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            No weight history available yet.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =====================================================
+         BMI CHART
+    ====================================================== -->
+
+    <div class="chart-card">
+
+        <h2>
+            📊 BMI Progress
+        </h2>
+
+        <p>
+            Your BMI trend based on health assessments.
+        </p>
+
+
+        {% if health_history %}
+
+        <div class="chart-container">
+
+            <canvas id="bmiChart"></canvas>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            No BMI history available yet.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =====================================================
+         CALORIE CHART
+    ====================================================== -->
+
+    <div class="chart-card">
+
+        <h2>
+            🔥 Calorie Target Progress
+        </h2>
+
+        <p>
+            Saved meal-plan calories compared with your daily calorie target.
+        </p>
+
+
+        {% if calorie_history %}
+
+        <div class="chart-container">
+
+            <canvas id="calorieChart"></canvas>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            No saved meal-plan calorie history available yet.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =====================================================
+         CALORIE / ADHERENCE SUMMARY
+    ====================================================== -->
+
+    <div class="tracking-grid">
+
+
+        <div class="tracking-card">
+
+            <h3>
+                🔥 Daily Target
+            </h3>
+
+            <div class="tracking-value">
+                {{ daily_calories }} kcal
+            </div>
+
+            <div class="tracking-description">
+                Recommended daily target
+            </div>
+
+        </div>
+
+
+        <div class="tracking-card">
+
+            <h3>
+                🍽️ Planned Average
+            </h3>
+
+            <div class="tracking-value">
+
+                {{ average_planned_calories }} kcal
+
+            </div>
+
+            <div class="tracking-description">
+                Average from saved meal plans
+            </div>
+
+        </div>
+
+
+        <div class="tracking-card">
+
+            <h3>
+                🎯 Calorie Difference
+            </h3>
+
+            <div class="tracking-value">
+
+                {% if calorie_difference > 0 %}
+                    +{{ calorie_difference }}
+                {% else %}
+                    {{ calorie_difference }}
+                {% endif %}
+
+                kcal
+
+            </div>
+
+            <div class="tracking-description">
+                Planned average vs target
+            </div>
+
+        </div>
+
+
+        <div class="tracking-card">
+
+            <h3>
+                🏆 Best Adherence
+            </h3>
+
+            <div class="tracking-value">
+                {{ best_adherence }}%
+            </div>
+
+            <div class="tracking-description">
+                Highest verification score
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================================================
+     CHART.JS
+========================================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script>
+
+/* =========================================================
+   DATA FROM FLASK
+========================================================= */
+
+const healthHistory =
+    {{ health_history | default([], true) | tojson }};
+
+
+const verificationHistory =
+    {{ verification_history | default([], true) | tojson }};
+
+
+const calorieHistory =
+    {{ calorie_history | default([], true) | tojson }};
+
+
+/* =========================================================
+   COMMON CHART OPTIONS
+========================================================= */
+
+const commonOptions = {
+
+    responsive: true,
+
+    maintainAspectRatio: false,
+
+    plugins: {
+
+        legend: {
+
+            display: true
+
+        }
+
+    }
+
+};
+
+
+/* =========================================================
+   ADHERENCE CHART
+========================================================= */
+
+const adherenceCanvas =
+    document.getElementById(
+        "adherenceChart"
+    );
+
+
+if (
+    adherenceCanvas &&
+    verificationHistory.length > 0
+) {
+
+    const labels =
+        verificationHistory.map(
+            item => item.date
+        );
+
+
+    const scores =
+        verificationHistory.map(
+            item => item.score
+        );
+
+
+    new Chart(
+
+        adherenceCanvas,
+
+        {
+
+            type: "line",
+
+            data: {
+
+                labels: labels,
+
+                datasets: [
+
+                    {
+
+                        label:
+                            "Meal Adherence %",
+
+                        data: scores,
+
+                        borderWidth: 2,
+
+                        tension: 0.3,
+
+                        fill: false
+
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                ...commonOptions,
+
+                scales: {
+
+                    y: {
+
+                        min: 0,
+
+                        max: 100,
+
+                        title: {
+
+                            display: true,
+
+                            text:
+                                "Adherence (%)"
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    );
+
+}
+
+
+/* =========================================================
+   WEIGHT CHART
+========================================================= */
+
+const weightCanvas =
+    document.getElementById(
+        "weightChart"
+    );
+
+
+if (
+    weightCanvas &&
+    healthHistory.length > 0
+) {
+
+    const labels =
+        healthHistory.map(
+            item => item.date
+        );
+
+
+    const weights =
+        healthHistory.map(
+            item => item.weight
+        );
+
+
+    new Chart(
+
+        weightCanvas,
+
+        {
+
+            type: "line",
+
+            data: {
+
+                labels: labels,
+
+                datasets: [
+
+                    {
+
+                        label:
+                            "Weight (kg)",
+
+                        data: weights,
+
+                        borderWidth: 2,
+
+                        tension: 0.3,
+
+                        fill: false
+
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                ...commonOptions,
+
+                scales: {
+
+                    y: {
+
+                        title: {
+
+                            display: true,
+
+                            text:
+                                "Weight (kg)"
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    );
+
+}
+
+
+/* =========================================================
+   BMI CHART
+========================================================= */
+
+const bmiCanvas =
+    document.getElementById(
+        "bmiChart"
+    );
+
+
+if (
+    bmiCanvas &&
+    healthHistory.length > 0
+) {
+
+    const labels =
+        healthHistory.map(
+            item => item.date
+        );
+
+
+    const bmiValues =
+        healthHistory.map(
+            item => item.bmi
+        );
+
+
+    new Chart(
+
+        bmiCanvas,
+
+        {
+
+            type: "line",
+
+            data: {
+
+                labels: labels,
+
+                datasets: [
+
+                    {
+
+                        label:
+                            "BMI",
+
+                        data: bmiValues,
+
+                        borderWidth: 2,
+
+                        tension: 0.3,
+
+                        fill: false
+
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                ...commonOptions,
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: false,
+
+                        title: {
+
+                            display: true,
+
+                            text:
+                                "BMI"
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    );
+
+}
+
+
+/* =========================================================
+   CALORIE CHART
+========================================================= */
+
+const calorieCanvas =
+    document.getElementById(
+        "calorieChart"
+    );
+
+
+if (
+    calorieCanvas &&
+    calorieHistory.length > 0
+) {
+
+    const labels =
+        calorieHistory.map(
+            item => item.date
+        );
+
+
+    const plannedCalories =
+        calorieHistory.map(
+            item => item.calories
+        );
+
+
+    const targetCalories =
+        calorieHistory.map(
+            item => item.target
+        );
+
+
+    new Chart(
+
+        calorieCanvas,
+
+        {
+
+            type: "line",
+
+            data: {
+
+                labels: labels,
+
+                datasets: [
+
+                    {
+
+                        label:
+                            "Planned Calories",
+
+                        data:
+                            plannedCalories,
+
+                        borderWidth: 2,
+
+                        tension: 0.3,
+
+                        fill: false
+
+                    },
+
+                    {
+
+                        label:
+                            "Daily Target",
+
+                        data:
+                            targetCalories,
+
+                        borderWidth: 2,
+
+                        borderDash: [
+                            6,
+                            6
+                        ],
+
+                        tension: 0,
+
+                        fill: false
+
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                ...commonOptions,
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: false,
+
+                        title: {
+
+                            display: true,
+
+                            text:
+                                "Calories (kcal)"
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    );
+
+}
+
+</script>
+
+
+</div>
+
+</body>
+
+</html>

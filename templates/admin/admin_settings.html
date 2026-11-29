@@ -1,0 +1,71 @@
+
+<link rel="stylesheet" href="{{ url_for('static', filename='admin_dashboard.css') }}">
+{% include 'components/admin_sidebar.html' %}
+<div class="main">
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Settings</title>
+<style>
+body{background:#f4f7fb;font-family:Arial;padding:30px;}
+.card{
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+width:700px;
+}
+input,select{
+width:100%;
+padding:12px;
+margin-top:8px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:8px;
+}
+button{
+padding:12px 20px;
+border:none;
+border-radius:8px;
+background:#2563eb;
+color:white;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>Settings</h1>
+
+<div class="card">
+
+<label>Site Name</label>
+<input type="text" value="AI Diet Recommendation System">
+
+<label>Admin Email</label>
+<input type="email" value="admin@gmail.com">
+
+<label>Theme</label>
+<select>
+<option>Light</option>
+<option>Dark</option>
+</select>
+
+<label>Language</label>
+<select>
+<option>English</option>
+<option>Gujarati</option>
+</select>
+
+<button>Save Settings</button>
+
+</div>
+
+</body>
+</html>
+</div>
+
+
+
+
+

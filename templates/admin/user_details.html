@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>User Details</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin_dashboard.css') }}">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        /* =========================
+           HEADER
+        ========================== */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #111827;
+            font-size: 28px;
+        }
+
+        .back-btn {
+            background: #6b7280;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background: #4b5563;
+        }
+
+        /* =========================
+           USER PROFILE CARD
+        ========================== */
+
+        .profile-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .profile-card h2 {
+            color: #111827;
+            margin-bottom: 20px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .info-box {
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .info-box label {
+            display: block;
+            color: #6b7280;
+            font-size: 12px;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        .info-box span {
+            color: #111827;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* =========================
+           SECTION
+        ========================== */
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .section h2 {
+            color: #111827;
+            margin-bottom: 20px;
+            font-size: 21px;
+        }
+
+        /* =========================
+           STAT CARDS
+        ========================== */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: #6b7280;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            color: #111827;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* =========================
+           TABLE
+        ========================== */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: center;
+            color: #374151;
+            font-size: 13px;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        /* =========================
+           STATUS
+        ========================== */
+
+        .status-active {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-expired {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* =========================
+           EMPTY STATE
+        ========================== */
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #6b7280;
+        }
+
+        /* =========================
+           REVIEW BOX
+        ========================== */
+
+        .review-box {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 15px;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .rating {
+            color: #d97706;
+            font-weight: bold;
+        }
+
+        .review-message {
+            color: #374151;
+            line-height: 1.5;
+            margin-top: 10px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media (max-width: 1000px) {
+
+            .profile-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 768px) {
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+{% include 'components/admin_sidebar.html' %}
+
+
+<div class="main">
+
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <div class="header">
+
+        <h1>User Details</h1>
+
+        <a href="{{ url_for('admin_users') }}"
+           class="back-btn">
+            ← Back to Users
+        </a>
+
+    </div>
+
+
+    <!-- =========================
+         USER INFORMATION
+    ========================== -->
+
+    <div class="profile-card">
+
+        <h2>👤 User Information</h2>
+
+        <div class="profile-grid">
+
+            <div class="info-box">
+
+                <label>User ID</label>
+
+                <span>
+                    {{ user[0] }}
+                </span>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <label>Name</label>
+
+                <span>
+                    {{ user[1] }}
+                </span>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <label>Email</label>
+
+                <span>
+                    {{ user[2] }}
+                </span>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <label>Address</label>
+
+                <span>
+                    {{ user[5] or 'Not Provided' }}
+                </span>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <label>Role</label>
+
+                <span>
+                    {{ user[4]|capitalize }}
+                </span>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <label>Registered On</label>
+
+                <span>
+
+                    {% if user[3] %}
+                        {{ user[3].strftime('%d-%m-%Y') }}
+                    {% else %}
+                        -
+                    {% endif %}
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         HEALTH ASSESSMENT
+    ========================== -->
+
+    <div class="section">
+
+        <h2>❤️ Health Assessment</h2>
+
+        {% if assessment %}
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <h3>BMI</h3>
+
+                <p>
+                    {{ assessment[0] or '-' }}
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Daily Calories</h3>
+
+                <p>
+                    {{ assessment[1] or '-' }}
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Protein (g)</h3>
+
+                <p>
+                    {{ assessment[2] or '-' }}
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Carbs (g)</h3>
+
+                <p>
+                    {{ assessment[3] or '-' }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="profile-grid"
+             style="margin-top:18px;">
+
+            <div class="info-box">
+
+                <label>Water Target</label>
+
+                <span>
+                    {{ assessment[4] or '-' }}
+                </span>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <label>Exercise Frequency</label>
+
+                <span>
+                    {{ assessment[5] or '-' }}
+                </span>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <label>Allergies</label>
+
+                <span>
+                    {{ assessment[6] or 'None' }}
+                </span>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <label>Meals Per Day</label>
+
+                <span>
+                    {{ assessment[7] or '-' }}
+                </span>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <label>Preferred Cuisine</label>
+
+                <span>
+                    {{ assessment[8] or '-' }}
+                </span>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+            No health assessment available.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =========================
+         SUBSCRIPTION HISTORY
+    ========================== -->
+
+    <div class="section">
+
+        <h2>💳 Subscription & Plan History</h2>
+
+        {% if subscriptions %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Subscription ID</th>
+
+                        <th>Plan</th>
+
+                        <th>Status</th>
+
+                        <th>Start Date</th>
+
+                        <th>End Date</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for subscription in subscriptions %}
+
+                    <tr>
+
+                        <td>
+                            {{ subscription[0] }}
+                        </td>
+
+                        <td>
+                            {{ subscription[1] or 'Unknown Plan' }}
+                        </td>
+
+                        <td>
+
+                            {% if subscription[2] == 'active' %}
+
+                                <span class="status-active">
+                                    Active
+                                </span>
+
+                            {% elif subscription[2] == 'expired' %}
+
+                                <span class="status-expired">
+                                    Expired
+                                </span>
+
+                            {% else %}
+
+                                <span class="status-pending">
+                                    {{ subscription[2] or 'Unknown' }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ subscription[3] or '-' }}
+                        </td>
+
+                        <td>
+                            {{ subscription[4] or '-' }}
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+            No subscription history available.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =========================
+         MEAL VERIFICATION
+    ========================== -->
+
+    <div class="section">
+
+        <h2>🍽️ Meal Verification</h2>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <h3>Total Verifications</h3>
+
+                <p>
+                    {{ verification_summary[0] or 0 }}
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Verification Days</h3>
+
+                <p>
+                    {{ verification_summary[1] or 0 }}
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         PLAN EFFECTIVENESS
+    ========================== -->
+
+    <div class="section">
+
+        <h2>📈 Plan Effectiveness & Reviews</h2>
+
+        {% if reviews %}
+
+            {% for review in reviews %}
+
+            <div class="review-box">
+
+                <div class="review-header">
+
+                    <strong>
+                        {{ review[1] or 'Plan Review' }}
+                    </strong>
+
+                    <span class="rating">
+                        ⭐ {{ review[4] or 0 }}/5
+                    </span>
+
+                </div>
+
+
+                <div class="profile-grid">
+
+                    <div class="info-box">
+
+                        <label>Diet Preference</label>
+
+                        <span>
+                            {{ review[2] or '-' }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <label>Cuisine</label>
+
+                        <span>
+                            {{ review[3] or '-' }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <label>Plan Worked</label>
+
+                        <span>
+                            {{ review[5] or '-' }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <label>Duration Followed</label>
+
+                        <span>
+                            {{ review[6] or '-' }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <label>Before Weight</label>
+
+                        <span>
+                            {{ review[7] or '-' }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <label>Current Weight</label>
+
+                        <span>
+                            {{ review[8] or '-' }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <label>Consistency</label>
+
+                        <span>
+                            {{ review[11] or '-' }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <label>Result Experienced</label>
+
+                        <span>
+                            {{ review[16] or '-' }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                {% if review[9] %}
+
+                <div class="review-message">
+
+                    <strong>Review:</strong>
+
+                    {{ review[9] }}
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                No plan reviews available.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =========================
+         WATER HISTORY
+    ========================== -->
+
+    <div class="section">
+
+        <h2>💧 Water Tracking History</h2>
+
+        {% if water_history %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Date</th>
+                        <th>Water Consumed</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for water in water_history %}
+
+                    <tr>
+
+                        <td>
+                            {{ water[0] }}
+                        </td>
+
+                        <td>
+                            {{ water[1] }}
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+            No water tracking records available.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =========================
+         WEIGHT HISTORY
+    ========================== -->
+
+    <div class="section">
+
+        <h2>⚖️ Weight Progress History</h2>
+
+        {% if weight_history %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+                        <th>Before Weight</th>
+                        <th>Current Weight</th>
+                        <th>Weight Change</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for weight in weight_history %}
+
+                    <tr>
+
+                        <td>
+                            {{ weight[2].strftime('%d-%m-%Y') if weight[2] else '-' }}
+                        </td>
+
+                        <td>
+                            {{ weight[0] }}
+                        </td>
+
+                        <td>
+                            {{ weight[1] }}
+                        </td>
+
+                        <td>
+
+                            {% if weight[0] is not none and weight[1] is not none %}
+
+                                {{ "%.2f"|format(weight[1] - weight[0]) }} kg
+
+                            {% else %}
+
+                                -
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+            No weight progress records available.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Diet History | AI Diet Dashboard</title>
+
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+    <style>
+
+        .history-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .history-header {
+            margin-bottom: 25px;
+        }
+
+        .history-header h1 {
+            margin: 0;
+            color: #1f2937;
+            font-size: 30px;
+        }
+
+        .history-header p {
+            color: #6b7280;
+            margin-top: 8px;
+        }
+
+        /* TODAY CARD */
+
+        .today-card {
+            background: linear-gradient(
+                135deg,
+                #ecfdf5,
+                #ffffff
+            );
+
+            border: 2px solid #22c55e;
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 6px 20px rgba(22, 163, 74, 0.12);
+        }
+
+        .today-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .today-title h2 {
+            margin: 0;
+            color: #15803d;
+            font-size: 21px;
+        }
+
+        .today-badge {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* HISTORY CARD */
+
+        .history-card {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.07);
+
+            border-left: 4px solid #16a34a;
+        }
+
+        .history-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .history-date {
+            color: #16a34a;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .history-date i {
+            margin-right: 7px;
+        }
+
+        .goal-badge {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* SUMMARY GRID */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 12px;
+        }
+
+        .summary-item {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 11px;
+        }
+
+        .summary-label {
+            display: block;
+            color: #6b7280;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .summary-label i {
+            color: #16a34a;
+            margin-right: 5px;
+        }
+
+        .summary-value {
+            display: block;
+            color: #111827;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        /* PROFILE INFORMATION */
+
+        .profile-title {
+            margin-top: 20px;
+            margin-bottom: 12px;
+            color: #374151;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 10px;
+        }
+
+        .profile-item {
+            background: #f9fafb;
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .profile-item small {
+            display: block;
+            color: #6b7280;
+            margin-bottom: 5px;
+        }
+
+        .profile-item strong {
+            color: #111827;
+        }
+
+        /* EMPTY */
+
+        .empty-history {
+            background: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 16px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.07);
+        }
+
+        .empty-history i {
+            font-size: 55px;
+            color: #86efac;
+            margin-bottom: 18px;
+        }
+
+        .empty-history h2 {
+            color: #374151;
+        }
+
+        .empty-history p {
+            color: #6b7280;
+        }
+
+        .assessment-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 20px;
+            background: #16a34a;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+
+            .summary-grid,
+            .profile-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .history-container {
+                padding: 20px 15px;
+            }
+
+            .summary-grid,
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .today-title {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+{% include 'components/sidebar.html' %}
+
+
+<div class="main">
+
+    <div class="history-container">
+
+
+        <!-- ================================================= -->
+        <!-- PAGE HEADER -->
+        <!-- ================================================= -->
+
+        <div class="history-header">
+
+            <h1>
+                📜 Diet History
+            </h1>
+
+            <p>
+                View your generated diet plans and nutrition history.
+            </p>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- TODAY'S ASSESSMENT WHEN PLAN NOT YET SAVED -->
+        <!-- ================================================= -->
+
+        {% if today_assessment and (not plan_history or plan_history[0][0].strftime('%Y-%m-%d') !=
+              today_assessment[8].strftime('%Y-%m-%d')) %}
+
+        <div class="today-card">
+
+            <div class="today-title">
+
+                <h2>
+                    <i class="fa-solid fa-calendar-day"></i>
+                    Today's Health Assessment
+                </h2>
+
+                <span class="today-badge">
+                    TODAY
+                </span>
+
+            </div>
+
+
+            <div class="summary-grid">
+
+                <div class="summary-item">
+                    <span class="summary-label">
+                        <i class="fa-solid fa-weight-scale"></i>
+                        BMI
+                    </span>
+
+                    <span class="summary-value">
+                        {{ "%.1f"|format(today_assessment[4]) if today_assessment[4] else "N/A" }}
+                    </span>
+                </div>
+
+
+                <div class="summary-item">
+                    <span class="summary-label">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        Weight
+                    </span>
+
+                    <span class="summary-value">
+                        {{ "%.1f"|format(today_assessment[3]) if today_assessment[3] else "N/A" }}
+                        kg
+                    </span>
+                </div>
+
+
+                <div class="summary-item">
+                    <span class="summary-label">
+                        <i class="fa-solid fa-ruler-vertical"></i>
+                        Height
+                    </span>
+
+                    <span class="summary-value">
+                        {{ "%.1f"|format(today_assessment[2]) if today_assessment[2] else "N/A" }}
+                        cm
+                    </span>
+                </div>
+
+
+                <div class="summary-item">
+                    <span class="summary-label">
+                        <i class="fa-solid fa-bullseye"></i>
+                        Goal
+                    </span>
+
+                    <span class="summary-value">
+                        {{ today_assessment[5] or "N/A" }}
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="profile-grid" style="margin-top:12px;">
+
+                <div class="profile-item">
+                    <small>Age</small>
+                    <strong>
+                        {{ today_assessment[0] or "N/A" }} years
+                    </strong>
+                </div>
+
+                <div class="profile-item">
+                    <small>Gender</small>
+                    <strong>
+                        {{ today_assessment[1] or "N/A" }}
+                    </strong>
+                </div>
+
+                <div class="profile-item">
+                    <small>Activity Level</small>
+                    <strong>
+                        {{ today_assessment[6] or "N/A" }}
+                    </strong>
+                </div>
+
+                <div class="profile-item">
+                    <small>Diet Preference</small>
+                    <strong>
+                        {{ today_assessment[7] or "N/A" }}
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- ================================================= -->
+        <!-- GENERATED DIET PLAN HISTORY -->
+        <!-- ================================================= -->
+
+        {% if plan_history %}
+
+            {% for plan in plan_history %}
+
+            <div class="history-card">
+
+
+                <div class="history-top">
+
+                    <div class="history-date">
+
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                        {{ plan[0].strftime('%d %B %Y') }}
+
+                        {% if loop.first %}
+                            <span style="
+                                font-size:11px;
+                                background:#dcfce7;
+                                color:#15803d;
+                                padding:5px 9px;
+                                border-radius:12px;
+                                margin-left:8px;
+                            ">
+                                LATEST
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+
+                    {% if plan[11] %}
+
+                    <div class="goal-badge">
+
+                        🎯 {{ plan[11] }}
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- ========================================= -->
+                <!-- NUTRITION TOTALS -->
+                <!-- ========================================= -->
+
+                <div class="summary-grid">
+
+
+                    <div class="summary-item">
+
+                        <span class="summary-label">
+
+                            <i class="fa-solid fa-utensils"></i>
+
+                            Meals
+
+                        </span>
+
+                        <span class="summary-value">
+
+                            {{ plan[1] }}
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="summary-item">
+
+                        <span class="summary-label">
+
+                            <i class="fa-solid fa-fire"></i>
+
+                            Calories
+
+                        </span>
+
+                        <span class="summary-value">
+
+                            {{ "%.0f"|format(plan[2]) }} kcal
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="summary-item">
+
+                        <span class="summary-label">
+
+                            <i class="fa-solid fa-dumbbell"></i>
+
+                            Protein
+
+                        </span>
+
+                        <span class="summary-value">
+
+                            {{ "%.1f"|format(plan[3]) }} g
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="summary-item">
+
+                        <span class="summary-label">
+
+                            <i class="fa-solid fa-wheat-awn"></i>
+
+                            Carbs
+
+                        </span>
+
+                        <span class="summary-value">
+
+                            {{ "%.1f"|format(plan[4]) }} g
+
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- ========================================= -->
+                <!-- FAT -->
+                <!-- ========================================= -->
+
+                <div class="profile-title">
+                    Nutrition Summary
+                </div>
+
+                <div class="profile-grid">
+
+
+                    <div class="profile-item">
+
+                        <small>
+                            Fat
+                        </small>
+
+                        <strong>
+                            {{ "%.1f"|format(plan[5]) }} g
+                        </strong>
+
+                    </div>
+
+
+                    <div class="profile-item">
+
+                        <small>
+                            Weight
+                        </small>
+
+                        <strong>
+                            {{ "%.1f"|format(plan[9]) if plan[9] else "N/A" }} kg
+                        </strong>
+
+                    </div>
+
+
+                    <div class="profile-item">
+
+                        <small>
+                            BMI
+                        </small>
+
+                        <strong>
+                            {{ "%.1f"|format(plan[10]) if plan[10] else "N/A" }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="profile-item">
+
+                        <small>
+                            Diet Preference
+                        </small>
+
+                        <strong>
+                            {{ plan[13] or "N/A" }}
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- ========================================= -->
+                <!-- PROFILE -->
+                <!-- ========================================= -->
+
+                <div class="profile-title">
+                    Health Profile
+                </div>
+
+
+                <div class="profile-grid">
+
+
+                    <div class="profile-item">
+
+                        <small>
+                            Age
+                        </small>
+
+                        <strong>
+                            {{ plan[6] or "N/A" }} years
+                        </strong>
+
+                    </div>
+
+
+                    <div class="profile-item">
+
+                        <small>
+                            Gender
+                        </small>
+
+                        <strong>
+                            {{ plan[7] or "N/A" }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="profile-item">
+
+                        <small>
+                            Activity Level
+                        </small>
+
+                        <strong>
+                            {{ plan[12] or "N/A" }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="profile-item">
+
+                        <small>
+                            Height
+                        </small>
+
+                        <strong>
+                            {{ "%.1f"|format(plan[8]) if plan[8] else "N/A" }} cm
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+            {% endfor %}
+
+
+        {% elif not today_assessment %}
+
+
+        <!-- ================================================= -->
+        <!-- NO HISTORY -->
+        <!-- ================================================= -->
+
+        <div class="empty-history">
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            <h2>
+                No Diet History Found
+            </h2>
+
+            <p>
+                Generate a diet plan to start building your history.
+            </p>
+
+            <a
+                href="{{ url_for('assessment') }}"
+                class="assessment-btn"
+            >
+
+                <i class="fa-solid fa-plus"></i>
+
+                Complete Assessment
+
+            </a>
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

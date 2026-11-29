@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Foods Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin_dashboard.css') }}">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+        }
+
+        .main {
+            margin-left: 260px;
+            padding: 30px;
+            overflow-x: hidden;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #111827;
+        }
+
+        .add-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .add-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* SEARCH */
+
+        .search {
+            margin-bottom: 20px;
+        }
+
+        .search input {
+            width: 300px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .search input:focus {
+            border-color: #2563eb;
+        }
+
+        /* CARD */
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 100%;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1400px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+            padding: 14px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            white-space: nowrap;
+        }
+
+        tr:hover {
+            background: #f1f5f9;
+        }
+
+        /* TAGS */
+
+        .yes {
+            background: #dcfce7;
+            color: #166534;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .no {
+            background: #f1f5f9;
+            color: #6b7280;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        /* ACTIONS */
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: nowrap;
+        }
+
+        .edit {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            background: #16a34a;
+            white-space: nowrap;
+        }
+
+        .edit:hover {
+            background: #15803d;
+        }
+
+        .delete {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 5px;
+            color: white;
+            background: #dc2626;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .delete:hover {
+            background: #b91c1c;
+        }
+
+        /* EMPTY */
+
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: #6b7280;
+        }
+
+        /* FLASH */
+
+        .alert {
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .alert.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .alert.danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        @media (max-width: 768px) {
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .search input {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+{% include 'components/admin_sidebar.html' %}
+
+
+<div class="main">
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <div class="header">
+
+        <h1>
+            Foods Management
+        </h1>
+
+        <a
+            href="{{ url_for('admin_add_food') }}"
+            class="add-btn">
+
+            + Add Food
+
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         FLASH MESSAGES
+    ====================================================== -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- =====================================================
+         SEARCH
+    ====================================================== -->
+
+    <div class="search">
+
+        <input
+            type="text"
+            id="foodSearch"
+            placeholder="Search Food...">
+
+    </div>
+
+
+    <!-- =====================================================
+         TABLE
+    ====================================================== -->
+
+    <div class="card">
+
+        <div class="table-container">
+
+            <table id="foodTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Meal Name</th>
+
+                        <th>Ingredients</th>
+
+                        <th>Calories</th>
+
+                        <th>Prep Time</th>
+
+                        <th>Protein</th>
+
+                        <th>Fat</th>
+
+                        <th>Carbs</th>
+
+                        <th>Vegan</th>
+
+                        <th>Vegetarian</th>
+
+                        <th>Keto</th>
+
+                        <th>Paleo</th>
+
+                        <th>Gluten Free</th>
+
+                        <th>Healthy</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                {% if foods %}
+
+                    {% for food in foods %}
+
+                    <tr>
+
+                        <!-- ID -->
+
+                        <td>
+                            {{ food[0] }}
+                        </td>
+
+
+                        <!-- FOOD NAME -->
+
+                        <td>
+                            <strong>
+                                {{ food[1] }}
+                            </strong>
+                        </td>
+
+
+                        <!-- INGREDIENTS -->
+
+                        <td>
+                            {{ food[2] }}
+                        </td>
+
+
+                        <!-- CALORIES -->
+
+                        <td>
+                            {{ "%.1f"|format(food[3]|float) }}
+                        </td>
+
+
+                        <!-- PREP TIME -->
+
+                        <td>
+                            {{ food[4] }} min
+                        </td>
+
+
+                        <!-- PROTEIN -->
+
+                        <td>
+                            {{ "%.1f"|format(food[5]|float) }} g
+                        </td>
+
+
+                        <!-- FAT -->
+
+                        <td>
+                            {{ "%.1f"|format(food[6]|float) }} g
+                        </td>
+
+
+                        <!-- CARBS -->
+
+                        <td>
+                            {{ "%.1f"|format(food[7]|float) }} g
+                        </td>
+
+
+                        <!-- VEGAN -->
+
+                        <td>
+
+                            {% if food[8] == 1 %}
+
+                                <span class="yes">
+                                    Yes
+                                </span>
+
+                            {% else %}
+
+                                <span class="no">
+                                    No
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- VEGETARIAN -->
+
+                        <td>
+
+                            {% if food[9] == 1 %}
+
+                                <span class="yes">
+                                    Yes
+                                </span>
+
+                            {% else %}
+
+                                <span class="no">
+                                    No
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- KETO -->
+
+                        <td>
+
+                            {% if food[10] == 1 %}
+
+                                <span class="yes">
+                                    Yes
+                                </span>
+
+                            {% else %}
+
+                                <span class="no">
+                                    No
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- PALEO -->
+
+                        <td>
+
+                            {% if food[11] == 1 %}
+
+                                <span class="yes">
+                                    Yes
+                                </span>
+
+                            {% else %}
+
+                                <span class="no">
+                                    No
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- GLUTEN FREE -->
+
+                        <td>
+
+                            {% if food[12] == 1 %}
+
+                                <span class="yes">
+                                    Yes
+                                </span>
+
+                            {% else %}
+
+                                <span class="no">
+                                    No
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- HEALTHY -->
+
+                        <td>
+
+                            {% if food[13] == 1 %}
+
+                                <span class="yes">
+                                    Healthy
+                                </span>
+
+                            {% else %}
+
+                                <span class="no">
+                                    No
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- ACTIONS -->
+
+                        <td>
+
+                            <div class="action-buttons">
+
+
+                                <!-- EDIT -->
+
+                                <a
+                                    href="{{ url_for('admin_edit_food', food_id=food[0]) }}"
+                                    class="edit">
+
+                                    Edit
+
+                                </a>
+
+
+                                <!-- DELETE -->
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for('admin_delete_food', food_id=food[0]) }}"
+                                    style="display:inline;"
+                                    onsubmit="return confirm('Are you sure you want to delete {{ food[1] }}?');">
+
+                                    <button
+                                        type="submit"
+                                        class="delete">
+
+                                        Delete
+
+                                    </button>
+
+                                </form>
+
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+
+                        <td
+                            colspan="15"
+                            class="empty-state">
+
+                            No foods found.
+
+                        </td>
+
+                    </tr>
+
+                {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     SEARCH JAVASCRIPT
+========================================================= -->
+
+<script>
+
+document
+    .getElementById("foodSearch")
+    .addEventListener("keyup", function () {
+
+        let searchValue =
+            this.value.toLowerCase();
+
+        let rows =
+            document.querySelectorAll(
+                "#foodTable tbody tr"
+            );
+
+        rows.forEach(function (row) {
+
+            let rowText =
+                row.innerText.toLowerCase();
+
+            if (rowText.includes(searchValue)) {
+
+                row.style.display = "";
+
+            } else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+    });
+
+</script>
+
+
+</body>
+
+</html>

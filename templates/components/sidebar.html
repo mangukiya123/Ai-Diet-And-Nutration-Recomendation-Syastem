@@ -1,0 +1,79 @@
+{% set subscription = current_subscription %}
+{% set features = (subscription[3] if subscription else '')|lower %}
+<div class="sidebar">
+
+    <div class="logo">
+        🥗 AI Diet
+    </div>
+
+    <div class="menu">
+
+        <h5>MAIN</h5>
+
+        <a href="/dashboard">Dashboard</a>
+
+        <h5>USER</h5>
+
+        <a href="/profile">Profile</a>
+        <a href="/assessment">📋 Health Assessment</a>
+
+        <h5>HEALTH TOOLS</h5>
+
+        <a href="/bmi">⚖️ BMI Calculator</a>
+        <a href="/calorie">🔥 Calorie Calculator</a>
+
+        <h5>AI ENGINE</h5>
+<a href="{{ url_for('user_recommendation') }}">
+    <span>🤖AI Recommendation</span>
+</a>
+        <a href="/nutrition">🥑 Nutrition Recommendation</a>
+        <a href="/food">🥗 Food Recommendation</a>
+        {% if 'personalized meal plan' in features %}
+<a href="{{ url_for('meal_plan') }}">
+    <span>🍽️Meal Plan</span>
+</a>
+{% else %}
+<a href="{{ url_for('plans') }}">
+    <span>🍽️Meal Plan</span>
+</a>
+{% endif %}
+        <h5>PLANNING</h5>
+
+        <a href="/planner">📅 Weekly Planner</a>
+        <a href="/plans">💳 subscription</a>
+
+
+        <h5>ANALYTICS</h5>
+{% if 'progress tracking' in features %}
+<a href="{{ url_for('progress') }}">
+    <span>📈Progress Tracking</span>
+</a>
+{% else %}
+<a href="{{ url_for('plans') }}">
+    <span>📈Progress Tracking</span>
+</a>
+{% endif %}
+<a href="{{ url_for('plan_review') }}">
+    <i class="fas fa-star"></i>
+    <span>Plan Review</span>
+</a>
+{% if 'diet history' in features %}
+<a href="{{ url_for('history') }}">
+    <span>📜Diet History</span>
+</a>
+{% else %}
+<a href="{{ url_for('plans') }}">
+    <span>📜Diet History</span>
+</a>
+{% endif %}
+        <h5>ACCOUNT</h5>
+
+        <a href="/settings">⚙️ Settings</a>
+        <a href="{{ url_for('logout') }}" class="logout-btn">
+    <i class="fa-solid fa-right-from-bracket"></i>
+    <span>Logout</span>
+</a>
+
+    </div>
+
+</div>

@@ -1,0 +1,823 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='admin_dashboard.css') }}">
+{% include 'components/admin_sidebar.html' %}
+<div class="main">
+    <div class="topbar">
+
+    <div class="search-box">
+        <input type="text" placeholder="Search...">
+    </div>
+
+    <div class="admin-profile">
+        👤 Tanisha Mangukiya
+    </div>
+
+</div>
+<div class="stats">
+
+<div class="card">
+    <h2>{{ total_users }}</h2>
+    <p>Total Users</p>
+</div>
+
+
+
+<div class="card">
+    <h2>{{ total_foods }}</h2>
+    <p>Food Items</p>
+</div>
+
+<div class="card">
+    <h2>{{ total_nutrition }}</h2>
+    <p>Nutrition Records</p>
+</div>
+
+<div class="card">
+    <h2>{{ total_categories }}</h2>
+    <p>Categories</p>
+</div>
+
+<div class="card">
+    <h2>{{ total_meal_plans }}</h2>
+    <p>Meal Plans</p>
+</div>
+
+<div class="card">
+    <h2>{{ total_ai_recommendations }}</h2>
+    <p>AI Recommendations</p>
+</div>
+<!-- =========================================================
+     ADMIN AI ASSISTANT
+========================================================= -->
+
+<!-- Floating Button -->
+
+<button
+    type="button"
+    class="admin-ai-button"
+    id="adminAiButton"
+    title="Admin AI Assistant"
+    aria-label="Open Admin AI Assistant"
+>
+
+    <i class="fa-solid fa-robot"></i>
+
+</button>
+
+
+<!-- Chat Window -->
+
+<div
+    class="admin-ai-window"
+    id="adminAiWindow"
+>
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <div class="admin-ai-header">
+
+        <div class="admin-ai-header-left">
+
+            <div class="admin-ai-icon">
+
+                <i class="fa-solid fa-robot"></i>
+
+            </div>
+
+            <div class="admin-ai-header-text">
+
+                <strong>
+                    Admin AI Assistant
+                </strong>
+
+                <span>
+                    System analytics & insights
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="admin-ai-close"
+            id="adminAiClose"
+            aria-label="Close Admin AI Assistant"
+        >
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+
+    <!-- =====================================================
+         MESSAGES
+    ====================================================== -->
+
+    <div
+        class="admin-ai-messages"
+        id="adminAiMessages"
+    >
+
+        <div class="admin-ai-message bot">
+
+            <div class="admin-ai-bubble">
+
+                Hello Admin! 👋
+
+                <br><br>
+
+                I'm your Admin AI Assistant.
+
+                I can help you check:
+
+                • Users  
+                • Subscriptions  
+                • Payments  
+                • AI Predictions  
+                • Reviews  
+                • Food & Dataset Statistics  
+                • Weekly, Monthly & Yearly Analytics
+
+                <br><br>
+
+                Ask me a question or select one of the quick questions below.
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         QUICK QUESTIONS
+    ====================================================== -->
+
+    <div class="admin-ai-suggestions">
+
+
+        <button
+            type="button"
+            class="admin-ai-suggestion"
+            data-question="How many users are registered in the system?"
+        >
+            Total Users
+        </button>
+
+
+        <button
+            type="button"
+            class="admin-ai-suggestion"
+            data-question="How many users purchased plans this month?"
+        >
+            Monthly Purchases
+        </button>
+
+
+        <button
+            type="button"
+            class="admin-ai-suggestion"
+            data-question="How many active subscriptions are there currently?"
+        >
+            Active Subscriptions
+        </button>
+
+
+        <button
+            type="button"
+            class="admin-ai-suggestion"
+            data-question="What is the total subscription revenue this month?"
+        >
+            Monthly Revenue
+        </button>
+
+
+        <button
+            type="button"
+            class="admin-ai-suggestion"
+            data-question="How many AI prediction results were generated this month?"
+        >
+            AI Results
+        </button>
+
+
+        <button
+            type="button"
+            class="admin-ai-suggestion"
+            data-question="How many pending reviews are there?"
+        >
+            Pending Reviews
+        </button>
+
+
+        <button
+            type="button"
+            class="admin-ai-suggestion"
+            data-question="How many foods are available in the database?"
+        >
+            Food Database
+        </button>
+
+
+        <button
+            type="button"
+            class="admin-ai-suggestion"
+            data-question="Give me the subscription summary for this month."
+        >
+            Subscription Summary
+        </button>
+
+
+    </div>
+
+
+    <!-- =====================================================
+         INPUT
+    ====================================================== -->
+
+    <div class="admin-ai-input-area">
+
+        <input
+            type="text"
+            id="adminAiInput"
+            class="admin-ai-input"
+            placeholder="Ask an admin question..."
+            autocomplete="off"
+        >
+
+
+        <button
+            type="button"
+            id="adminAiSend"
+            class="admin-ai-send"
+            aria-label="Send admin question"
+        >
+
+            <i class="fa-solid fa-paper-plane"></i>
+
+        </button>
+
+    </div>
+
+
+</div>
+</div>
+</div>
+<script>
+
+/* =========================================================
+   ADMIN AI ASSISTANT
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+
+        /* =====================================================
+           GET ELEMENTS
+        ====================================================== */
+
+        const adminAiButton =
+            document.getElementById(
+                "adminAiButton"
+            );
+
+
+        const adminAiWindow =
+            document.getElementById(
+                "adminAiWindow"
+            );
+
+
+        const adminAiClose =
+            document.getElementById(
+                "adminAiClose"
+            );
+
+
+        const adminAiInput =
+            document.getElementById(
+                "adminAiInput"
+            );
+
+
+        const adminAiSend =
+            document.getElementById(
+                "adminAiSend"
+            );
+
+
+        const adminAiMessages =
+            document.getElementById(
+                "adminAiMessages"
+            );
+
+
+        /* =====================================================
+           CHECK ELEMENTS
+        ====================================================== */
+
+        if (
+            !adminAiButton ||
+            !adminAiWindow ||
+            !adminAiInput ||
+            !adminAiMessages
+        ) {
+
+            console.error(
+                "Admin AI Assistant elements not found."
+            );
+
+            return;
+
+        }
+
+
+        /* =====================================================
+           OPEN CHAT
+        ====================================================== */
+
+        adminAiButton.addEventListener(
+            "click",
+            function () {
+
+                adminAiWindow.style.display =
+                    "flex";
+
+                adminAiInput.focus();
+
+            }
+        );
+
+
+        /* =====================================================
+           CLOSE CHAT
+        ====================================================== */
+
+        if (adminAiClose) {
+
+            adminAiClose.addEventListener(
+                "click",
+                function () {
+
+                    adminAiWindow.style.display =
+                        "none";
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           SEND BUTTON
+        ====================================================== */
+
+        if (adminAiSend) {
+
+            adminAiSend.addEventListener(
+                "click",
+                function () {
+
+                    sendAdminQuestion();
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           ENTER KEY
+        ====================================================== */
+
+        adminAiInput.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (event.key === "Enter") {
+
+                    event.preventDefault();
+
+                    sendAdminQuestion();
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           QUICK QUESTIONS
+        ====================================================== */
+
+        const suggestions =
+            document.querySelectorAll(
+                ".admin-ai-suggestion"
+            );
+
+
+        suggestions.forEach(
+            function (button) {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+                        const question =
+                            this.dataset.question;
+
+                        adminAiInput.value =
+                            question;
+
+                        sendAdminQuestion();
+
+                    }
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           SEND QUESTION
+        ====================================================== */
+
+        function sendAdminQuestion() {
+
+
+            const message =
+                adminAiInput.value.trim();
+
+
+            /* -------------------------------------------------
+               EMPTY MESSAGE
+            ------------------------------------------------- */
+
+            if (message === "") {
+
+                return;
+
+            }
+
+
+            /* -------------------------------------------------
+               USER MESSAGE
+            ------------------------------------------------- */
+
+            const userMessage =
+                document.createElement(
+                    "div"
+                );
+
+
+            userMessage.className =
+                "admin-ai-message user";
+
+
+            const userBubble =
+                document.createElement(
+                    "div"
+                );
+
+
+            userBubble.className =
+                "admin-ai-bubble";
+
+
+            userBubble.textContent =
+                message;
+
+
+            userMessage.appendChild(
+                userBubble
+            );
+
+
+            adminAiMessages.appendChild(
+                userMessage
+            );
+
+
+            /* -------------------------------------------------
+               CLEAR INPUT
+            ------------------------------------------------- */
+
+            adminAiInput.value = "";
+
+
+            /* -------------------------------------------------
+               SCROLL
+            ------------------------------------------------- */
+
+            adminAiMessages.scrollTop =
+                adminAiMessages.scrollHeight;
+
+
+            /* -------------------------------------------------
+               THINKING MESSAGE
+            ------------------------------------------------- */
+
+            const thinkingMessage =
+                document.createElement(
+                    "div"
+                );
+
+
+            thinkingMessage.className =
+                "admin-ai-message bot";
+
+
+            thinkingMessage.id =
+                "adminAiThinking";
+
+
+            const thinkingBubble =
+                document.createElement(
+                    "div"
+                );
+
+
+            thinkingBubble.className =
+                "admin-ai-bubble admin-ai-thinking";
+
+
+            const dot1 =
+                document.createElement(
+                    "span"
+                );
+
+
+            dot1.className =
+                "admin-ai-dot";
+
+
+            const dot2 =
+                document.createElement(
+                    "span"
+                );
+
+
+            dot2.className =
+                "admin-ai-dot";
+
+
+            const dot3 =
+                document.createElement(
+                    "span"
+                );
+
+
+            dot3.className =
+                "admin-ai-dot";
+
+
+            thinkingBubble.appendChild(
+                dot1
+            );
+
+
+            thinkingBubble.appendChild(
+                dot2
+            );
+
+
+            thinkingBubble.appendChild(
+                dot3
+            );
+
+
+            thinkingMessage.appendChild(
+                thinkingBubble
+            );
+
+
+            adminAiMessages.appendChild(
+                thinkingMessage
+            );
+
+
+            adminAiMessages.scrollTop =
+                adminAiMessages.scrollHeight;
+
+
+            /* -------------------------------------------------
+               SEND TO FLASK
+            ------------------------------------------------- */
+
+            fetch(
+                "/admin/chatbot",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        message: message
+                    })
+                }
+            )
+
+
+            /* -------------------------------------------------
+               SERVER RESPONSE
+            ------------------------------------------------- */
+
+            .then(
+                function (response) {
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            "Server returned an error."
+                        );
+
+                    }
+
+                    return response.json();
+
+                }
+            )
+
+
+            /* -------------------------------------------------
+               PROCESS RESPONSE
+            ------------------------------------------------- */
+
+            .then(
+                function (data) {
+
+                    setTimeout(
+                        function () {
+
+
+                            /* -----------------------------
+                               REMOVE THINKING
+                            ------------------------------ */
+
+                            const thinking =
+                                document.getElementById(
+                                    "adminAiThinking"
+                                );
+
+
+                            if (thinking) {
+
+                                thinking.remove();
+
+                            }
+
+
+                            /* -----------------------------
+                               CREATE BOT MESSAGE
+                            ------------------------------ */
+
+                            const botMessage =
+                                document.createElement(
+                                    "div"
+                                );
+
+
+                            botMessage.className =
+                                "admin-ai-message bot";
+
+
+                            const botBubble =
+                                document.createElement(
+                                    "div"
+                                );
+
+
+                            botBubble.className =
+                                "admin-ai-bubble";
+
+
+                            /* -----------------------------
+                               SUCCESS
+                            ------------------------------ */
+
+                            if (data.success) {
+
+                                botBubble.textContent =
+                                    data.reply;
+
+                            }
+
+
+                            /* -----------------------------
+                               ERROR
+                            ------------------------------ */
+
+                            else {
+
+                                botBubble.textContent =
+                                    data.message ||
+                                    "I could not process that request.";
+
+                            }
+
+
+                            botMessage.appendChild(
+                                botBubble
+                            );
+
+
+                            adminAiMessages.appendChild(
+                                botMessage
+                            );
+
+
+                            adminAiMessages.scrollTop =
+                                adminAiMessages.scrollHeight;
+
+
+                        },
+                        1200
+                    );
+
+                }
+            )
+
+
+            /* -------------------------------------------------
+               ERROR
+            ------------------------------------------------- */
+
+            .catch(
+                function (error) {
+
+                    console.error(
+                        "ADMIN AI ERROR:",
+                        error
+                    );
+
+
+                    const thinking =
+                        document.getElementById(
+                            "adminAiThinking"
+                        );
+
+
+                    if (thinking) {
+
+                        thinking.remove();
+
+                    }
+
+
+                    const errorMessage =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    errorMessage.className =
+                        "admin-ai-message bot";
+
+
+                    const errorBubble =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    errorBubble.className =
+                        "admin-ai-bubble";
+
+
+                    errorBubble.textContent =
+                        "Sorry, something went wrong. Please try again.";
+
+
+                    errorMessage.appendChild(
+                        errorBubble
+                    );
+
+
+                    adminAiMessages.appendChild(
+                        errorMessage
+                    );
+
+
+                    adminAiMessages.scrollTop =
+                        adminAiMessages.scrollHeight;
+
+                }
+            );
+
+        }
+
+    }
+);
+
+</script>

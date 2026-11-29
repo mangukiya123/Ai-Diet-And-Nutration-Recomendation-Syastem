@@ -1,0 +1,1521 @@
+/* ==========================================
+   AI Diet Recommendation System
+   Premium Authentication UI
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    width:100%;
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(135deg,#edfdf2,#ffffff,#eefcf5);
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    padding:20px;
+
+}
+
+
+/* ===============================
+        Animated Background
+================================ */
+
+.bg-animation{
+
+    position:fixed;
+
+    width:100%;
+    height:100%;
+
+    top:0;
+    left:0;
+
+    z-index:-5;
+
+    overflow:hidden;
+
+}
+
+
+/* Floating Circles */
+
+.circle{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    filter:blur(10px);
+
+    opacity:.28;
+
+    animation:float 9s ease-in-out infinite;
+
+}
+
+
+.c1{
+
+    width:340px;
+    height:340px;
+
+    background:#22c55e;
+
+    left:-80px;
+    top:-80px;
+
+}
+
+
+.c2{
+
+    width:250px;
+    height:250px;
+
+    background:#4ade80;
+
+    right:-70px;
+    bottom:-60px;
+
+    animation-delay:2s;
+
+}
+
+
+.c3{
+
+    width:180px;
+    height:180px;
+
+    background:#bbf7d0;
+
+    top:40%;
+    left:42%;
+
+    animation-delay:4s;
+
+}
+
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0px) rotate(0deg);
+
+}
+
+50%{
+
+transform:translateY(-35px) rotate(18deg);
+
+}
+
+100%{
+
+transform:translateY(0px) rotate(0deg);
+
+}
+
+}
+
+
+/* ====================================
+            Main Container
+==================================== */
+
+.container{
+
+    width:1450px;
+
+    max-width:95%;
+
+    min-height:90vh;
+
+    height:auto;
+
+    display:grid;
+
+    grid-template-columns:48% 52%;
+
+    background:#fff;
+
+    border-radius:35px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 20px 80px rgba(0,0,0,.08);
+
+}
+
+
+/* ====================================
+            LEFT PANEL
+==================================== */
+
+.left-panel{
+
+    position:relative;
+
+    background:
+
+    linear-gradient(
+    180deg,
+    #eefdf3,
+    #f9fff9
+    );
+
+    padding:45px;
+
+    overflow:hidden;
+
+}
+
+
+/* Logo */
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:30px;
+
+    color:#16a34a;
+
+    font-weight:700;
+
+}
+
+
+.logo i{
+
+    font-size:38px;
+
+}
+
+
+/* Heading */
+
+.left-panel h1{
+
+    margin-top:30px;
+
+    font-size:48px;
+
+    line-height:1.15;
+
+    width:420px;
+
+}
+
+
+.left-panel h1 span{
+
+    color:#16a34a;
+
+}
+
+
+.left-panel p{
+
+    margin-top:25px;
+
+    color:#475569;
+
+    font-size:19px;
+
+    line-height:1.8;
+
+}
+
+
+/* ====================================
+      Floating Health Cards
+==================================== */
+
+.floating-card{
+
+    position:absolute;
+
+    width:170px;
+
+    padding:15px;
+
+    border-radius:18px;
+
+    background:
+
+    rgba(255,255,255,.9);
+
+    backdrop-filter:blur(15px);
+
+    box-shadow:
+
+    0 10px 25px rgba(0,0,0,.08);
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    transition:.35s;
+
+}
+
+
+.floating-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+
+.floating-card i{
+
+    width:50px;
+
+    height:50px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    font-size:20px;
+
+}
+
+
+.calories{
+
+top:420px;
+left:35px;
+
+}
+
+.calories i{
+
+    background:#ff7a00;
+
+}
+
+
+.water{
+
+    top:560px;
+
+    left:25px;
+
+}
+
+.water i{
+
+    background:#38bdf8;
+
+}
+
+
+.heart{
+
+    top:700px;
+
+    left:45px;
+
+}
+
+.heart i{
+
+    background:#ef4444;
+
+}
+
+
+.floating-card h3{
+
+    color:#111827;
+
+    font-size:21px;
+
+}
+
+
+.floating-card p{
+
+    margin-top:3px;
+
+    font-size:13px;
+
+    color:#64748b;
+
+}
+
+
+/* ====================================
+      Hero Images
+==================================== */
+
+.hero-image{
+
+position:absolute;
+
+right:20px;
+
+bottom:70px;
+
+z-index:2;
+
+}
+
+.hero-image::before{
+
+content:"";
+
+position:absolute;
+
+width:420px;
+
+height:420px;
+
+background:
+
+radial-gradient(circle,
+rgba(34,197,94,.25),
+transparent 70%);
+
+left:-40px;
+
+top:-40px;
+
+border-radius:50%;
+
+z-index:-1;
+
+}
+
+.hero-image img{
+
+    width:340px;
+
+    animation:heroFloat 5s ease-in-out infinite;
+
+}
+
+
+/* ==========================
+   Salad Bowl
+========================== */
+
+.food-image{
+
+    position:left;
+
+    bottom:15px;
+
+    left:40px;
+
+    width:280px;
+
+    z-index:2;
+
+    pointer-events:none;
+
+    animation:floatSalad 4s ease-in-out infinite;
+
+}
+
+.food-image img{
+
+    width:100%;
+
+    height:auto;
+
+    display:block;
+
+    filter:
+        drop-shadow(0 15px 30px rgba(34,197,94,.25));
+
+}
+
+/* Hero Animation */
+
+@keyframes heroFloat{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-18px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+/* ====================================
+            RIGHT PANEL
+==================================== */
+
+.right-panel{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#f8fff9,#ffffff);
+
+    position:relative;
+
+}
+
+
+/* ====================================
+            LOGIN CARD
+==================================== */
+
+.login-card{
+
+    width:520px;
+
+    background:rgba(255,255,255,.95);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:30px;
+
+    padding:45px;
+
+    box-shadow:
+
+        0 15px 45px rgba(0,0,0,.08);
+
+    animation:cardAnimation .8s ease;
+
+}
+
+
+@keyframes cardAnimation{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(50px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* ====================================
+        Login Icon
+==================================== */
+
+.login-icon{
+
+    width:110px;
+
+    height:110px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    background:#ecfdf3;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:#16a34a;
+
+    font-size:42px;
+
+    border:8px solid #d1fae5;
+
+    margin-bottom:25px;
+
+    animation:pulse 3s infinite;
+
+}
+
+
+@keyframes pulse{
+
+0%{
+
+transform:scale(1);
+
+}
+
+50%{
+
+transform:scale(1.08);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+
+
+/* ====================================
+        Titles
+==================================== */
+
+.login-card h2{
+
+    text-align:center;
+
+    font-size:42px;
+
+    color:#111827;
+
+    margin-bottom:10px;
+
+}
+
+
+.login-card p{
+
+    text-align:center;
+
+    color:#64748b;
+
+    margin-bottom:30px;
+
+}
+
+
+/* ====================================
+        Login As
+==================================== */
+
+/* ====================================
+        Login As
+==================================== */
+
+.role-box{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.role-box label{
+    width:150px;
+    cursor:pointer;
+    text-align:center;
+    border:2px solid #d1d5db;
+    border-radius:12px;
+    padding:12px;
+    transition:.3s;
+    background:white;
+    color:#111827;
+}
+
+.role-box input{
+    display:none;
+}
+
+.role-box span{
+    font-weight:600;
+    color:#111827 !important;
+}
+
+/* Selected User/Admin */
+.role-box label:has(input:checked){
+    background:#16a34a;
+    border-color:#16a34a;
+}
+
+/* Selected text */
+.role-box label:has(input:checked) span{
+    color:white !important;
+}
+
+/* Hover */
+.role-box label:hover{
+    border-color:#16a34a;
+}
+/* ====================================
+        Input Box
+==================================== */
+
+.input-box{
+
+    position:relative;
+
+    margin-bottom:22px;
+
+}
+
+
+.input-box input{
+
+    width:100%;
+
+    height:58px;
+
+    border-radius:14px;
+
+    border:1px solid #d1d5db;
+
+    padding-left:55px;
+
+    padding-right:55px;
+
+    font-size:15px;
+
+    outline:none;
+
+    transition:.3s;
+
+}
+
+
+.input-box input:focus{
+
+    border-color:#16a34a;
+
+    box-shadow:0 0 12px rgba(22,163,74,.15);
+
+}
+
+
+.input-box>i:first-child{
+
+    position:absolute;
+
+    left:20px;
+
+    top:20px;
+
+    color:#16a34a;
+
+    font-size:18px;
+
+}
+
+
+.toggle-password{
+
+    position:absolute;
+
+    right:20px;
+
+    top:20px;
+
+    color:#64748b;
+
+    cursor:pointer;
+
+}
+
+
+/* ====================================
+        Remember
+==================================== */
+
+.options{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:30px;
+
+    font-size:14px;
+
+}
+
+
+.options label{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+}
+
+
+.options input{
+
+    accent-color:#16a34a;
+
+}
+
+
+.options a{
+
+    color:#16a34a;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+
+
+/* ====================================
+        Login Button
+==================================== */
+
+.login-btn{
+
+    width:100%;
+
+    height:60px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:linear-gradient(90deg,#16a34a,#22c55e);
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+
+.login-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+
+    0 15px 30px rgba(22,163,74,.25);
+
+}
+
+
+.login-btn i{
+
+    margin-left:12px;
+
+}
+
+
+/* ====================================
+        Divider
+==================================== */
+
+.divider{
+
+    text-align:center;
+
+    margin:30px 0;
+
+    color:#64748b;
+
+    position:relative;
+
+}
+
+
+.divider::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:50%;
+
+    width:35%;
+
+    height:1px;
+
+    background:#ddd;
+
+}
+
+
+.divider::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:0;
+
+    top:50%;
+
+    width:35%;
+
+    height:1px;
+
+    background:#ddd;
+
+}
+
+
+/* ====================================
+        Social Login
+==================================== */
+
+.social-login{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+}
+
+
+.social-login div{
+
+    width:58px;
+
+    height:58px;
+
+    border-radius:15px;
+
+    border:1px solid #ddd;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-size:22px;
+
+}
+
+
+.social-login div:hover{
+
+    background:#16a34a;
+
+    color:white;
+
+    transform:translateY(-5px);
+
+}
+
+
+/* ====================================
+        Bottom Text
+==================================== */
+
+.bottom-text{
+
+    margin-top:35px;
+
+    text-align:center;
+
+    font-size:15px;
+
+}
+
+
+.bottom-text a{
+
+    color:#16a34a;
+
+    font-weight:700;
+
+    text-decoration:none;
+
+    margin-left:8px;
+
+}
+/*=========================================
+        PREMIUM DECORATIONS
+=========================================*/
+
+/* Floating Leaves */
+
+.left-panel::before{
+
+    content:"🍃";
+
+    position:absolute;
+
+    top:90px;
+
+    right:70px;
+
+    font-size:40px;
+
+    animation:leaf1 7s infinite ease-in-out;
+
+    opacity:.4;
+
+}
+
+.left-panel::after{
+
+    content:"🥗";
+
+    position:absolute;
+
+    top:250px;
+
+    right:140px;
+
+    font-size:50px;
+
+    animation:leaf2 8s infinite ease-in-out;
+
+    opacity:.35;
+
+}
+
+@keyframes leaf1{
+
+0%{
+
+transform:translateY(0px) rotate(0deg);
+
+}
+
+50%{
+
+transform:translateY(-25px) rotate(15deg);
+
+}
+
+100%{
+
+transform:translateY(0px) rotate(0deg);
+
+}
+
+}
+
+@keyframes leaf2{
+
+0%{
+
+transform:translateY(0px);
+
+}
+
+50%{
+
+transform:translateY(18px);
+
+}
+
+100%{
+
+transform:translateY(0px);
+
+}
+
+}
+
+
+/*=========================================
+        Glass Glow
+=========================================*/
+
+.login-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.login-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:300px;
+
+    height:300px;
+
+    background:rgba(34,197,94,.08);
+
+    border-radius:50%;
+
+    top:-150px;
+
+    right:-120px;
+
+}
+
+.login-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:220px;
+
+    height:220px;
+
+    background:rgba(34,197,94,.05);
+
+    border-radius:50%;
+
+    bottom:-110px;
+
+    left:-80px;
+
+}
+
+
+/*=========================================
+        Input Hover
+=========================================*/
+
+.input-box:hover{
+
+    transform:translateY(-2px);
+
+    transition:.3s;
+
+}
+
+
+/*=========================================
+        Floating Icons
+=========================================*/
+
+.fa-google{
+
+    color:#DB4437;
+
+}
+
+.fa-facebook-f{
+
+    color:#1877F2;
+
+}
+
+.fa-apple{
+
+    color:#111;
+
+}
+
+
+/*=========================================
+        Button Animation
+=========================================*/
+
+.login-btn{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.login-btn::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:50px;
+
+    height:250px;
+
+    background:rgba(255,255,255,.35);
+
+    left:-100px;
+
+    top:-60px;
+
+    transform:rotate(25deg);
+
+    transition:.8s;
+
+}
+
+.login-btn:hover::before{
+
+    left:130%;
+
+}
+
+
+/*=========================================
+        Floating Animation
+=========================================*/
+
+.floating-card{
+
+    animation:cardFloat 5s ease-in-out infinite;
+
+}
+
+.water{
+
+    animation-delay:1.5s;
+
+}
+
+.heart{
+
+    animation-delay:3s;
+
+}
+
+@keyframes cardFloat{
+
+0%{
+
+transform:translateY(0px);
+
+}
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+100%{
+
+transform:translateY(0px);
+
+}
+
+}
+
+
+/*=========================================
+        Scroll Bar
+=========================================*/
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#22c55e;
+
+    border-radius:20px;
+
+}
+
+
+/*=========================================
+        Responsive
+=========================================*/
+
+@media(max-width:1200px){
+
+.container{
+
+width:95%;
+
+height:auto;
+
+grid-template-columns:1fr;
+
+}
+
+.left-panel{
+
+display:none;
+
+}
+
+.right-panel{
+
+padding:40px;
+
+}
+
+.login-card{
+
+width:100%;
+
+max-width:500px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.login-card{
+
+padding:30px;
+
+}
+
+.login-card h2{
+
+font-size:32px;
+
+}
+
+.role-box{
+
+flex-direction:column;
+
+}
+
+.role-box label{
+
+width:100%;
+
+}
+
+.options{
+
+flex-direction:column;
+
+gap:15px;
+
+align-items:flex-start;
+
+}
+
+.social-login{
+
+gap:12px;
+
+}
+
+.social-login div{
+
+width:50px;
+
+height:50px;
+
+}
+
+}
+
+@media(max-width:500px){
+
+.login-card{
+
+padding:20px;
+
+}
+
+.logo{
+
+font-size:24px;
+
+}
+
+.login-icon{
+
+width:80px;
+
+height:80px;
+
+font-size:30px;
+
+}
+
+}
+/*==============================
+        Mouse Glow
+===============================*/
+
+.mouse-glow{
+
+position:fixed;
+
+width:220px;
+
+height:220px;
+
+border-radius:50%;
+
+pointer-events:none;
+
+background:radial-gradient(rgba(34,197,94,.18),transparent 70%);
+
+transform:translate(-50%,-50%);
+
+z-index:-1;
+
+transition:.05s;
+
+}
+
+
+/*==============================
+     Floating Food Emojis
+===============================*/
+
+.floating-emoji{
+
+position:fixed;
+
+bottom:-50px;
+
+animation:floatEmoji linear forwards;
+
+opacity:.5;
+
+pointer-events:none;
+
+z-index:0;
+
+}
+
+@keyframes floatEmoji{
+
+0%{
+
+transform:translateY(0) rotate(0deg);
+
+opacity:0;
+
+}
+
+15%{
+
+opacity:.6;
+
+}
+
+100%{
+
+transform:translateY(-120vh) rotate(360deg);
+
+opacity:0;
+
+}
+
+}
+
+/* ==========================
+   Register Page
+========================== */
+
+.register-card{
+
+    width:560px;
+
+    max-height:90vh;
+
+    overflow-y:auto;
+
+}
+
+.register-card::-webkit-scrollbar{
+
+    width:6px;
+
+}
+
+.register-card::-webkit-scrollbar-thumb{
+
+    background:#22c55e;
+
+    border-radius:10px;
+
+}
+
+.input-box select,
+.input-box textarea{
+
+    width:100%;
+
+    border:1px solid #d1d5db;
+
+    border-radius:14px;
+
+    padding:15px 18px 15px 55px;
+
+    font-size:15px;
+
+    outline:none;
+
+    resize:none;
+
+    background:white;
+
+}
+
+.input-box select:focus,
+.input-box textarea:focus{
+
+    border-color:#16a34a;
+
+    box-shadow:0 0 12px rgba(22,163,74,.15);
+
+}

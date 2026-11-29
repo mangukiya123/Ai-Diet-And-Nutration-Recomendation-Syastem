@@ -1,0 +1,77 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='admin_dashboard.css') }}">
+{% include 'components/admin_sidebar.html' %}
+
+<style>
+
+.main{
+    padding:30px;
+    background:#f4f7fb;
+    min-height:100vh;
+}
+
+.card{
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+table th{
+    background:#2563eb;
+    color:white;
+    padding:12px;
+}
+
+table td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:center;
+}
+
+tr:hover{
+    background:#f8fafc;
+}
+
+</style>
+
+<div class="main">
+
+<div class="card">
+
+<h2>📋 Prediction Logs</h2>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Dataset</th>
+    <th>Prediction</th>
+    <th>Value</th>
+    <th>Date & Time</th>
+</tr>
+
+{% for log in logs %}
+
+<tr>
+
+<td>{{ log[0] }}</td>
+<td>{{ log[1] }}</td>
+<td>{{ log[2] }}</td>
+<td>{{ log[3] }}</td>
+<td>{{ log[4] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>

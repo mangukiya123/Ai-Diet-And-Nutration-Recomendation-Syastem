@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Diet Dashboard</title>
+
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+{% include 'components/sidebar.html' %}
+
+
+<div class="main">
+
+<style>
+
+/* =====================================================
+   MAIN CONTAINER
+===================================================== */
+
+.planner-container {
+    max-width: 1200px;
+    margin: auto;
+    padding-bottom: 40px;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.page-header {
+    margin-bottom: 20px;
+}
+
+.page-header h1 {
+    margin-bottom: 5px;
+}
+
+.page-header p {
+    color: #666;
+    margin-top: 5px;
+}
+
+
+/* =====================================================
+   SUMMARY
+===================================================== */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.summary-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.08);
+}
+
+.summary-card .label {
+    color: #777;
+    font-size: 14px;
+}
+
+.summary-card .value {
+    font-size: 21px;
+    font-weight: 700;
+    margin-top: 7px;
+}
+
+
+/* =====================================================
+   CALENDAR
+===================================================== */
+
+.week-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin: 20px 0 25px;
+}
+
+.calendar-day {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 12px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all .2s ease;
+    user-select: none;
+}
+
+.calendar-day:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+.calendar-day .day-name {
+    display: block;
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 5px;
+}
+
+.calendar-day .day-number {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.calendar-day .month-name {
+    display: block;
+    font-size: 11px;
+    color: #888;
+    margin-top: 3px;
+}
+
+.calendar-day.active {
+    background: #16a34a;
+    color: white;
+    border-color: #16a34a;
+    box-shadow: 0 4px 12px rgba(22,163,74,.25);
+}
+
+.calendar-day.active .day-name,
+.calendar-day.active .month-name {
+    color: white;
+}
+
+
+/* =====================================================
+   DAY PLAN
+===================================================== */
+
+.planner-day {
+    display: block;
+    margin-bottom: 25px;
+}
+
+
+/* =====================================================
+   DAY CARD
+===================================================== */
+
+.day-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.08);
+}
+
+.day-card h2 {
+    color: #16a34a;
+    margin-bottom: 5px;
+}
+
+.day-date {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+
+/* =====================================================
+   MEAL GRID
+===================================================== */
+
+.meal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.meal-card {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 16px;
+    background: #fafafa;
+}
+
+.meal-card h3 {
+    margin-bottom: 3px;
+}
+
+.meal-time {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+
+/* =====================================================
+   FOOD
+===================================================== */
+
+.food-item {
+    background: white;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 10px;
+    border: 1px solid #eee;
+}
+
+.food-name {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.food-serving {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.food-nutrition {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.6;
+}
+
+.no-food {
+    color: #999;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+
+/* =====================================================
+   DAILY TOTAL
+===================================================== */
+
+.daily-total {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.total-item {
+    text-align: center;
+}
+
+.total-item span {
+    display: block;
+    color: #777;
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+.total-item strong {
+    font-size: 16px;
+}
+
+
+/* =====================================================
+   WEEKLY SUMMARY
+===================================================== */
+
+.weekly-summary {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.08);
+}
+
+.weekly-summary h2 {
+    margin-bottom: 20px;
+}
+
+.weekly-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .meal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .daily-total {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .weekly-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .week-calendar {
+        overflow-x: auto;
+        grid-template-columns: repeat(7, 75px);
+        padding-bottom: 5px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .weekly-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+
+
+<div class="planner-container">
+
+
+    <!-- =================================================
+         HEADER
+    ================================================== -->
+
+    <div class="page-header">
+
+        <h1>
+            📅 Weekly Diet Planner
+        </h1>
+
+        <p>
+            Your complete 7-day AI generated meal schedule.
+        </p>
+
+    </div>
+
+
+    <!-- =================================================
+         USER SUMMARY
+    ================================================== -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+
+            <div class="label">
+                Health Goal
+            </div>
+
+            <div class="value">
+                {{ goal }}
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="label">
+                Diet Preference
+            </div>
+
+            <div class="value">
+                {{ diet }}
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="label">
+                Daily Calories
+            </div>
+
+            <div class="value">
+                {{ calories }} kcal
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="label">
+                Protein Target
+            </div>
+
+            <div class="value">
+                {{ protein }} g
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         SMALL 7-DAY CALENDAR
+    ================================================== -->
+
+    <div class="week-calendar">
+
+        {% for date_key, day in weekly_plan.items() %}
+
+        <div
+            class="calendar-day {% if loop.first %}active{% endif %}"
+            onclick="showDay({{ loop.index0 }})"
+            id="calendar-day-{{ loop.index0 }}"
+        >
+
+            <span class="day-name">
+                {{ day.day_name[:3] }}
+            </span>
+
+            <span class="day-number">
+                {{ day.day_number }}
+            </span>
+
+            <span class="month-name">
+                {{ day.month_name[:3] }}
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- =================================================
+         7-DAY PLANS
+    ================================================== -->
+
+    {% for date_key, day in weekly_plan.items() %}
+
+    <div
+        class="day-card planner-day {% if loop.first %}active{% endif %}"
+        id="planner-day-{{ loop.index0 }}"
+    >
+
+        <!-- DAY HEADER -->
+
+        <h2>
+            📅 {{ day.day_name }}
+        </h2>
+
+        <div class="day-date">
+
+            {{ day.day_number }}
+            {{ day.month_name }}
+
+        </div>
+
+
+        <!-- =================================================
+             MEALS
+        ================================================== -->
+
+        <div class="meal-grid">
+
+
+            <!-- BREAKFAST -->
+
+            <div class="meal-card">
+
+                <h3>
+                    🥣 Breakfast
+                </h3>
+
+                <div class="meal-time">
+                    7:00 AM – 9:00 AM
+                </div>
+
+
+                {% if day.meals["Breakfast"] %}
+
+                    {% for food in day.meals["Breakfast"] %}
+
+                    <div class="food-item">
+
+                        <div class="food-name">
+                            {{ food.name }}
+                        </div>
+
+                        <div class="food-serving">
+
+                            Serving:
+
+                            <strong>
+                                {{ food.serving_grams }} g
+                            </strong>
+
+                        </div>
+
+                        <div class="food-nutrition">
+
+                            {{ food.calories }} kcal
+
+                            &nbsp; | &nbsp;
+
+                            {{ food.protein }} g protein
+
+                            &nbsp; | &nbsp;
+
+                            {{ food.carbs }} g carbs
+
+                            &nbsp; | &nbsp;
+
+                            {{ food.fat }} g fat
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="no-food">
+                        No breakfast recommendation available.
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- LUNCH -->
+
+            <div class="meal-card">
+
+                <h3>
+                    🍛 Lunch
+                </h3>
+
+                <div class="meal-time">
+                    12:00 PM – 2:00 PM
+                </div>
+
+
+                {% if day.meals["Lunch"] %}
+
+                    {% for food in day.meals["Lunch"] %}
+
+                    <div class="food-item">
+
+                        <div class="food-name">
+                            {{ food.name }}
+                        </div>
+
+                        <div class="food-serving">
+
+                            Serving:
+
+                            <strong>
+                                {{ food.serving_grams }} g
+                            </strong>
+
+                        </div>
+
+                        <div class="food-nutrition">
+
+                            {{ food.calories }} kcal
+
+                            &nbsp; | &nbsp;
+
+                            {{ food.protein }} g protein
+
+                            &nbsp; | &nbsp;
+
+                            {{ food.carbs }} g carbs
+
+                            &nbsp; | &nbsp;
+
+                            {{ food.fat }} g fat
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="no-food">
+                        No lunch recommendation available.
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- EVENING SNACK -->
+
+            <div class="meal-card">
+
+                <h3>
+                    🍎 Evening Snack
+                </h3>
+
+                <div class="meal-time">
+                    4:00 PM – 5:30 PM
+                </div>
+
+
+                {% if day.meals["Evening Snack"] %}
+
+                    {% for food in day.meals["Evening Snack"] %}
+
+                    <div class="food-item">
+
+                        <div class="food-name">
+                            {{ food.name }}
+                        </div>
+
+                        <div class="food-serving">
+
+                            Serving:
+
+                            <strong>
+                                {{ food.serving_grams }} g
+                            </strong>
+
+                        </div>
+
+                        <div class="food-nutrition">
+
+                            {{ food.calories }} kcal
+
+                            &nbsp; | &nbsp;
+
+                            {{ food.protein }} g protein
+
+                            &nbsp; | &nbsp;
+
+                            {{ food.carbs }} g carbs
+
+                            &nbsp; | &nbsp;
+
+                            {{ food.fat }} g fat
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="no-food">
+                        No snack recommendation available.
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- DINNER -->
+
+            <div class="meal-card">
+
+                <h3>
+                    🌙 Dinner
+                </h3>
+
+                <div class="meal-time">
+                    7:00 PM – 9:00 PM
+                </div>
+
+
+                {% if day.meals["Dinner"] %}
+
+                    {% for food in day.meals["Dinner"] %}
+
+                    <div class="food-item">
+
+                        <div class="food-name">
+                            {{ food.name }}
+                        </div>
+
+                        <div class="food-serving">
+
+                            Serving:
+
+                            <strong>
+                                {{ food.serving_grams }} g
+                            </strong>
+
+                        </div>
+
+                        <div class="food-nutrition">
+
+                            {{ food.calories }} kcal
+
+                            &nbsp; | &nbsp;
+
+                            {{ food.protein }} g protein
+
+                            &nbsp; | &nbsp;
+
+                            {{ food.carbs }} g carbs
+
+                            &nbsp; | &nbsp;
+
+                            {{ food.fat }} g fat
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="no-food">
+                        No dinner recommendation available.
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+             DAILY TOTALS
+        ================================================== -->
+
+        <div class="daily-total">
+
+            <div class="total-item">
+
+                <span>
+                    Calories
+                </span>
+
+                <strong>
+                    {% set ns = namespace(calories=0) %}
+
+                    {% for meal_name, foods in day.meals.items() %}
+
+                        {% for food in foods %}
+
+                            {% set ns.calories =
+                                ns.calories + food.calories %}
+
+                        {% endfor %}
+
+                    {% endfor %}
+
+                    {{ ns.calories|round(1) }} kcal
+                </strong>
+
+            </div>
+
+
+            <div class="total-item">
+
+                <span>
+                    Protein
+                </span>
+
+                <strong>
+
+                    {% set ns = namespace(protein=0) %}
+
+                    {% for meal_name, foods in day.meals.items() %}
+
+                        {% for food in foods %}
+
+                            {% set ns.protein =
+                                ns.protein + food.protein %}
+
+                        {% endfor %}
+
+                    {% endfor %}
+
+                    {{ ns.protein|round(1) }} g
+
+                </strong>
+
+            </div>
+
+
+            <div class="total-item">
+
+                <span>
+                    Carbohydrates
+                </span>
+
+                <strong>
+
+                    {% set ns = namespace(carbs=0) %}
+
+                    {% for meal_name, foods in day.meals.items() %}
+
+                        {% for food in foods %}
+
+                            {% set ns.carbs =
+                                ns.carbs + food.carbs %}
+
+                        {% endfor %}
+
+                    {% endfor %}
+
+                    {{ ns.carbs|round(1) }} g
+
+                </strong>
+
+            </div>
+
+
+            <div class="total-item">
+
+                <span>
+                    Fat
+                </span>
+
+                <strong>
+
+                    {% set ns = namespace(fat=0) %}
+
+                    {% for meal_name, foods in day.meals.items() %}
+
+                        {% for food in foods %}
+
+                            {% set ns.fat =
+                                ns.fat + food.fat %}
+
+                        {% endfor %}
+
+                    {% endfor %}
+
+                    {{ ns.fat|round(1) }} g
+
+                </strong>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+    {% endfor %}
+
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script>
+
+function showDay(dayIndex) {
+
+    const calendarDays =
+        document.querySelectorAll('.calendar-day');
+
+    calendarDays.forEach(function(day) {
+        day.classList.remove('active');
+    });
+
+    const selectedCalendarDay =
+        document.getElementById(
+            'calendar-day-' + dayIndex
+        );
+
+    const selectedDay =
+        document.getElementById(
+            'planner-day-' + dayIndex
+        );
+
+    if (selectedCalendarDay) {
+        selectedCalendarDay.classList.add('active');
+    }
+
+    if (selectedDay) {
+        selectedDay.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+}
+
+/* ==========================================
+   OPEN TODAY AUTOMATICALLY
+========================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        showDay(0);
+
+    }
+);
+
+</script>
+
+
+</div>
+
+</body>
+
+</html>

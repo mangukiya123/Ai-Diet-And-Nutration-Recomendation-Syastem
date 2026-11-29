@@ -1,0 +1,139 @@
+
+<link rel="stylesheet" href="{{ url_for('static', filename='admin_dashboard.css') }}">
+{% include 'components/admin_sidebar.html' %}
+<div class="main">
+<!DOCTYPE html>
+<html>
+<head>
+<title>Special Diet Plans</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+}
+
+.main{
+    padding:30px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.add-btn{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#2563eb;
+    color:white;
+    padding:14px;
+}
+
+td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+.edit,.delete{
+    color:white;
+    text-decoration:none;
+    padding:7px 12px;
+    border-radius:5px;
+}
+
+.edit{
+    background:#16a34a;
+}
+
+.delete{
+    background:#dc2626;
+}
+</style>
+
+</head>
+<body>
+
+
+
+<div class="header">
+<h1>Special Diet Plans</h1>
+<button class="add-btn">+ Add Diet Plan</button>
+</div>
+
+<div class="card">
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Diet Name</th>
+<th>Condition</th>
+<th>Calories</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Diabetic Diet</td>
+<td>Diabetes</td>
+<td>1800 kcal</td>
+<td>Active</td>
+<td>
+<a href="#" class="edit">Edit</a>
+<a href="#" class="delete">Delete</a>
+</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Heart Healthy Diet</td>
+<td>Heart Patient</td>
+<td>2000 kcal</td>
+<td>Active</td>
+<td>
+<a href="#" class="edit">Edit</a>
+<a href="#" class="delete">Delete</a>
+</td>
+</tr>
+
+</table>
+
+</div>
+
+
+</div>
+
+
+
+
+

@@ -1,0 +1,36 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='admin_dashboard.css') }}">
+{% include 'components/admin_sidebar.html' %}
+
+<div class="main">
+
+    <h1>{{ category_name }} Foods</h1>
+
+    <div class="card">
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Meal Name</th>
+                <th>Calories</th>
+                <th>Protein</th>
+                <th>Fat</th>
+                <th>Carbs</th>
+            </tr>
+
+            {% for food in foods %}
+            <tr>
+                <td>{{ food[0] }}</td>
+                <td>{{ food[1] }}</td>
+                <td>{{ food[3] }}</td>
+                <td>{{ food[4] }}</td>
+                <td>{{ food[5] }}</td>
+                <td>{{ food[6] }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>

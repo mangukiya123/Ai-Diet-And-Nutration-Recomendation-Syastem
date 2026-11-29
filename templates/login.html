@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Diet Recommendation System | Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='auth.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- Animated Background -->
+
+<div class="bg-animation">
+
+    <span class="circle c1"></span>
+    <span class="circle c2"></span>
+    <span class="circle c3"></span>
+
+</div>
+
+
+<div class="container">
+
+<!-- ================= LEFT PANEL ================= -->
+
+<div class="left-panel">
+
+<div class="logo">
+
+<i class="fa-solid fa-leaf"></i>
+
+<span>AI Diet</span>
+
+</div>
+
+
+<h1>
+
+AI Diet <br>
+
+Recommendation <br>
+
+<span>System</span>
+
+</h1>
+
+<p>
+
+Smart AI. Personalized Diet Plans.<br>
+
+Better Health Every Day.
+
+</p>
+
+
+
+<!-- Floating Cards -->
+
+<div class="floating-card calories">
+
+<i class="fa-solid fa-fire"></i>
+
+<div>
+
+<h3>1200</h3>
+
+<p>Daily Calories</p>
+
+</div>
+
+</div>
+
+
+
+<div class="floating-card water">
+
+<i class="fa-solid fa-droplet"></i>
+
+<div>
+
+<h3>2.5 L</h3>
+
+<p>Water Intake</p>
+
+</div>
+
+</div>
+
+
+
+<div class="floating-card heart">
+
+<i class="fa-solid fa-heart"></i>
+
+<div>
+
+<h3>85%</h3>
+
+<p>Health Score</p>
+
+</div>
+
+</div>
+
+
+
+<!-- Illustration -->
+
+<div class="hero-image">
+
+<img src="{{ url_for('static', filename='images/girl.png') }}">
+
+</div>
+
+
+
+
+</div>
+
+
+
+<!-- ================= RIGHT PANEL ================= -->
+
+<div class="right-panel">
+
+
+<div class="login-card">
+
+
+<div class="login-icon">
+
+<i class="fa-solid fa-user" id="loginIcon"></i>
+
+</div>
+
+<h2 id="loginTitle">
+Welcome Back!
+</h2>
+<p id="loginSubtitle">
+Login to continue your healthy journey
+</p>
+
+
+
+<form method="POST">
+
+
+<!-- Login As -->
+
+<div class="role-box">
+
+<label>
+<input type="radio"
+       id="userRole"
+       name="role"
+       value="user"
+       checked>
+
+<span>User</span>
+</label>
+
+<label>
+<input type="radio"
+       id="adminRole"
+       name="role"
+       value="admin">
+
+<span>Admin</span>
+</label>
+
+</div>
+
+
+
+
+<!-- Email -->
+
+<div class="input-box">
+
+<i class="fa-solid fa-envelope"></i>
+
+<input
+type="email"
+name="email"
+placeholder="Enter Email"
+required>
+
+</div>
+
+
+
+<!-- Password -->
+
+<div class="input-box">
+
+<i class="fa-solid fa-lock"></i>
+
+<input
+type="password"
+id="password"
+name="password"
+placeholder="Password"
+required>
+
+<i
+class="fa-solid fa-eye toggle-password"
+id="togglePassword">
+
+</i>
+
+</div>
+
+
+
+
+<div class="options">
+
+<label>
+
+<input type="checkbox">
+
+Remember Me
+
+</label>
+
+<a href="{{ url_for('forgot_password') }}">
+    Forgot Password?
+</a>
+</div>
+
+
+
+<button class="login-btn">
+
+Login
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</button>
+
+
+
+</form>
+
+
+
+<div class="divider">
+
+<span>
+
+OR CONTINUE WITH
+
+</span>
+
+</div>
+
+
+
+<div class="social-login">
+
+<div>
+
+<i class="fab fa-google"></i>
+
+</div>
+
+<div>
+
+<i class="fab fa-facebook-f"></i>
+
+</div>
+
+<div>
+
+<i class="fab fa-apple"></i>
+
+</div>
+
+</div>
+
+
+
+<div class="bottom-text" id="registerSection">
+
+Don't have an account?
+
+<a href="/register">
+
+Register Now
+
+</a>
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='auth.js') }}"></script>
+
+</body>
+
+</html>

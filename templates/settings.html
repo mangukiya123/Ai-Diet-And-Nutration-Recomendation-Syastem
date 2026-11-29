@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Settings | AI Diet</title>
+
+<link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    rel="stylesheet"
+>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}"
+>
+
+<style>
+
+.settings-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 10px 20px 50px;
+}
+
+.settings-container h1 {
+    margin-bottom: 20px;
+    color: #1f2937;
+}
+
+.setting-card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.08);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34,197,94,.10);
+}
+
+.password-title {
+    margin-top: 30px;
+    margin-bottom: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.password-title h2 {
+    font-size: 20px;
+    color: #1f2937;
+}
+
+.password-title p {
+    color: #6b7280;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.btn-save {
+    background: #22c55e;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.btn-save:hover {
+    background: #16a34a;
+    transform: translateY(-1px);
+}
+
+.message {
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.message.success {
+    background: #ecfdf5;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.message.error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+</style>
+
+</head>
+
+<body>
+
+{% include 'components/sidebar.html' %}
+
+<div class="main">
+
+<div class="settings-container">
+
+<h1>
+    ⚙ Settings
+</h1>
+
+
+<!-- =====================================================
+     FLASH MESSAGES
+===================================================== -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+        {% for category, message in messages %}
+
+            <div class="message {{ category }}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+{% endwith %}
+
+
+<!-- =====================================================
+     SETTINGS FORM
+===================================================== -->
+
+<div class="setting-card">
+
+<form
+    method="POST"
+    action="{{ url_for('settings') }}"
+>
+
+<!-- =====================================================
+     FULL NAME
+===================================================== -->
+
+<div class="form-group">
+
+<label for="full_name">
+    Full Name
+</label>
+
+<input
+    type="text"
+    id="full_name"
+    name="full_name"
+    value="{{ full_name }}"
+    placeholder="Enter your full name"
+    required
+>
+
+</div>
+
+
+<!-- =====================================================
+     EMAIL
+===================================================== -->
+
+<div class="form-group">
+
+<label for="email">
+    Email
+</label>
+
+<input
+    type="email"
+    id="email"
+    name="email"
+    value="{{ email }}"
+    placeholder="Enter your email"
+    required
+>
+
+</div>
+
+
+<!-- =====================================================
+     PASSWORD SECTION
+===================================================== -->
+
+<div class="password-title">
+
+<h2>
+    🔐 Change Password
+</h2>
+
+<p>
+    Leave the password fields empty if you do not want
+    to change your password.
+</p>
+
+</div>
+
+
+<!-- CURRENT PASSWORD -->
+
+<div class="form-group">
+
+<label for="current_password">
+    Current Password
+</label>
+
+<input
+    type="password"
+    id="current_password"
+    name="current_password"
+    placeholder="Enter current password"
+>
+
+</div>
+
+
+<!-- NEW PASSWORD -->
+
+<div class="form-group">
+
+<label for="new_password">
+    New Password
+</label>
+
+<input
+    type="password"
+    id="new_password"
+    name="new_password"
+    placeholder="Enter new password"
+>
+
+</div>
+
+
+<!-- CONFIRM PASSWORD -->
+
+<div class="form-group">
+
+<label for="confirm_password">
+    Confirm New Password
+</label>
+
+<input
+    type="password"
+    id="confirm_password"
+    name="confirm_password"
+    placeholder="Confirm new password"
+>
+
+</div>
+
+
+<!-- SAVE -->
+
+<button
+    type="submit"
+    class="btn-save"
+>
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Save Settings
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

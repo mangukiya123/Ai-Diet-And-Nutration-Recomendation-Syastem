@@ -1,0 +1,385 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='admin_dashboard.css') }}">
+{% include 'components/admin_sidebar.html' %}
+
+<style>
+
+.main{
+    padding:30px;
+    background:#f4f7fb;
+    min-height:100vh;
+}
+
+.header h1{
+    color:#1e293b;
+    margin-bottom:25px;
+}
+
+.stats-container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.stat-card{
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.stat-card h2{
+    color:#2563eb;
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.stat-card p{
+    color:#64748b;
+    font-size:15px;
+}
+
+.card{
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.card h2{
+    color:#1e293b;
+    margin-bottom:20px;
+}
+
+.form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.form-group label{
+    font-weight:600;
+    color:#334155;
+    margin-bottom:8px;
+}
+
+.form-group select,
+.form-group input{
+
+    height:45px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    padding:10px;
+    font-size:15px;
+
+}
+
+.predict-btn{
+
+    background:#16a34a;
+    color:#fff;
+    border:none;
+    padding:14px 30px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+
+}
+
+.predict-btn:hover{
+
+    background:#15803d;
+
+}
+
+.result-box{
+
+    background:#eff6ff;
+    border-left:5px solid #2563eb;
+    padding:20px;
+    border-radius:10px;
+
+}
+
+.result-box h3{
+
+    color:#2563eb;
+    margin-bottom:10px;
+
+}
+
+.result-box p{
+
+    font-size:18px;
+    color:#1e293b;
+
+}
+
+</style>
+
+<div class="main">
+
+<div class="header">
+<h1>🤖 AI Predictions</h1>
+</div>
+
+<!-- Statistics -->
+
+<div class="stats-container">
+
+<div class="stat-card">
+<h2>{{ dataset }}</h2>
+<p>Selected Dataset</p>
+</div>
+
+<div class="stat-card">
+<h2>{{ model_name }}</h2>
+<p>Model Used</p>
+</div>
+
+<div class="stat-card">
+<h2>{{ prediction_status }}</h2>
+<p>Status</p>
+</div>
+
+<div class="stat-card">
+<h2>{{ prediction_result }}</h2>
+<p>Prediction</p>
+</div>
+
+</div>
+
+<!-- Prediction Configuration -->
+
+<div class="card">
+
+<h2>Prediction Configuration</h2>
+
+<form action="{{ url_for('predict_ai') }}" method="POST">
+
+<div class="form-row">
+
+<div class="form-group">
+
+<label>Select Dataset</label>
+
+<select id="dataset" onchange="changeForm()">
+
+<option value="foods">Foods Dataset</option>
+
+<option value="nutrition">Nutrition Dataset</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>Select Model</label>
+
+<select>
+
+<option>Latest Trained Model</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+
+</div>
+
+<!-- Foods Input -->
+
+<div class="card" id="foodsForm">
+
+<h2>Foods Dataset Input</h2>
+
+<input type="hidden" name="dataset" value="foods">
+
+<div class="form-row">
+
+<div class="form-group">
+<label>Calories</label>
+<input type="number" step="any" name="calories" required>
+</div>
+
+<div class="form-group">
+<label>Protein</label>
+<input type="number" step="any" name="protein" required>
+</div>
+
+<div class="form-group">
+<label>Fat</label>
+<input type="number" step="any" name="fat" required>
+</div>
+
+<div class="form-group">
+<label>Carbohydrates</label>
+<input type="number" step="any" name="carbs" required>
+</div>
+
+<div class="form-group">
+<label>Preparation Time</label>
+<input type="number" step="any" name="prep_time" required>
+</div>
+
+<div class="form-group">
+<label>Number of Ingredients</label>
+<input type="number" step="any" name="num_ingredients" required>
+</div>
+
+<div class="form-group">
+<label>Vegan</label>
+<select name="vegan">
+<option value="1">Yes</option>
+<option value="0">No</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Vegetarian</label>
+<select name="vegetarian">
+<option value="1">Yes</option>
+<option value="0">No</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Keto</label>
+<select name="keto">
+<option value="1">Yes</option>
+<option value="0">No</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Paleo</label>
+<select name="paleo">
+<option value="1">Yes</option>
+<option value="0">No</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Gluten Free</label>
+<select name="gluten_free">
+<option value="1">Yes</option>
+<option value="0">No</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Mediterranean</label>
+<select name="mediterranean">
+<option value="1">Yes</option>
+<option value="0">No</option>
+</select>
+</div>
+
+</div>
+
+<button class="predict-btn">
+🤖 Predict Food
+</button>
+
+</div>
+
+</form>
+
+
+<!-- Nutrition Input -->
+<form action="{{ url_for('predict_nutrition') }}" method="POST">
+<div class="card" id="nutritionForm" style="display:none;">
+
+<h2>Nutrition Dataset Input</h2>
+
+<div class="form-row">
+
+<div class="form-group">
+<label>Calories</label>
+<input type="number" step="any" name="calories" required>
+</div>
+
+<div class="form-group">
+<label>Protein</label>
+<input type="number" step="any" name="protein" required>
+</div>
+
+<div class="form-group">
+<label>Fat</label>
+<input type="number" step="any" name="fat" required>
+</div>
+
+<div class="form-group">
+<label>Carbohydrates</label>
+<input type="number" step="any" name="carbs" required>
+</div>
+
+<div class="form-group">
+<label>Sugar</label>
+<input type="number" step="any" name="sugar"     required>
+</div>
+
+<div class="form-group">
+<label>Dietary Fiber</label>
+<input type="number" step="any" name="fiber" required>
+</div>
+
+</div>
+
+<button type="submit" class="predict-btn">
+🤖 Predict Nutrition
+</button>
+
+</div>
+</form>
+<!-- Result -->
+
+<div class="card">
+
+<h2>Prediction Result</h2>
+
+<div class="result-box">
+
+<h3>Result</h3>
+
+<p>{{ prediction_result }}</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function changeForm(){
+
+    let dataset = document.getElementById("dataset").value;
+
+    if(dataset === "foods"){
+
+        document.getElementById("foodsForm").style.display = "block";
+        document.getElementById("nutritionForm").style.display = "none";
+
+    }else{
+
+        document.getElementById("foodsForm").style.display = "none";
+        document.getElementById("nutritionForm").style.display = "block";
+
+    }
+
+}
+
+</script>

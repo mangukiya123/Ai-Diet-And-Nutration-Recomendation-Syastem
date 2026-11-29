@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Plan Review | AI Diet</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+    <style>
+
+        .review-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .review-card {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .review-title {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .review-subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .plan-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .info-box {
+            background: #f7f9f8;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .info-box strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+
+        .rating input {
+            display: none;
+        }
+
+        .rating label {
+            font-size: 32px;
+            color: #ccc;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .rating input:checked ~ label,
+        .rating label:hover,
+        .rating label:hover ~ label {
+            color: #f5b301;
+        }
+
+        .weight-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .upload-box {
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .upload-box input {
+            border: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #2e7d32;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .submit-btn:hover {
+            background: #256628;
+        }
+
+        @media (max-width: 700px) {
+
+            .plan-info {
+                grid-template-columns: 1fr;
+            }
+
+            .weight-row {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+  {% include 'components/sidebar.html' %}
+<body>
+
+<div class="review-container">
+
+    <div class="review-card">
+
+        <h1 class="review-title">
+            Review Your Diet Plan
+        </h1>
+
+        <p class="review-subtitle">
+            Tell us about your experience with the plan and daily meal verification.
+        </p>
+
+
+        <!-- PLAN INFORMATION -->
+
+        <div class="plan-info">
+
+            <div class="info-box">
+                <strong>Health Goal</strong>
+                {{ goal }}
+            </div>
+
+            <div class="info-box">
+                <strong>Diet Preference</strong>
+                {{ diet }}
+            </div>
+
+            <div class="info-box">
+                <strong>Cuisine</strong>
+                {{ cuisine }}
+            </div>
+
+        </div>
+
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+
+            <!-- ===================================== -->
+            <!-- PLAN EXPERIENCE -->
+            <!-- ===================================== -->
+
+            <h2 class="section-title">
+                Plan Experience
+            </h2>
+
+
+            <!-- RATING -->
+
+            <div class="form-group">
+
+                <label>
+                    How would you rate your diet plan?
+                </label>
+
+                <div class="rating">
+
+                    <input
+                        type="radio"
+                        id="star5"
+                        name="rating"
+                        value="5"
+                        required
+                    >
+                    <label for="star5">★</label>
+
+                    <input
+                        type="radio"
+                        id="star4"
+                        name="rating"
+                        value="4"
+                    >
+                    <label for="star4">★</label>
+
+                    <input
+                        type="radio"
+                        id="star3"
+                        name="rating"
+                        value="3"
+                    >
+                    <label for="star3">★</label>
+
+                    <input
+                        type="radio"
+                        id="star2"
+                        name="rating"
+                        value="2"
+                    >
+                    <label for="star2">★</label>
+
+                    <input
+                        type="radio"
+                        id="star1"
+                        name="rating"
+                        value="1"
+                    >
+                    <label for="star1">★</label>
+
+                </div>
+
+            </div>
+
+
+            <!-- PLAN WORKED -->
+
+            <div class="form-group">
+
+                <label for="plan_worked">
+                    Did the plan work for you?
+                </label>
+
+                <select
+                    name="plan_worked"
+                    id="plan_worked"
+                    required
+                >
+
+                    <option value="">
+                        Select an option
+                    </option>
+
+                    <option value="Yes">
+                        Yes
+                    </option>
+
+                    <option value="Partially">
+                        Partially
+                    </option>
+
+                    <option value="No">
+                        No
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- PLAN EASE -->
+
+            <div class="form-group">
+
+                <label for="plan_ease">
+                    How easy was the diet plan to follow?
+                </label>
+
+                <select
+                    name="plan_ease"
+                    id="plan_ease"
+                    required
+                >
+
+                    <option value="">
+                        Select an option
+                    </option>
+
+                    <option value="Very Easy">
+                        Very Easy
+                    </option>
+
+                    <option value="Easy">
+                        Easy
+                    </option>
+
+                    <option value="Moderate">
+                        Moderate
+                    </option>
+
+                    <option value="Difficult">
+                        Difficult
+                    </option>
+
+                    <option value="Very Difficult">
+                        Very Difficult
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- PREFERENCE MATCH -->
+
+            <div class="form-group">
+
+                <label for="preference_match">
+                    Did the recommended meals match your dietary preferences?
+                </label>
+
+                <select
+                    name="preference_match"
+                    id="preference_match"
+                    required
+                >
+
+                    <option value="">
+                        Select an option
+                    </option>
+
+                    <option value="Yes">
+                        Yes
+                    </option>
+
+                    <option value="Partially">
+                        Partially
+                    </option>
+
+                    <option value="No">
+                        No
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- DURATION -->
+
+            <div class="form-group">
+
+                <label for="duration_followed">
+                    How long did you follow the plan?
+                </label>
+
+                <select
+                    name="duration_followed"
+                    id="duration_followed"
+                    required
+                >
+
+                    <option value="">
+                        Select duration
+                    </option>
+
+                    <option value="7 Days">
+                        7 Days
+                    </option>
+
+                    <option value="15 Days">
+                        15 Days
+                    </option>
+
+                    <option value="1 Month">
+                        1 Month
+                    </option>
+
+                    <option value="2 Months">
+                        2 Months
+                    </option>
+
+                    <option value="3 Months">
+                        3 Months
+                    </option>
+
+                    <option value="More than 3 Months">
+                        More than 3 Months
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- ===================================== -->
+            <!-- DAILY MEAL VERIFICATION -->
+            <!-- ===================================== -->
+
+            <h2 class="section-title">
+                Daily Meal Verification
+            </h2>
+
+
+            <!-- CONSISTENCY -->
+
+            <div class="form-group">
+
+                <label for="plan_following_consistency">
+                    How consistently did you follow your daily meal plan?
+                </label>
+
+                <select
+                    name="plan_following_consistency"
+                    id="plan_following_consistency"
+                    required
+                >
+
+                    <option value="">
+                        Select an option
+                    </option>
+
+                    <option value="Very Consistently">
+                        Very Consistently
+                    </option>
+
+                    <option value="Consistently">
+                        Consistently
+                    </option>
+
+                    <option value="Sometimes">
+                        Sometimes
+                    </option>
+
+                    <option value="Rarely">
+                        Rarely
+                    </option>
+
+                    <option value="Not at all">
+                        Not at all
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- VERIFICATION EASE -->
+
+            <div class="form-group">
+
+                <label for="verification_ease">
+                    How easy was it to complete the daily meal verification?
+                </label>
+
+                <select
+                    name="verification_ease"
+                    id="verification_ease"
+                    required
+                >
+
+                    <option value="">
+                        Select an option
+                    </option>
+
+                    <option value="Very Easy">
+                        Very Easy
+                    </option>
+
+                    <option value="Easy">
+                        Easy
+                    </option>
+
+                    <option value="Moderate">
+                        Moderate
+                    </option>
+
+                    <option value="Difficult">
+                        Difficult
+                    </option>
+
+                    <option value="Very Difficult">
+                        Very Difficult
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- VERIFICATION HELP -->
+
+            <div class="form-group">
+
+                <label for="verification_help">
+                    Did daily meal verification help you stay on track?
+                </label>
+
+                <select
+                    name="verification_help"
+                    id="verification_help"
+                    required
+                >
+
+                    <option value="">
+                        Select an option
+                    </option>
+
+                    <option value="Yes, a lot">
+                        Yes, a lot
+                    </option>
+
+                    <option value="Yes, somewhat">
+                        Yes, somewhat
+                    </option>
+
+                    <option value="Not much">
+                        Not much
+                    </option>
+
+                    <option value="No">
+                        No
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- ===================================== -->
+            <!-- PROGRESS -->
+            <!-- ===================================== -->
+
+            <h2 class="section-title">
+                Progress
+            </h2>
+
+
+            <!-- WEIGHT -->
+
+            <div class="weight-row">
+
+                <div class="form-group">
+
+                    <label for="before_weight">
+                        Before Weight (kg)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="before_weight"
+                        id="before_weight"
+                        step="0.1"
+                        min="1"
+                        placeholder="Enter before weight"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="current_weight">
+                        Current Weight (kg)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="current_weight"
+                        id="current_weight"
+                        step="0.1"
+                        min="1"
+                        placeholder="Enter current weight"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- RESULT -->
+
+            <div class="form-group">
+
+                <label for="result_experienced">
+                    What result did you experience?
+                </label>
+
+                <select
+                    name="result_experienced"
+                    id="result_experienced"
+                    required
+                >
+
+                    <option value="">
+                        Select result
+                    </option>
+
+                    <option value="Weight decreased">
+                        Weight decreased
+                    </option>
+
+                    <option value="Weight increased">
+                        Weight increased
+                    </option>
+
+                    <option value="Weight maintained">
+                        Weight maintained
+                    </option>
+
+                    <option value="No noticeable change">
+                        No noticeable change
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- IMAGE -->
+
+            <div class="form-group">
+
+                <label>
+                    Progress Image (Optional)
+                </label>
+
+                <div class="upload-box">
+
+                    <input
+                        type="file"
+                        name="progress_image"
+                        accept="image/*"
+                    >
+
+                    <p>
+                        Upload a progress photo if you wish.
+                    </p>
+
+                </div>
+
+            </div>
+
+<!-- VIDEO -->
+
+<div class="form-group">
+
+    <label>
+        Progress Video (Optional)
+    </label>
+
+    <div class="upload-box">
+
+        <input
+            type="file"
+            name="progress_video"
+            accept="video/*"
+        >
+
+        <p>
+            Upload a progress video if you wish.
+        </p>
+
+    </div>
+
+</div>
+            <!-- ===================================== -->
+            <!-- REVIEW -->
+            <!-- ===================================== -->
+
+            <h2 class="section-title">
+                Your Review
+            </h2>
+
+
+            <div class="form-group">
+
+                <label for="review_message">
+                    Share your experience
+                </label>
+
+                <textarea
+                    name="review_message"
+                    id="review_message"
+                    placeholder="Tell us about your experience with the diet plan and daily meal verification..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+                class="submit-btn"
+            >
+                Submit Plan Review
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

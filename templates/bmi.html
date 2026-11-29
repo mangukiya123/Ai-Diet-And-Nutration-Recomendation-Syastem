@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Diet Dashboard</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="main">
+{% include 'components/sidebar.html' %}
+
+<style>
+
+.bmi-container{
+    max-width:1100px;
+    margin:auto;
+    left:30 0px;
+}
+
+.page-title{
+    margin-bottom:25px;
+}
+
+.page-title h1{
+    color:#111827;
+}
+
+.bmi-card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.form-group label{
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.form-group input{
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    outline:none;
+}
+
+.form-group input:focus{
+    border-color:#22c55e;
+}
+
+.btn-calculate{
+    margin-top:25px;
+    padding:14px 25px;
+    background:#22c55e;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.btn-calculate:hover{
+    background:#16a34a;
+}
+
+.result-box{
+    margin-top:30px;
+    background:#f0fdf4;
+    border-left:5px solid #22c55e;
+    padding:20px;
+    border-radius:12px;
+}
+
+.result-box h2{
+    color:#16a34a;
+    margin-bottom:10px;
+}
+
+.bmi-table{
+    margin-top:30px;
+    width:100%;
+    border-collapse:collapse;
+}
+
+.bmi-table th{
+    background:#22c55e;
+    color:white;
+    padding:12px;
+}
+
+.bmi-table td{
+    padding:12px;
+    border:1px solid #e5e7eb;
+}
+
+.tip-card{
+    margin-top:25px;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.tip-card h3{
+    color:#16a34a;
+    margin-bottom:10px;
+}
+
+@media(max-width:768px){
+
+.form-grid{
+    grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+<div class="bmi-container">
+
+<div class="page-title">
+    <h1>⚖️ BMI Calculator</h1>
+    <p>Calculate your Body Mass Index and health status.</p>
+</div>
+
+<div class="bmi-card">
+
+<form method="POST" action="{{ url_for('bmi') }}">
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Height (cm)</label>
+<input 
+type="number" 
+name="height"
+placeholder="Enter Height"
+required>
+</div>
+
+
+<div class="form-group">
+<label>Weight (kg)</label>
+<input 
+type="number" 
+name="weight"
+placeholder="Enter Weight"
+required>
+</div>
+
+</div>
+
+
+<button type="submit" class="btn-calculate">
+Calculate BMI
+</button>
+
+
+</form>
+{% if bmi is not none %}
+
+<div class="result-box">
+
+<h2>Your BMI Result</h2>
+
+<p>
+<strong>BMI:</strong> {{ bmi }}
+</p>
+
+
+<p>
+<strong>Category:</strong> {{ category }}
+</p>
+
+
+<p>
+<strong>Status:</strong> {{ status }}
+</p>
+
+</div>
+
+{% endif %}
+
+<table class="bmi-table">
+
+<tr>
+<th>BMI Range</th>
+<th>Category</th>
+</tr>
+
+<tr>
+<td>Below 18.5</td>
+<td>Underweight</td>
+</tr>
+
+<tr>
+<td>18.5 - 24.9</td>
+<td>Normal Weight</td>
+</tr>
+
+<tr>
+<td>25 - 29.9</td>
+<td>Overweight</td>
+</tr>
+
+<tr>
+<td>30+</td>
+<td>Obese</td>
+</tr>
+
+</table>
+
+<div class="tip-card">
+
+<h3>💡 Health Tips</h3>
+
+{% if category == "Underweight" %}
+
+<ul>
+<li>Increase your calorie intake with nutritious foods.</li>
+<li>Include protein-rich foods like eggs, pulses, dairy, and nuts.</li>
+<li>Eat frequent balanced meals throughout the day.</li>
+<li>Do strength exercises to build healthy muscle.</li>
+</ul>
+
+
+{% elif category == "Normal Weight" %}
+
+<ul>
+<li>Maintain your current healthy lifestyle.</li>
+<li>Continue eating a balanced diet with enough protein and fiber.</li>
+<li>Exercise regularly to maintain fitness.</li>
+<li>Drink enough water and monitor your health regularly.</li>
+</ul>
+
+
+{% elif category == "Overweight" %}
+
+<ul>
+<li>Focus on a balanced calorie-controlled diet.</li>
+<li>Increase vegetables, fruits, and high-fiber foods.</li>
+<li>Reduce sugary drinks and processed foods.</li>
+<li>Add regular walking or cardio exercises.</li>
+</ul>
+
+
+{% elif category == "Obese" %}
+
+<ul>
+<li>Consider a structured weight management plan.</li>
+<li>Choose nutrient-rich foods with controlled portions.</li>
+<li>Increase daily physical activity gradually.</li>
+<li>Consult a healthcare professional for personalized advice.</li>
+</ul>
+
+
+{% else %}
+
+<ul>
+<li>Calculate your BMI to get personalized health tips.</li>
+</ul>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+
+</body>
+</html>

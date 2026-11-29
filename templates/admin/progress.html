@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Progress Tracking</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin_dashboard.css') }}">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #111827;
+            font-size: 28px;
+        }
+
+        .search {
+            margin-bottom: 25px;
+        }
+
+        .search input {
+            width: 320px;
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1300px;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+            padding: 14px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+            color: #374151;
+            white-space: nowrap;
+        }
+
+        tr:hover {
+            background: #f1f5f9;
+        }
+
+        .positive {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .negative {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .neutral {
+            color: #6b7280;
+            font-weight: bold;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .progressing {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .maintaining {
+            background: #fef3c7;
+            color: #a16207;
+        }
+
+        .attention {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .updated {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #6b7280;
+        }
+
+        @media (max-width: 768px) {
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .search input {
+                width: 100%;
+            }
+
+        }
+.progress-container {
+    width: 150px;
+    margin: auto;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #2563eb;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #2563eb;
+}
+    </style>
+
+</head>
+
+
+<body>
+
+{% include 'components/admin_sidebar.html' %}
+
+
+<div class="main">
+
+    <div class="header">
+
+        <h1>Progress Tracking</h1>
+
+    </div>
+
+
+    <div class="search">
+
+        <input
+            type="text"
+            id="progressSearch"
+            placeholder="Search user, email or goal..."
+            onkeyup="searchProgress()">
+
+    </div>
+
+
+    <div class="card">
+
+        <table id="progressTable">
+
+            <thead>
+
+                <tr>
+
+                    <th>User ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Goal</th>
+
+                    <th>Starting Weight</th>
+                    <th>Current Weight</th>
+                    <th>Weight Change</th>
+                    <th>Progress</th>
+
+                    <th>Starting BMI</th>
+                    <th>Current BMI</th>
+                    <th>BMI Change</th>
+
+                    <th>Meal Verification</th>
+                    <th>Status</th>
+                    <th>Last Updated</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% if progress_records %}
+
+                {% for record in progress_records %}
+
+                <tr>
+
+                    <td>{{ record.user_id }}</td>
+
+                    <td>{{ record.name }}</td>
+
+                    <td>{{ record.email }}</td>
+
+                    <td>{{ record.goal }}</td>
+
+
+                    <td>
+                        {% if record.starting_weight is not none %}
+                            {{ "%.1f"|format(record.starting_weight) }} kg
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+
+                    <td>
+                        {% if record.current_weight is not none %}
+                            {{ "%.1f"|format(record.current_weight) }} kg
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+
+                    <td>
+
+    {% if record.weight_change > 0 %}
+
+        <span class="negative">
+            +{{ "%.1f"|format(record.weight_change) }} kg
+        </span>
+
+    {% elif record.weight_change < 0 %}
+
+        <span class="positive">
+            {{ "%.1f"|format(record.weight_change) }} kg
+        </span>
+
+    {% else %}
+
+        <span class="neutral">
+            0 kg
+        </span>
+
+    {% endif %}
+
+</td>
+
+
+<!-- =========================
+     PROGRESS PERCENTAGE
+========================= -->
+
+<td>
+
+    <div class="progress-container">
+
+        <div class="progress-bar">
+
+            <div
+                class="progress-fill"
+                style="width: {{ record.progress_percentage }}%;">
+            </div>
+
+        </div>
+
+        <span class="progress-text">
+            {{ record.progress_percentage }}%
+        </span>
+
+    </div>
+
+</td>
+
+
+<!-- =========================
+     STARTING BMI
+========================= -->
+
+<td>
+
+    {% if record.starting_bmi is not none %}
+
+        {{ "%.1f"|format(record.starting_bmi) }}
+
+    {% else %}
+
+        -
+
+    {% endif %}
+
+</td>
+
+
+                    <td>
+                        {% if record.current_bmi is not none %}
+                            {{ "%.1f"|format(record.current_bmi) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+
+                    <td>
+
+                        {% if record.bmi_change > 0 %}
+
+                            <span class="negative">
+                                +{{ "%.1f"|format(record.bmi_change) }}
+                            </span>
+
+                        {% elif record.bmi_change < 0 %}
+
+                            <span class="positive">
+                                {{ "%.1f"|format(record.bmi_change) }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="neutral">
+                                0
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+                        {{ record.verification_count }}
+                    </td>
+
+
+                    <td>
+
+                        {% if record.progress_status == 'Progressing' %}
+
+                            <span class="status progressing">
+                                Progressing
+                            </span>
+
+                        {% elif record.progress_status == 'Maintaining' %}
+
+                            <span class="status maintaining">
+                                Maintaining
+                            </span>
+
+                        {% elif record.progress_status == 'Needs Attention' %}
+
+                            <span class="status attention">
+                                Needs Attention
+                            </span>
+
+                        {% else %}
+
+                            <span class="status updated">
+                                Updated
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if record.last_updated %}
+
+                            {{ record.last_updated.strftime('%d-%m-%Y') }}
+
+                        {% else %}
+
+                            -
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="13" class="empty-state">
+
+                        No progress records found.
+
+                    </td>
+
+                </tr>
+
+            {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function searchProgress() {
+
+    const input = document
+        .getElementById("progressSearch")
+        .value
+        .toLowerCase();
+
+    const rows = document
+        .getElementById("progressTable")
+        .getElementsByTagName("tbody")[0]
+        .getElementsByTagName("tr");
+
+    for (let i = 0; i < rows.length; i++) {
+
+        const text = rows[i]
+            .innerText
+            .toLowerCase();
+
+        rows[i].style.display =
+            text.includes(input) ? "" : "none";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

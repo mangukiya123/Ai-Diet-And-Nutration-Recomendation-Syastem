@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Health Records</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin_dashboard.css') }}">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        /* =========================
+           HEADER
+        ========================== */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #111827;
+            font-size: 28px;
+        }
+
+        /* =========================
+           SEARCH
+        ========================== */
+
+        .search {
+            margin: 25px 0;
+        }
+
+        .search input {
+            width: 320px;
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search input:focus {
+            border-color: #2563eb;
+        }
+
+        /* =========================
+           TABLE CARD
+        ========================== */
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1300px;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+            padding: 14px;
+            text-align: center;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+            color: #374151;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        tr:hover {
+            background: #f1f5f9;
+        }
+
+        /* =========================
+           BMI BADGE
+        ========================== */
+
+        .bmi {
+            font-weight: bold;
+        }
+
+        .bmi-normal {
+            color: #16a34a;
+        }
+
+        .bmi-warning {
+            color: #ca8a04;
+        }
+
+        .bmi-danger {
+            color: #dc2626;
+        }
+
+        /* =========================
+           GOAL BADGE
+        ========================== */
+
+        .goal-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        /* =========================
+           EMPTY STATE
+        ========================== */
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media (max-width: 768px) {
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .search input {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+{% include 'components/admin_sidebar.html' %}
+
+
+<div class="main">
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <div class="header">
+
+        <h1>Health Records</h1>
+
+    </div>
+
+
+    <!-- =========================
+         SEARCH
+    ========================== -->
+
+    <div class="search">
+
+        <input
+            type="text"
+            id="healthSearch"
+            placeholder="Search user, email or goal..."
+            onkeyup="searchHealthRecords()">
+
+    </div>
+
+
+    <!-- =========================
+         TABLE
+    ========================== -->
+
+    <div class="card">
+
+        <table id="healthTable">
+
+            <thead>
+
+                <tr>
+
+                    <th>Assessment ID</th>
+
+                    <th>User ID</th>
+
+                    <th>Name</th>
+
+                    <th>Email</th>
+
+                    <th>Age</th>
+
+                    <th>Gender</th>
+
+                    <th>Height</th>
+
+                    <th>Weight</th>
+
+                    <th>BMI</th>
+
+                    <th>Goal</th>
+
+                    <th>Activity Level</th>
+
+                    <th>Diet Preference</th>
+
+                    <th>Created At</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% if health_records %}
+
+                    {% for record in health_records %}
+
+                    <tr>
+
+                        <!-- Assessment ID -->
+
+                        <td>
+                            {{ record[0] }}
+                        </td>
+
+
+                        <!-- User ID -->
+
+                        <td>
+                            {{ record[1] }}
+                        </td>
+
+
+                        <!-- Name -->
+
+                        <td>
+                            {{ record[2] }}
+                        </td>
+
+
+                        <!-- Email -->
+
+                        <td>
+                            {{ record[3] }}
+                        </td>
+
+
+                        <!-- Age -->
+
+                        <td>
+                            {{ record[4] }}
+                        </td>
+
+
+                        <!-- Gender -->
+
+                        <td>
+                            {{ record[5] }}
+                        </td>
+
+
+                        <!-- Height -->
+
+                        <td>
+                            {{ record[6] }} cm
+                        </td>
+
+
+                        <!-- Weight -->
+
+                        <td>
+                            {{ record[7] }} kg
+                        </td>
+
+
+                        <!-- BMI -->
+
+                        <td>
+
+                            {% if record[8] %}
+
+                                {% if record[8] < 18.5 %}
+
+                                    <span class="bmi bmi-warning">
+                                        {{ "%.1f"|format(record[8]) }}
+                                    </span>
+
+                                {% elif record[8] < 25 %}
+
+                                    <span class="bmi bmi-normal">
+                                        {{ "%.1f"|format(record[8]) }}
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="bmi bmi-danger">
+                                        {{ "%.1f"|format(record[8]) }}
+                                    </span>
+
+                                {% endif %}
+
+                            {% else %}
+
+                                -
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- Goal -->
+
+                        <td>
+
+                            <span class="goal-badge">
+                                {{ record[9] }}
+                            </span>
+
+                        </td>
+
+
+                        <!-- Activity -->
+
+                        <td>
+                            {{ record[10] }}
+                        </td>
+
+
+                        <!-- Diet -->
+
+                        <td>
+                            {{ record[11] }}
+                        </td>
+
+
+                        <!-- Created -->
+
+                        <td>
+
+                            {% if record[12] %}
+
+                                {{ record[12].strftime('%d-%m-%Y') }}
+
+                            {% else %}
+
+                                -
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+
+                        <td
+                            colspan="13"
+                            class="empty-state">
+
+                            No health assessment records found.
+
+                        </td>
+
+                    </tr>
+
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     SEARCH SCRIPT
+========================== -->
+
+<script>
+
+function searchHealthRecords() {
+
+    const input = document
+        .getElementById("healthSearch")
+        .value
+        .toLowerCase();
+
+    const rows = document
+        .getElementById("healthTable")
+        .getElementsByTagName("tbody")[0]
+        .getElementsByTagName("tr");
+
+    for (let i = 0; i < rows.length; i++) {
+
+        const rowText = rows[i]
+            .innerText
+            .toLowerCase();
+
+        if (rowText.includes(input)) {
+
+            rows[i].style.display = "";
+
+        } else {
+
+            rows[i].style.display = "none";
+
+        }
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

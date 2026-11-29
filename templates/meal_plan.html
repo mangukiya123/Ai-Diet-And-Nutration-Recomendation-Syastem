@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meal Plan - AI Diet</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        .meal-plan-container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+        /* Summary */
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+        }
+
+        .summary-card i {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ecfdf5;
+            color: #16a34a;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .summary-card h3 {
+            margin: 0 0 5px;
+            color: #111827;
+        }
+
+        .summary-card p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* Main */
+
+        .meal-plan-card {
+            background: white;
+            padding: 28px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        .section-title {
+            color: #16a34a;
+            margin-bottom: 6px;
+        }
+
+        .section-subtitle {
+            color: #6b7280;
+            margin-bottom: 25px;
+        }
+
+        /* Meal */
+
+        .meal-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 20px;
+            background: #f9fafb;
+        }
+
+        .meal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .meal-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .meal-title i {
+            color: #16a34a;
+        }
+
+        .meal-title h3 {
+            margin: 0;
+            color: #111827;
+        }
+
+        .meal-time {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        /* Food */
+
+        .food-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .food-item {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .food-item h4 {
+            margin: 0 0 8px;
+            color: #111827;
+        }
+
+        .nutrition-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .nutrition-tag {
+            background: #ecfdf5;
+            color: #15803d;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        /* Advice */
+
+        .meal-advice {
+            margin-top: 25px;
+            padding: 20px;
+            background: #ecfdf5;
+            border-left: 5px solid #22c55e;
+            border-radius: 14px;
+        }
+
+        .meal-advice h3 {
+            color: #15803d;
+            margin-bottom: 10px;
+        }
+
+        .meal-advice ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .meal-advice li {
+            margin-bottom: 6px;
+            color: #374151;
+        }
+
+        @media(max-width: 900px) {
+
+            .summary-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .food-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .meal-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+{% include 'components/sidebar.html' %}
+
+<div class="main">
+
+    <div class="meal-plan-container">
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+            <h1>
+                🍽️ Personalized Meal Plan
+            </h1>
+
+            <p>
+                Your daily meal plan based on your health profile and nutrition requirements.
+            </p>
+
+        </div>
+
+
+        <!-- SUMMARY CARDS -->
+
+        <div class="summary-cards">
+
+            <div class="summary-card">
+
+                <i class="fa-solid fa-bullseye"></i>
+
+                <h3>{{ goal }}</h3>
+
+                <p>Health Goal</p>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <i class="fa-solid fa-leaf"></i>
+
+                <h3>{{ diet }}</h3>
+
+                <p>Diet Preference</p>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <i class="fa-solid fa-fire"></i>
+
+                <h3>{{ calories }} kcal</h3>
+
+                <p>Daily Calories</p>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <i class="fa-solid fa-dumbbell"></i>
+
+                <h3>{{ protein }} g</h3>
+
+                <p>Protein Target</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- MEAL PLAN -->
+
+        <div class="meal-plan-card">
+
+            <h2 class="section-title">
+                Recommended Daily Meal Plan
+            </h2>
+
+            <p class="section-subtitle">
+                AI-selected meals based on your personalized nutritional requirements.
+            </p>
+
+
+            <!-- BREAKFAST -->
+<div class="meal-card">
+
+    <div class="meal-header">
+
+        <div class="meal-title">
+            <i class="fa-solid fa-sun"></i>
+            <h3>Breakfast</h3>
+        </div>
+
+        <span class="meal-time">
+            7:00 AM – 9:00 AM
+        </span>
+
+    </div>
+
+    <div class="food-list">
+
+        {% for food in meal_plan["Breakfast"] %}
+
+        <div class="food-item">
+
+            <h4>🥣 {{ food.name }}</h4>
+
+            <div class="nutrition-tags">
+
+                <span class="nutrition-tag">
+                    {{ food.calories }} kcal
+                </span>
+
+                <span class="nutrition-tag">
+                    {{ food.protein }}g protein
+                </span>
+
+                <span class="nutrition-tag">
+                    {{ food.carbs }}g carbs
+                </span>
+
+                <span class="nutrition-tag">
+                    {{ food.fat }}g fat
+                </span>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- LUNCH -->
+<div class="meal-card">
+
+    <div class="meal-header">
+
+        <div class="meal-title">
+            <i class="fa-solid fa-bowl-food"></i>
+            <h3>Lunch</h3>
+        </div>
+
+        <span class="meal-time">
+            12:00 PM – 2:00 PM
+        </span>
+
+    </div>
+
+    <div class="food-list">
+
+        {% for food in meal_plan["Lunch"] %}
+
+        <div class="food-item">
+
+            <h4>🍛 {{ food.name }}</h4>
+
+            <div class="nutrition-tags">
+
+                <span class="nutrition-tag">
+                    {{ food.calories }} kcal
+                </span>
+
+                <span class="nutrition-tag">
+                    {{ food.protein }}g protein
+                </span>
+
+                <span class="nutrition-tag">
+                    {{ food.carbs }}g carbs
+                </span>
+
+                <span class="nutrition-tag">
+                    {{ food.fat }}g fat
+                </span>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- EVENING SNACK -->
+<div class="meal-card">
+
+    <div class="meal-header">
+
+        <div class="meal-title">
+            <i class="fa-solid fa-mug-hot"></i>
+            <h3>Evening Snack</h3>
+        </div>
+
+        <span class="meal-time">
+            4:00 PM – 5:30 PM
+        </span>
+
+    </div>
+
+    <div class="food-list">
+
+        {% for food in meal_plan["Evening Snack"] %}
+
+        <div class="food-item">
+
+            <h4>🍎 {{ food.name }}</h4>
+
+            <div class="nutrition-tags">
+
+                <span class="nutrition-tag">
+                    {{ food.calories }} kcal
+                </span>
+
+                <span class="nutrition-tag">
+                    {{ food.protein }}g protein
+                </span>
+
+                <span class="nutrition-tag">
+                    {{ food.carbs }}g carbs
+                </span>
+
+                <span class="nutrition-tag">
+                    {{ food.fat }}g fat
+                </span>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- DINNER -->
+<div class="meal-card">
+
+    <div class="meal-header">
+
+        <div class="meal-title">
+            <i class="fa-solid fa-moon"></i>
+            <h3>Dinner</h3>
+        </div>
+
+        <span class="meal-time">
+            7:00 PM – 9:00 PM
+        </span>
+
+    </div>
+
+    <div class="food-list">
+
+        {% for food in meal_plan["Dinner"] %}
+
+        <div class="food-item">
+
+            <h4>🌙 {{ food.name }}</h4>
+
+            <div class="nutrition-tags">
+
+                <span class="nutrition-tag">
+                    {{ food.calories }} kcal
+                </span>
+
+                <span class="nutrition-tag">
+                    {{ food.protein }}g protein
+                </span>
+
+                <span class="nutrition-tag">
+                    {{ food.carbs }}g carbs
+                </span>
+
+                <span class="nutrition-tag">
+                    {{ food.fat }}g fat
+                </span>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+            <!-- ADVICE -->
+
+            <div class="meal-advice">
+
+                <h3>
+                    🤖 AI Meal Plan Advice
+                </h3>
+
+                <ul>
+
+                    <li>
+                        Follow the recommended meal timing consistently.
+                    </li>
+
+                    <li>
+                        Include protein-rich foods throughout the day.
+                    </li>
+
+                    <li>
+                        Prefer nutrient-dense foods according to your diet preference.
+                    </li>
+
+                    <li>
+                        Maintain adequate daily water intake.
+                    </li>
+
+                    <li>
+                        Avoid excessive processed and sugary foods.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Diet Dashboard</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% include 'components/sidebar.html' %}
+
+<div class="main">
+
+<style>
+
+.calorie-container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.page-title{
+    margin-bottom:25px;
+}
+
+.calorie-card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.form-group label{
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.form-group input,
+.form-group select{
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+}
+
+.btn-calculate{
+    margin-top:25px;
+    background:#22c55e;
+    color:white;
+    border:none;
+    padding:14px 25px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.result-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-top:30px;
+}
+
+.result-card{
+    background:#f0fdf4;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.result-card h2{
+    color:#16a34a;
+}
+
+.ai-summary{
+    margin-top:30px;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.ai-summary h3{
+    color:#16a34a;
+    margin-bottom:15px;
+}
+
+@media(max-width:768px){
+
+.form-grid{
+    grid-template-columns:1fr;
+}
+
+.result-grid{
+    grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+<div class="calorie-container">
+
+<div class="page-title">
+<h1>🔥 Calorie Calculator</h1>
+<p>Calculate your daily calorie and nutrition requirements.</p>
+</div>
+
+<div class="calorie-card">
+
+<form method="POST" action="{{ url_for('calorie') }}">
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Age</label>
+<input type="number" value="{{age}}" readonly>
+</div>
+
+
+<div class="form-group">
+<label>Gender</label>
+<input type="text" value="{{gender}}" readonly>
+</div>
+
+
+<div class="form-group">
+<label>Height (cm)</label>
+<input type="number" value="{{height}}" readonly>
+</div>
+
+
+<div class="form-group">
+<label>Weight (kg)</label>
+<input type="number" value="{{weight}}" readonly>
+</div>
+
+
+<div class="form-group">
+<label>Activity Level</label>
+<input type="text" value="{{activity}}" readonly>
+</div>
+
+
+<div class="form-group">
+<label>Goal</label>
+<input type="text" value="{{goal}}" readonly>
+</div>
+
+</div>
+
+
+<button type="submit" class="btn-calculate">
+Calculate Calories
+</button>
+
+</form>
+
+<div class="result-grid">
+
+<div class="result-card">
+<h2>{{calories}}</h2>
+<p>Calories</p>
+</div>
+
+<div class="result-card">
+<h2>{{protein}}g</h2>
+<p>Protein</p>
+</div>
+
+<div class="result-card">
+<h2>{{carbs}}g</h2>
+<p>Carbs</p>
+</div>
+
+<div class="result-card">
+<h2>{{water}}L</h2>
+<p>Water</p>
+</div>
+
+</div>
+
+<div class="ai-summary">
+
+<h3>🤖 AI Nutrition Summary</h3>
+
+<ul>
+
+{% for item in ai_summary %}
+
+<li>{{item}}</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+
+</div>
+
+</body>
+</html>

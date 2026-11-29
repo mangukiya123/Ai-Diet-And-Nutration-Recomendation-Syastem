@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Food Recommendation</title>
+
+<link
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+rel="stylesheet"
+>
+
+<link
+rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}"
+>
+
+<style>
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.food-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 10px 20px 50px;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    color: #111827;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #6b7280;
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   PROFILE SUMMARY
+========================================================= */
+
+.profile-summary {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 35px;
+}
+
+
+.summary-card {
+
+    background: white;
+
+    padding: 22px;
+
+    border-radius: 16px;
+
+    text-align: center;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.07);
+
+}
+
+.summary-card i {
+
+    font-size: 25px;
+
+    color: #16a34a;
+
+    margin-bottom: 10px;
+
+}
+
+.summary-card h3 {
+
+    color: #16a34a;
+
+    margin: 5px 0;
+
+    font-size: 22px;
+
+}
+
+.summary-card p {
+
+    color: #6b7280;
+
+    margin: 0;
+
+    font-size: 13px;
+
+}
+
+
+/* =========================================================
+   RECOMMENDED FOODS
+========================================================= */
+
+.recommended-box {
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.07);
+
+    margin-bottom: 40px;
+
+}
+
+.section-title {
+
+    color: #16a34a;
+
+    margin-bottom: 8px;
+
+}
+
+.section-subtitle {
+
+    color: #6b7280;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* =========================================================
+   FOOD GRID
+========================================================= */
+
+.food-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 18px;
+
+}
+
+.food-card {
+
+    background: #f8fafc;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    transition: .2s;
+
+    border: 1px solid #f1f5f9;
+
+}
+
+.food-card:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.08);
+
+}
+
+.food-card h3 {
+
+    color: #111827;
+
+    margin-bottom: 12px;
+
+    text-transform: capitalize;
+
+}
+
+.food-info {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+}
+
+.food-info span {
+
+    background: white;
+
+    padding: 6px 9px;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+
+    color: #4b5563;
+
+}
+
+
+/* =========================================================
+   MEAL RECOMMENDATIONS
+========================================================= */
+
+.meal-recommendations {
+
+    margin-top: 40px;
+
+}
+
+.meal-header {
+
+    margin-bottom: 25px;
+
+}
+
+.meal-header h2 {
+
+    color: #111827;
+
+    font-size: 26px;
+
+    margin-bottom: 8px;
+
+}
+
+.meal-header p {
+
+    color: #6b7280;
+
+}
+
+
+/* =========================================================
+   MEAL CARD
+========================================================= */
+
+.meal-section {
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 20px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.07);
+
+}
+
+.meal-section-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: #16a34a;
+
+    margin-bottom: 20px;
+
+    font-size: 21px;
+
+}
+
+
+/* =========================================================
+   MOST PREFERABLE
+========================================================= */
+
+.preferred-food {
+
+    background:
+        linear-gradient(
+            135deg,
+            #ecfdf5,
+            #f0fdf4
+        );
+
+    border: 2px solid #86efac;
+
+    border-radius: 18px;
+
+    padding: 25px;
+
+    position: relative;
+
+    box-shadow:
+        0 8px 25px rgba(34,197,94,.10);
+
+}
+
+.preferred-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    background: #16a34a;
+
+    color: white;
+
+    padding: 7px 14px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    margin-bottom: 13px;
+
+}
+
+.preferred-food h3 {
+
+    color: #166534;
+
+    font-size: 24px;
+
+    margin-bottom: 16px;
+
+    text-transform: capitalize;
+
+}
+
+
+/* =========================================================
+   PREFERRED FOOD STATS
+========================================================= */
+
+.food-stats {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+}
+
+.food-stats span {
+
+    background: white;
+
+    padding: 9px 13px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+
+    color: #374151;
+
+    box-shadow:
+        0 2px 8px rgba(0,0,0,.05);
+
+}
+
+
+/* =========================================================
+   AI PREFERENCE
+========================================================= */
+
+.preference-row {
+
+    margin-top: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+.preference-label {
+
+    color: #166534;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+.preference-score {
+
+    font-size: 22px;
+
+    color: #16a34a;
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================================
+   PROGRESS BAR
+========================================================= */
+
+.preference-bar {
+
+    width: 100%;
+
+    height: 8px;
+
+    background: #dcfce7;
+
+    border-radius: 10px;
+
+    margin-top: 10px;
+
+    overflow: hidden;
+
+}
+
+.preference-fill {
+
+    height: 100%;
+
+    background: #22c55e;
+
+    border-radius: 10px;
+
+}
+
+
+/* =========================================================
+   OTHER FOODS
+========================================================= */
+
+.other-title {
+
+    margin-top: 25px;
+
+    margin-bottom: 15px;
+
+    color: #374151;
+
+    font-size: 15px;
+
+}
+
+.other-foods {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 12px;
+
+}
+
+.small-food {
+
+    background: #f8fafc;
+
+    border-radius: 12px;
+
+    padding: 15px;
+
+    border: 1px solid #f1f5f9;
+
+}
+
+.small-food strong {
+
+    display: block;
+
+    color: #111827;
+
+    margin-bottom: 6px;
+
+    text-transform: capitalize;
+
+}
+
+.small-food span {
+
+    color: #6b7280;
+
+    font-size: 13px;
+
+}
+
+
+/* =========================================================
+   NO FOOD
+========================================================= */
+
+.no-food {
+
+    padding: 20px;
+
+    background: #f8fafc;
+
+    border-radius: 12px;
+
+    color: #6b7280;
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width: 1000px) {
+
+    .profile-summary {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+    .food-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media(max-width: 700px) {
+
+    .profile-summary {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .food-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .other-foods {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .meal-section {
+
+        padding: 20px;
+
+    }
+
+}
+/* =========================================================
+   MEAL DUPLICATE ALERT
+========================================================= */
+
+.meal-alert {
+
+    background: #fff7ed;
+
+    border: 1px solid #fdba74;
+
+    border-left: 5px solid #f97316;
+
+    border-radius: 15px;
+
+    padding: 20px 22px;
+
+    margin: 20px 0 25px;
+
+    box-shadow: 0 5px 15px rgba(249, 115, 22, 0.08);
+}
+
+.meal-alert-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 10px;
+}
+
+.meal-alert-header i {
+
+    color: #ea580c;
+
+    font-size: 20px;
+}
+
+.meal-alert-header h3 {
+
+    color: #c2410c;
+
+    margin: 0;
+
+    font-size: 17px;
+}
+
+.meal-alert p {
+
+    color: #7c2d12;
+
+    margin: 7px 0;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+.meal-alert strong {
+
+    color: #9a3412;
+}
+
+
+/* Alternative dinner */
+
+.alternative-dinner {
+
+    margin-top: 18px;
+
+    background: white;
+
+    border: 2px solid #86efac;
+
+    border-radius: 14px;
+
+    padding: 16px;
+
+}
+
+.alternative-dinner-title {
+
+    color: #15803d;
+
+    font-weight: 700;
+
+    margin-bottom: 10px;
+
+}
+
+.alternative-dinner-food {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+}
+
+.alternative-dinner-food h4 {
+
+    margin: 0 0 6px;
+
+    color: #111827;
+
+    text-transform: capitalize;
+
+}
+
+.alternative-dinner-stats {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+}
+
+.alternative-dinner-stats span {
+
+    background: #f0fdf4;
+
+    color: #166534;
+
+    padding: 6px 9px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+
+}
+
+
+@media(max-width:700px) {
+
+    .alternative-dinner-food {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+}
+</style>
+
+</head>
+
+
+<body>
+
+{% include 'components/sidebar.html' %}
+
+
+<div class="main">
+
+<div class="food-container">
+
+
+<!-- =====================================================
+     PAGE HEADER
+===================================================== -->
+
+<div class="page-header">
+
+    <h1>
+        🥗 Food Recommendation
+    </h1>
+
+    <p>
+        Personalized food recommendations based on your
+        health assessment and nutrition requirements.
+    </p>
+
+</div>
+
+
+<!-- =====================================================
+     PROFILE SUMMARY
+===================================================== -->
+
+<div class="profile-summary">
+
+
+    <div class="summary-card">
+
+        <i class="fa-solid fa-bullseye"></i>
+
+        <h3>
+            {{ goal }}
+        </h3>
+
+        <p>
+            Health Goal
+        </p>
+
+    </div>
+
+
+    <div class="summary-card">
+
+        <i class="fa-solid fa-leaf"></i>
+
+        <h3>
+            {{ diet }}
+        </h3>
+
+        <p>
+            Diet Preference
+        </p>
+
+    </div>
+
+
+    <div class="summary-card">
+
+        <i class="fa-solid fa-fire"></i>
+
+        <h3>
+            {{ calories }}
+        </h3>
+
+        <p>
+            Daily Calories
+        </p>
+
+    </div>
+
+
+    <div class="summary-card">
+
+        <i class="fa-solid fa-dumbbell"></i>
+
+        <h3>
+            {{ protein }}g
+        </h3>
+
+        <p>
+            Protein Target
+        </p>
+
+    </div>
+
+
+</div>
+
+
+<!-- =====================================================
+     RECOMMENDED FOODS
+===================================================== -->
+
+<div class="recommended-box">
+
+    <h2 class="section-title">
+        Recommended Foods
+    </h2>
+
+    <p class="section-subtitle">
+        Foods selected according to your personalized
+        nutrition requirements.
+    </p>
+
+
+    <div class="food-grid">
+
+        {% for food in foods %}
+
+        <div class="food-card">
+
+            <h3>
+                {{ food.food }}
+            </h3>
+
+            <div class="food-info">
+
+                <span>
+                    {{ food.calories }} kcal
+                </span>
+
+                <span>
+                    {{ food.protein }}g protein
+                </span>
+
+                <span>
+                    {{ food.carbs }}g carbs
+                </span>
+
+                <span>
+                    {{ food.fat }}g fat
+                </span>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     PERSONALIZED MEALS
+===================================================== -->
+
+<div class="meal-recommendations">
+
+
+<div class="meal-header">
+
+    <h2>
+        🍽️ Personalized Meal Recommendations
+    </h2>
+
+    <p>
+        AI-selected foods based on your goal, diet preference,
+        calories and nutritional requirements.
+    </p>
+
+</div>
+
+
+
+<!-- =====================================================
+     BREAKFAST
+===================================================== -->
+
+<div class="meal-section">
+
+    <h2 class="meal-section-title">
+        🌅 Breakfast
+    </h2>
+
+
+    {% if breakfast_best %}
+
+    <div class="preferred-food">
+
+        <div class="preferred-badge">
+
+            ⭐ MOST PREFERABLE
+
+        </div>
+
+
+        <h3>
+            {{ breakfast_best.food }}
+        </h3>
+
+
+        <div class="food-stats">
+
+            <span>
+                🔥 {{ breakfast_best.calories }} kcal
+            </span>
+
+            <span>
+                💪 {{ breakfast_best.protein }}g protein
+            </span>
+
+            <span>
+                🌾 {{ breakfast_best.carbs }}g carbs
+            </span>
+
+            <span>
+                🥑 {{ breakfast_best.fat }}g fat
+            </span>
+
+        </div>
+
+
+        <div class="preference-row">
+
+            <span class="preference-label">
+
+                🤖 AI Preference Score
+
+            </span>
+
+            <span class="preference-score">
+
+                {{ breakfast_best.preference }}%
+
+            </span>
+
+        </div>
+
+
+        <div class="preference-bar">
+
+            <div
+                class="preference-fill"
+                style="width: {{ breakfast_best.preference }}%;">
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <h4 class="other-title">
+
+        Other Recommended Foods
+
+    </h4>
+
+
+    <div class="other-foods">
+
+        {% for food in breakfast_other %}
+
+        <div class="small-food">
+
+            <strong>
+                {{ food.food }}
+            </strong>
+
+            <span>
+                {{ food.calories }} kcal
+                •
+                {{ food.protein }}g protein
+                •
+                {{ food.fat }}g fat
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     LUNCH
+===================================================== -->
+
+<div class="meal-section">
+
+    <h2 class="meal-section-title">
+        🍛 Lunch
+    </h2>
+
+
+    {% if lunch_best %}
+
+    <div class="preferred-food">
+
+        <div class="preferred-badge">
+
+            ⭐ MOST PREFERABLE
+
+        </div>
+
+
+        <h3>
+            {{ lunch_best.food }}
+        </h3>
+
+
+        <div class="food-stats">
+
+            <span>
+                🔥 {{ lunch_best.calories }} kcal
+            </span>
+
+            <span>
+                💪 {{ lunch_best.protein }}g protein
+            </span>
+
+            <span>
+                🌾 {{ lunch_best.carbs }}g carbs
+            </span>
+
+            <span>
+                🥑 {{ lunch_best.fat }}g fat
+            </span>
+
+        </div>
+
+
+        <div class="preference-row">
+
+            <span class="preference-label">
+
+                🤖 AI Preference Score
+
+            </span>
+
+            <span class="preference-score">
+
+                {{ lunch_best.preference }}%
+
+            </span>
+
+        </div>
+        {% if meal_duplicate %}
+
+<div class="meal-alert">
+
+    <div class="meal-alert-header">
+
+        <i class="fa-solid fa-triangle-exclamation"></i>
+
+        <h3>
+            Meal Recommendation Notice
+        </h3>
+
+    </div>
+
+    <p>
+        Your <strong>Evening Snack</strong> and
+        <strong>Dinner</strong> recommendations are the same.
+    </p>
+
+    <p>
+        If you <strong>skip the Evening Snack</strong>,
+        you can follow the recommended Dinner meal.
+    </p>
+
+    <p>
+        If you <strong>have the Evening Snack</strong>,
+        please choose the alternative Dinner meal below.
+    </p>
+
+
+    {% if alternative_dinner %}
+
+    <div class="alternative-dinner">
+
+        <div class="alternative-dinner-title">
+
+            🌙 Alternative Dinner
+
+        </div>
+
+
+        <div class="alternative-dinner-food">
+
+            <div>
+
+                <h4>
+                    {{ alternative_dinner.food }}
+                </h4>
+
+                <div class="alternative-dinner-stats">
+
+                    <span>
+                        🔥 {{ alternative_dinner.calories }} kcal
+                    </span>
+
+                    <span>
+                        💪 {{ alternative_dinner.protein }}g protein
+                    </span>
+
+                    <span>
+                        🌾 {{ alternative_dinner.carbs }}g carbs
+                    </span>
+
+                    <span>
+                        🥑 {{ alternative_dinner.fat }}g fat
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+
+        <div class="preference-bar">
+
+            <div
+                class="preference-fill"
+                style="width: {{ lunch_best.preference }}%;">
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <h4 class="other-title">
+
+        Other Recommended Foods
+
+    </h4>
+
+
+    <div class="other-foods">
+
+        {% for food in lunch_other %}
+
+        <div class="small-food">
+
+            <strong>
+                {{ food.food }}
+            </strong>
+
+            <span>
+                {{ food.calories }} kcal
+                •
+                {{ food.protein }}g protein
+                •
+                {{ food.fat }}g fat
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     EVENING SNACK
+===================================================== -->
+
+<div class="meal-section">
+
+    <h2 class="meal-section-title">
+        ☕ Evening Snack
+    </h2>
+
+
+    {% if snack_best %}
+
+    <div class="preferred-food">
+
+        <div class="preferred-badge">
+
+            ⭐ MOST PREFERABLE
+
+        </div>
+
+
+        <h3>
+            {{ snack_best.food }}
+        </h3>
+
+
+        <div class="food-stats">
+
+            <span>
+                🔥 {{ snack_best.calories }} kcal
+            </span>
+
+            <span>
+                💪 {{ snack_best.protein }}g protein
+            </span>
+
+            <span>
+                🌾 {{ snack_best.carbs }}g carbs
+            </span>
+
+            <span>
+                🥑 {{ snack_best.fat }}g fat
+            </span>
+
+        </div>
+
+
+        <div class="preference-row">
+
+            <span class="preference-label">
+
+                🤖 AI Preference Score
+
+            </span>
+
+            <span class="preference-score">
+
+                {{ snack_best.preference }}%
+
+            </span>
+
+        </div>
+
+
+        <div class="preference-bar">
+
+            <div
+                class="preference-fill"
+                style="width: {{ snack_best.preference }}%;">
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <h4 class="other-title">
+
+        Other Recommended Foods
+
+    </h4>
+
+
+    <div class="other-foods">
+
+        {% for food in snack_other %}
+
+        <div class="small-food">
+
+            <strong>
+                {{ food.food }}
+            </strong>
+
+            <span>
+                {{ food.calories }} kcal
+                •
+                {{ food.protein }}g protein
+                •
+                {{ food.fat }}g fat
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     DINNER
+===================================================== -->
+
+<div class="meal-section">
+
+    <h2 class="meal-section-title">
+        🌙 Dinner
+    </h2>
+
+
+    {% if dinner_best %}
+
+    <div class="preferred-food">
+
+        <div class="preferred-badge">
+
+            ⭐ MOST PREFERABLE
+
+        </div>
+
+
+        <h3>
+            {{ dinner_best.food }}
+        </h3>
+
+
+        <div class="food-stats">
+
+            <span>
+                🔥 {{ dinner_best.calories }} kcal
+            </span>
+
+            <span>
+                💪 {{ dinner_best.protein }}g protein
+            </span>
+
+            <span>
+                🌾 {{ dinner_best.carbs }}g carbs
+            </span>
+
+            <span>
+                🥑 {{ dinner_best.fat }}g fat
+            </span>
+
+        </div>
+
+
+        <div class="preference-row">
+
+            <span class="preference-label">
+
+                🤖 AI Preference Score
+
+            </span>
+
+            <span class="preference-score">
+
+                {{ dinner_best.preference }}%
+
+            </span>
+
+        </div>
+
+
+        <div class="preference-bar">
+
+            <div
+                class="preference-fill"
+                style="width: {{ dinner_best.preference }}%;">
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <h4 class="other-title">
+
+        Other Recommended Foods
+
+    </h4>
+
+
+    <div class="other-foods">
+
+        {% for food in dinner_other %}
+
+        <div class="small-food">
+
+            <strong>
+                {{ food.food }}
+            </strong>
+
+            <span>
+                {{ food.calories }} kcal
+                •
+                {{ food.protein }}g protein
+                •
+                {{ food.fat }}g fat
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

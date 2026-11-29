@@ -1,0 +1,253 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='admin_dashboard.css') }}">
+
+{% include 'components/admin_sidebar.html' %}
+
+<style>
+/* =========================
+   Meal Plan Filter Section
+========================= */
+
+.meal-filter-box {
+    background: white;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+
+/* Search Input */
+
+.meal-filter-box input {
+    width: 250px;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+
+.meal-filter-box input:focus {
+    border-color: #2563eb;
+}
+
+
+/* Dropdown */
+
+.meal-filter-box select {
+
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: white;
+    font-size: 14px;
+    cursor: pointer;
+
+}
+
+
+/* Search Button */
+
+.meal-filter-box button {
+
+    padding: 10px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+
+}
+
+
+.meal-filter-box button:hover {
+
+    background: #1d4ed8;
+
+}
+
+
+/* Meal Table */
+
+.main table {
+
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 20px;
+
+}
+
+
+.main table th {
+
+    background: #1e293b;
+    color: white;
+    padding: 12px;
+    text-align: center;
+
+}
+
+
+.main table td {
+
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+
+}
+
+
+.main table tr:hover {
+
+    background: #f8fafc;
+
+}
+
+
+/* Healthy Badge */
+
+.status-healthy {
+
+    background: #dcfce7;
+    color: #166534;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 13px;
+
+}
+
+
+/* Normal Badge */
+
+.status-normal {
+
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 13px;
+
+}
+
+</style>
+<div class="main">
+
+<h1>Meal Plan Management</h1>
+<form method="GET" class="meal-filter-box">
+
+<input 
+type="text" 
+name="search"
+placeholder="Search meal name">
+
+
+<select name="diet">
+
+<option value="">All Meals</option>
+
+<option value="healthy">
+Healthy
+</option>
+
+<option value="vegan">
+Vegan
+</option>
+
+<option value="vegetarian">
+Vegetarian
+</option>
+
+<option value="keto">
+Keto
+</option>
+
+</select>
+
+
+<button type="submit">
+Search
+</button>
+
+</form>
+
+<table border="1" cellpadding="10">
+
+<tr>
+
+<th>ID</th>
+<th>Meal Name</th>
+<th>Calories</th>
+<th>Protein</th>
+<th>Fat</th>
+<th>Carbs</th>
+<th>Diet Type</th>
+<th>Status</th>
+
+</tr>
+
+
+{% for meal in meals %}
+
+<tr>
+
+<td>{{meal[0]}}</td>
+
+<td>{{meal[1]}}</td>
+
+<td>{{meal[2]}} kcal</td>
+
+<td>{{meal[3]}} g</td>
+
+<td>{{meal[4]}} g</td>
+
+<td>{{meal[5]}} g</td>
+
+
+<td>
+
+{% if meal[6] == 1 %}
+Vegan
+{% elif meal[7] == 1 %}
+Vegetarian
+{% elif meal[8] == 1 %}
+Keto
+{% elif meal[9] == 1 %}
+Paleo
+{% else %}
+Regular
+{% endif %}
+
+</td>
+
+
+<td>
+
+{% if meal[11] == 1 %}
+<span class="status-healthy">
+Healthy ✅
+</span>
+{% else %}
+<span class="status-normal">
+Normal
+</span>
+{% endif %}
+
+</td>
+
+
+</tr>
+
+
+{% endfor %}
+
+
+</table>
+
+
+</div>

@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>User Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin_dashboard.css') }}">
+
+    <style>
+
+        /* =========================
+           GLOBAL
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #111827;
+        }
+
+
+        /* =========================
+           MAIN CONTENT
+        ========================== */
+
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================== */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .header-left h1 {
+            font-size: 28px;
+            color: #111827;
+            margin-bottom: 6px;
+        }
+
+        .header-left p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .add-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            background: #2563eb;
+            color: white;
+
+            padding: 11px 18px;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.2s;
+        }
+
+        .add-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+
+        /* =========================
+           SEARCH AREA
+        ========================== */
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background: white;
+
+            padding: 18px 20px;
+
+            border-radius: 12px;
+
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+
+            margin-bottom: 20px;
+        }
+
+        .search {
+            position: relative;
+            width: 330px;
+        }
+
+        .search-icon {
+            position: absolute;
+
+            left: 13px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #9ca3af;
+
+            font-size: 15px;
+        }
+
+        .search input {
+            width: 100%;
+
+            padding: 11px 14px 11px 38px;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 8px;
+
+            outline: none;
+
+            font-size: 14px;
+
+            background: #fff;
+
+            transition: 0.2s;
+        }
+
+        .search input:focus {
+            border-color: #2563eb;
+
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+
+        .toolbar-text {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           TABLE CARD
+        ========================== */
+
+        .card {
+            background: white;
+
+            border-radius: 14px;
+
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 20px 22px;
+
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-header h2 {
+            font-size: 18px;
+            color: #111827;
+        }
+
+        .table-header span {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            padding: 0 18px 18px 18px;
+        }
+
+        table {
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 1050px;
+        }
+
+
+        /* =========================
+           TABLE HEADER
+        ========================== */
+
+        th {
+            background: #2563eb;
+
+            color: white;
+
+            padding: 13px 12px;
+
+            text-align: center;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            white-space: nowrap;
+        }
+
+        th:first-child {
+            border-top-left-radius: 8px;
+        }
+
+        th:last-child {
+            border-top-right-radius: 8px;
+        }
+
+
+        /* =========================
+           TABLE BODY
+        ========================== */
+
+        td {
+            padding: 14px 12px;
+
+            border-bottom: 1px solid #edf0f4;
+
+            text-align: center;
+
+            color: #374151;
+
+            font-size: 13px;
+
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: 0.15s;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+
+        /* =========================
+           USER ID
+        ========================== */
+
+        .user-id {
+            font-weight: 700;
+            color: #6b7280;
+        }
+
+
+        /* =========================
+           USER NAME
+        ========================== */
+
+        .user-name {
+            font-weight: 600;
+            color: #111827;
+        }
+
+
+        /* =========================
+           EMAIL
+        ========================== */
+
+        .email {
+            color: #4b5563;
+        }
+
+
+        /* =========================
+           ROLE BADGE
+        ========================== */
+
+        .role-badge {
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 5px 11px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+        .admin-role {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .user-role {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+
+        /* =========================
+           PERIOD SELECTOR
+        ========================== */
+
+        .period-select {
+            appearance: none;
+
+            -webkit-appearance: none;
+
+            background-color: white;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 7px;
+
+            padding: 8px 32px 8px 11px;
+
+            min-width: 105px;
+
+            font-size: 13px;
+
+            color: #374151;
+
+            font-weight: 500;
+
+            cursor: pointer;
+
+            outline: none;
+
+            background-image:
+                linear-gradient(45deg, transparent 50%, #6b7280 50%),
+                linear-gradient(135deg, #6b7280 50%, transparent 50%);
+
+            background-position:
+                calc(100% - 15px) 50%,
+                calc(100% - 10px) 50%;
+
+            background-size:
+                5px 5px,
+                5px 5px;
+
+            background-repeat: no-repeat;
+
+            transition: 0.2s;
+        }
+
+        .period-select:hover {
+            border-color: #2563eb;
+        }
+
+        .period-select:focus {
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+
+
+        /* =========================
+           ACTION BUTTONS
+        ========================== */
+
+        .action-buttons {
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 6px;
+
+            white-space: nowrap;
+        }
+
+        .view-details,
+        .edit,
+        .delete {
+            border: none;
+
+            padding: 8px 11px;
+
+            border-radius: 6px;
+
+            text-decoration: none;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        /* VIEW */
+
+        .view-details {
+            background: #2563eb;
+            color: white;
+        }
+
+        .view-details:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+
+        /* EDIT */
+
+        .edit {
+            background: #16a34a;
+            color: white;
+        }
+
+        .edit:hover {
+            background: #15803d;
+            transform: translateY(-1px);
+        }
+
+
+        /* DELETE */
+
+        .delete {
+            background: #dc2626;
+            color: white;
+        }
+
+        .delete:hover {
+            background: #b91c1c;
+            transform: translateY(-1px);
+        }
+
+
+        /* =========================
+           EMPTY STATE
+        ========================== */
+
+        .empty-state {
+            text-align: center;
+
+            padding: 45px;
+
+            color: #6b7280;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media (max-width: 1100px) {
+
+            .main {
+                margin-left: 250px;
+                padding: 20px;
+            }
+
+            .toolbar {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 12px;
+            }
+
+            .search {
+                width: 100%;
+            }
+
+        }
+
+
+        @media (max-width: 768px) {
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .header {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 15px;
+            }
+
+            .header-left h1 {
+                font-size: 24px;
+            }
+
+            .toolbar {
+                padding: 15px;
+            }
+
+            .card {
+                border-radius: 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+{% include 'components/admin_sidebar.html' %}
+
+
+<div class="main">
+
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <div class="header">
+
+        <div class="header-left">
+
+            <h1>User Management</h1>
+
+            <p>
+                Manage users and view their activity by time period.
+            </p>
+
+        </div>
+
+
+        <a href="{{ url_for('admin_add_user') }}"
+           class="add-btn">
+
+            + Add User
+
+        </a>
+
+    </div>
+
+
+
+    <!-- =========================
+         SEARCH TOOLBAR
+    ========================== -->
+
+    <div class="toolbar">
+
+        <div class="search">
+
+            <span class="search-icon">
+                🔍
+            </span>
+
+            <input
+                type="text"
+                id="userSearch"
+                placeholder="Search by name or email..."
+                onkeyup="searchUsers()">
+
+        </div>
+
+
+        <div class="toolbar-text">
+
+            Select a period to view user-specific details
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         USER TABLE CARD
+    ========================== -->
+
+    <div class="card">
+
+
+        <div class="table-header">
+
+            <h2>
+                Registered Users
+            </h2>
+
+            <span>
+                User Activity & Management
+            </span>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table id="usersTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Name</th>
+
+                        <th>Email</th>
+
+                        <th>Address</th>
+
+                        <th>Role</th>
+
+                        <th>Created At</th>
+
+                        <th>Period</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                {% if users %}
+
+
+                    {% for user in users %}
+
+
+                    <tr>
+
+
+                        <!-- USER ID -->
+
+                        <td>
+
+                            <span class="user-id">
+                                #{{ user[0] }}
+                            </span>
+
+                        </td>
+
+
+                        <!-- NAME -->
+
+                        <td>
+
+                            <span class="user-name">
+                                {{ user[1] }}
+                            </span>
+
+                        </td>
+
+
+                        <!-- EMAIL -->
+
+                        <td>
+
+                            <span class="email">
+                                {{ user[2] }}
+                            </span>
+
+                        </td>
+
+
+                        <!-- ADDRESS -->
+
+                        <td>
+
+                            {{ user[3] or 'Not Provided' }}
+
+                        </td>
+
+
+                        <!-- ROLE -->
+
+                        <td>
+
+                            {% if user[4] == 'admin' %}
+
+                                <span class="role-badge admin-role">
+                                    Admin
+                                </span>
+
+                            {% else %}
+
+                                <span class="role-badge user-role">
+                                    User
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- CREATED -->
+
+                        <td>
+
+                            {% if user[5] %}
+
+                                {{ user[5].strftime('%d-%m-%Y') }}
+
+                            {% else %}
+
+                                -
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- PERIOD -->
+
+                        <td>
+
+                            <select
+                                class="period-select"
+                                id="period-{{ user[0] }}"
+                                onchange="updateDetailsLink({{ user[0] }})">
+
+                                <option value="all">
+                                    All Time
+                                </option>
+
+                                <option value="weekly">
+                                    Weekly
+                                </option>
+
+                                <option value="monthly">
+                                    Monthly
+                                </option>
+
+                                <option value="yearly">
+                                    Yearly
+                                </option>
+
+                            </select>
+
+                        </td>
+
+
+                        <!-- ACTION -->
+
+                        <td>
+
+                            <div class="action-buttons">
+
+
+                                <!-- VIEW DETAILS -->
+
+                                <a
+                                    id="details-link-{{ user[0] }}"
+                                    class="view-details"
+                                    href="{{ url_for('admin_user_details', user_id=user[0], period='all') }}">
+
+                                    View Details
+
+                                </a>
+
+
+                                <!-- EDIT -->
+
+                                <a
+                                    class="edit"
+                                    href="{{ url_for('admin_edit_user', user_id=user[0]) }}">
+
+                                    Edit
+
+                                </a>
+
+
+                                <!-- DELETE -->
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for('admin_delete_user', user_id=user[0]) }}"
+                                    style="display:inline;"
+                                    onsubmit="return confirm('Are you sure you want to delete this user?');">
+
+
+                                    <button
+                                        type="submit"
+                                        class="delete">
+
+                                        Delete
+
+                                    </button>
+
+
+                                </form>
+
+
+                            </div>
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                {% else %}
+
+
+                    <tr>
+
+                        <td
+                            colspan="8"
+                            class="empty-state">
+
+                            No users found.
+
+                        </td>
+
+                    </tr>
+
+
+                {% endif %}
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     SEARCH SCRIPT
+========================== -->
+
+<script>
+
+
+function searchUsers() {
+
+    const input =
+        document
+        .getElementById("userSearch")
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    const rows =
+        document
+        .getElementById("usersTable")
+        .getElementsByTagName("tbody")[0]
+        .getElementsByTagName("tr");
+
+
+    for (let i = 0; i < rows.length; i++) {
+
+
+        const rowText =
+            rows[i]
+            .innerText
+            .toLowerCase();
+
+
+        if (rowText.includes(input)) {
+
+            rows[i].style.display = "";
+
+        } else {
+
+            rows[i].style.display = "none";
+
+        }
+
+    }
+
+}
+
+
+
+/* =========================
+   PERIOD → VIEW DETAILS
+========================= */
+
+function updateDetailsLink(userId) {
+
+
+    const periodSelect =
+        document.getElementById(
+            "period-" + userId
+        );
+
+
+    const detailsLink =
+        document.getElementById(
+            "details-link-" + userId
+        );
+
+
+    if (!periodSelect || !detailsLink) {
+        return;
+    }
+
+
+    const period =
+        periodSelect.value;
+
+
+    /*
+       Generate the correct URL.
+
+       Example:
+
+       /admin/user-details/7?period=weekly
+
+       /admin/user-details/7?period=monthly
+
+       /admin/user-details/7?period=yearly
+    */
+
+    detailsLink.href =
+        "{{ url_for('admin_user_details', user_id=0) }}"
+        .replace("/0", "/" + userId)
+        + "?period="
+        + encodeURIComponent(period);
+
+}
+
+</script>
+
+
+</body>
+
+</html>

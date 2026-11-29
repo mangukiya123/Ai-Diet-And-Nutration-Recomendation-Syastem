@@ -1,0 +1,256 @@
+
+<link rel="stylesheet" href="{{ url_for('static', filename='admin_dashboard.css') }}">
+{% include 'components/admin_sidebar.html' %}
+<div class="main">
+<!DOCTYPE html>
+<html>
+<head>
+<title>Nutrition Management</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+}
+
+.main{
+    margin-left:260px; /* sidebar width */
+    padding:30px;
+    overflow-x:hidden;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    width:100%;
+    overflow-x:auto;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.header h1{
+    color:#111827;
+}
+
+.add-btn{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.add-btn:hover{
+    background:#1d4ed8;
+}
+
+.search{
+    margin-bottom:20px;
+}
+
+.search input{
+    width:300px;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+
+
+table{
+    width:100%;
+    min-width:1400px;
+    border-collapse:collapse;
+}
+
+th{
+    background:#2563eb;
+    color:white;
+    padding:14px;
+}
+
+td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+    background:#f1f5f9;
+}
+
+
+.table-container{
+    width:100%;
+    overflow-x:auto;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+table{
+    border-collapse:collapse;
+    min-width:1400px;
+}
+.action-buttons{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    flex-wrap:nowrap; /* Prevent buttons from going to next line */
+}
+
+.edit,
+.delete{
+    display:inline-block;
+    padding:7px 12px;
+    border-radius:5px;
+    text-decoration:none;
+    color:white;
+    white-space:nowrap; /* Prevent text wrapping */
+}
+
+.edit{
+    background:#16a34a;
+}
+
+.delete{
+    background:#dc2626;
+}
+</style>
+</head>
+
+<body>
+
+
+
+    <div class="header">
+        <h1>Foods Management</h1>
+        <button class="add-btn">+ Add Food</button>
+    </div>
+
+    <div class="search">
+        <input type="text" placeholder="Search Food">
+    </div>
+
+    <div class="card">
+        <div class="table-container">
+<table>
+    <thead>
+<tr>
+    <th>ID</th>
+    <th>Food</th>
+    <th>Calories</th>
+    <th>Fat</th>
+    <th>Saturated Fats</th>
+    <th>Monounsaturated Fats</th>
+    <th>Polyunsaturated Fats</th>
+    <th>Carbohydrates</th>
+    <th>Sugars</th>
+    <th>Protein</th>
+    <th>Dietary Fiber</th>
+    <th>Cholesterol</th>
+    <th>Sodium</th>
+    <th>Water</th>
+    <th>Vitamin A</th>
+    <th>Vitamin B1</th>
+    <th>Vitamin B11</th>
+    <th>Vitamin B12</th>
+    <th>Vitamin B2</th>
+    <th>Vitamin B3</th>
+    <th>Vitamin B5</th>
+    <th>Vitamin B6</th>
+    <th>Vitamin C</th>
+    <th>Vitamin D</th>
+    <th>Vitamin E</th>
+    <th>Vitamin K</th>
+    <th>Calcium</th>
+    <th>Copper</th>
+    <th>Iron</th>
+    <th>Magnesium</th>
+    <th>Manganese</th>
+    <th>Phosphorus</th>
+    <th>Potassium</th>
+    <th>Selenium</th>
+    <th>Zinc</th>
+    <th>Nutrition Density</th>
+</tr>
+</thead>
+
+    <tbody>
+        {% for food in nutrition_data %}
+        <tr>
+            <td>{{ food[0] }}</td>
+            <td>{{ food[1] }}</td>
+            <td>{{ food[2] }}</td>
+            <td>{{ food[3] }}</td>
+            <td>{{ food[4] }}</td>
+            <td>{{ food[5] }}</td>
+            <td>{{ food[6] }}</td>
+            <td>{{ food[7] }}</td>
+            <td>{{ food[8] }}</td>
+            <td>{{ food[9] }}</td>
+            <td>{{ food[10] }}</td>
+            <td>{{ food[11] }}</td>
+            <td>{{ food[12] }}</td>
+            <td>{{ food[13] }}</td>
+            <td>{{ food[14] }}</td>
+            <td>{{ food[15] }}</td>
+            <td>{{ food[16] }}</td>
+            <td>{{ food[17] }}</td>
+            <td>{{ food[18] }}</td>
+            <td>{{ food[19] }}</td>
+            <td>{{ food[20] }}</td>
+            <td>{{ food[21] }}</td>
+            <td>{{ food[22] }}</td>
+            <td>{{ food[23] }}</td>
+            <td>{{ food[24] }}</td>
+            <td>{{ food[25] }}</td>
+            <td>{{ food[26] }}</td>
+            <td>{{ food[27] }}</td>
+            <td>{{ food[28] }}</td>
+            <td>{{ food[29] }}</td>
+            <td>{{ food[30] }}</td>
+            <td>{{ food[31] }}</td>
+            <td>{{ food[32] }}</td>
+            <td>{{ food[33] }}</td>
+            <td>{{ food[34] }}</td>
+            <td>{{ food[35] }}</td>
+
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+</div>
+
+
+
+
+

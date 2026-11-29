@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Verify OTP | AI Diet</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='auth.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+    >
+
+
+    <style>
+
+        /* =========================================
+           OTP CARD
+        ========================================= */
+
+        .otp-card {
+
+            width: 100%;
+
+            max-width: 450px;
+
+            margin: 0;
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, .1);
+
+            box-sizing: border-box;
+        }
+
+
+        /* =========================================
+           OTP ICON
+        ========================================= */
+
+        .otp-icon {
+
+            width: 70px;
+
+            height: 70px;
+
+            margin: 0 auto 20px;
+
+            background: #dcfce7;
+
+            color: #16a34a;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 28px;
+        }
+
+
+        /* =========================================
+           HEADING
+        ========================================= */
+
+        .otp-card h2 {
+
+            text-align: center;
+
+            margin-bottom: 10px;
+        }
+
+
+        /* =========================================
+           DESCRIPTION
+        ========================================= */
+
+        .otp-card p {
+
+            text-align: center;
+
+            color: #6b7280;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* =========================================
+           OTP INPUT
+        ========================================= */
+
+        .otp-input {
+
+            width: 100%;
+
+            padding: 15px;
+
+            box-sizing: border-box;
+
+            text-align: center;
+
+            letter-spacing: 8px;
+
+            font-size: 24px;
+
+            font-weight: 600;
+
+            border: 1px solid #ddd;
+
+            border-radius: 10px;
+
+            outline: none;
+        }
+
+
+        .otp-input:focus {
+
+            border-color: #22c55e;
+
+            box-shadow:
+                0 0 0 3px rgba(34, 197, 94, .10);
+        }
+
+
+        /* =========================================
+           VERIFY BUTTON
+        ========================================= */
+
+        .verify-btn {
+
+            width: 100%;
+
+            margin-top: 20px;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #22c55e;
+
+            color: white;
+
+            font-weight: 600;
+
+            cursor: pointer;
+        }
+
+
+        .verify-btn:hover {
+
+            background: #16a34a;
+        }
+
+
+        /* =========================================
+           FLASH MESSAGE
+        ========================================= */
+
+        .message {
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            margin-bottom: 15px;
+
+            background: #fef2f2;
+
+            color: #991b1b;
+        }
+
+
+        /* =========================================
+           CENTER OTP FORM
+        ========================================= */
+
+        html,
+        body {
+
+            margin: 0;
+
+            padding: 0;
+
+            width: 100%;
+
+            min-height: 100%;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+        }
+
+
+        /*
+         * Override auth.css layout
+         * to center the OTP card
+         * on the complete screen.
+         */
+
+        .container {
+
+            width: 100vw !important;
+
+            min-height: 100vh !important;
+
+            max-width: none !important;
+
+            margin: 0 !important;
+
+            padding: 0 !important;
+
+            display: flex !important;
+
+            align-items: center !important;
+
+            justify-content: center !important;
+
+            box-sizing: border-box;
+        }
+
+
+        .right-panel {
+
+            width: 100% !important;
+
+            min-height: 100vh !important;
+
+            padding: 20px !important;
+
+            margin: 0 !important;
+
+            display: flex !important;
+
+            align-items: center !important;
+
+            justify-content: center !important;
+
+            box-sizing: border-box;
+        }
+
+
+        /* =========================================
+           RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 500px) {
+
+            .right-panel {
+
+                padding: 15px !important;
+            }
+
+
+            .otp-card {
+
+                padding: 25px 20px;
+
+                max-width: 100%;
+            }
+
+
+            .otp-input {
+
+                letter-spacing: 6px;
+
+                font-size: 22px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <div class="right-panel">
+
+            <div class="otp-card">
+
+                <div class="otp-icon">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+
+                <h2>
+                    Verify OTP
+                </h2>
+
+
+                <p>
+                    Enter the 6-digit OTP sent to your registered email.
+                </p>
+
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+
+                    {% if messages %}
+
+                        {% for category, message in messages %}
+
+                            <div class="message">
+
+                                {{ message }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                {% endwith %}
+
+
+                <form method="POST">
+
+                    <input
+                        type="text"
+                        name="otp"
+                        class="otp-input"
+                        maxlength="6"
+                        minlength="6"
+                        pattern="[0-9]{6}"
+                        inputmode="numeric"
+                        placeholder="000000"
+                        required
+                    >
+
+
+                    <button
+                        type="submit"
+                        class="verify-btn"
+                    >
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Verify OTP
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

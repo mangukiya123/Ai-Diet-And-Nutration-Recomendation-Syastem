@@ -1,0 +1,348 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='admin_dashboard.css') }}">
+{% include 'components/admin_sidebar.html' %}
+
+<style>
+
+.main{
+    padding:30px;
+    background:#f4f7fb;
+    min-height:100vh;
+}
+
+.header h1{
+    color:#1e293b;
+    margin-bottom:25px;
+}
+
+.stats-container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.stat-card{
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.stat-card h2{
+    color:#2563eb;
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+.stat-card p{
+    color:#64748b;
+    font-size:15px;
+}
+
+.card{
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.card h2{
+    color:#1e293b;
+    margin-bottom:20px;
+}
+
+.form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.form-group label{
+    font-weight:600;
+    margin-bottom:8px;
+    color:#334155;
+}
+
+.form-group select{
+    height:45px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    padding:10px;
+    font-size:15px;
+}
+
+.target-box{
+    background:#eff6ff;
+    border-left:5px solid #2563eb;
+    padding:15px;
+    border-radius:8px;
+    margin-top:10px;
+}
+
+.train-btn{
+    background:#16a34a;
+    color:white;
+    border:none;
+    padding:14px 30px;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+.train-btn:hover{
+    background:#15803d;
+}
+
+.result-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+.result-table th{
+    background:#2563eb;
+    color:white;
+    padding:12px;
+}
+
+.result-table td{
+    padding:12px;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.log-box{
+    background:#f8fafc;
+    border-left:5px solid #16a34a;
+    padding:20px;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+</style>
+
+<div class="main">
+
+<div class="header">
+<h1>🤖 Train AI Model</h1>
+</div>
+
+<!-- ===================== -->
+<!-- Statistics Cards -->
+<!-- ===================== -->
+
+<div class="stats-container">
+
+<div class="stat-card">
+<h2 id="selected_dataset_card">{{ dataset|default('Foods Dataset') }}</h2>
+<p>Selected Dataset</p>
+</div>
+
+<div class="stat-card">
+<h2>{{ algorithm|default('None') }}</h2>
+<p>Algorithm</p>
+</div>
+
+<div class="stat-card">
+<h2>{{ total_records|default(0) }}</h2>
+<p>Training Records</p>
+</div>
+
+<div class="stat-card">
+<h2>{{ model_status|default('Not Trained') }}</h2>
+<p>Model Status</p>
+</div>
+
+</div>
+
+<!-- ===================== -->
+<!-- Model Configuration -->
+<!-- ===================== -->
+
+<div class="card">
+
+<h2>Model Configuration</h2>
+<form action="{{ url_for('run_training') }}" method="POST">
+
+<div class="form-row">
+
+    <!-- Dataset -->
+
+    <div class="form-group">
+
+        <label>Select Dataset</label>
+
+        <select name="dataset" id="dataset" onchange="updateTarget()">
+
+            <option value="foods" selected>
+                Foods Dataset
+            </option>
+
+            <option value="nutrition">
+                Nutrition Dataset
+            </option>
+
+        </select>
+
+    </div>
+
+    <!-- Algorithm -->
+
+    <div class="form-group">
+
+        <label>Select Algorithm</label>
+
+        <select name="algorithm" id="algorithm">
+
+    <option value="Random Forest">
+        🌲 Random Forest (Recommended)
+    </option>
+
+    <option value="Decision Tree">
+        🌳 Decision Tree
+    </option>
+
+    <option value="Logistic Regression">
+        📈 Logistic Regression
+    </option>
+
+    <option value="KNN">
+        👥 K-Nearest Neighbors (KNN)
+    </option>
+
+    <option value="SVM">
+        ⚙ Support Vector Machine (SVM)
+    </option>
+
+    <option value="Naive Bayes">
+        📊 Naive Bayes
+    </option>
+
+</select>
+
+    </div>
+
+</div>
+
+
+<div class="form-row">
+
+    <!-- Train Test Split -->
+
+    <div class="form-group">
+
+        <label>Train / Test Split</label>
+
+        <select name="split">
+
+            <option value="80">
+                80% Train / 20% Test
+            </option>
+
+            <option value="70">
+                70% Train / 30% Test
+            </option>
+
+            <option value="90">
+                90% Train / 10% Test
+            </option>
+
+        </select>
+
+    </div>
+<div class="form-row">
+
+    <!-- Train Test Split -->
+
+    <div class="form-group">
+
+        <label>Select Dataset</label>
+
+        <select name="dataset" id="dataset" onchange="updateTarget()">
+
+    <option value="foods" selected>
+        Foods Dataset
+    </option>
+
+    <option value="nutrition">
+        Nutrition Dataset
+    </option>
+
+</select>
+
+    </div>
+    <!-- Target -->
+
+    <div class="form-group">
+
+        <label>Target Variable</label>
+
+        <div class="target-box">
+
+            <span id="target_variable">
+
+                is_healthy
+
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<button class="train-btn">
+
+    🚀 Train AI Model
+
+</button>
+
+</form>
+
+</div>
+<script>
+function updateTarget() {
+
+    let dataset = document.getElementById("dataset").value;
+    let algorithm = document.getElementById("algorithm");
+
+    if (dataset == "foods") {
+
+        document.getElementById("target_variable").innerHTML = "is_healthy";
+        document.getElementById("selected_dataset_card").innerHTML = "Foods Dataset";
+
+        algorithm.innerHTML = `
+            <option value="Random Forest">🌲 Random Forest (Recommended)</option>
+            <option value="Decision Tree">🌳 Decision Tree</option>
+            <option value="Logistic Regression">📈 Logistic Regression</option>
+            <option value="KNN">👥 K-Nearest Neighbors (KNN)</option>
+            <option value="SVM">⚙ Support Vector Machine (SVM)</option>
+            <option value="Naive Bayes">📊 Naive Bayes</option>
+        `;
+
+    } else {
+
+        document.getElementById("target_variable").innerHTML = "Nutrition Density";
+        document.getElementById("selected_dataset_card").innerHTML = "Nutrition Dataset";
+
+        algorithm.innerHTML = `
+            <option value="Random Forest Regressor">🌲 Random Forest Regressor</option>
+            <option value="Decision Tree Regressor">🌳 Decision Tree Regressor</option>
+            <option value="Linear Regression">📈 Linear Regression</option>
+            <option value="KNN Regressor">👥 KNN Regressor</option>
+            <option value="SVR">⚙ Support Vector Regressor (SVR)</option>
+        `;
+
+    }
+
+}
+</script>

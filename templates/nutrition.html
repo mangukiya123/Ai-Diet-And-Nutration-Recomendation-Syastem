@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Diet Dashboard</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% include 'components/sidebar.html' %}
+<div class="main">
+    
+<style>
+
+.nutrition-container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.page-title{
+    margin-bottom:25px;
+}
+
+.page-title h1{
+    color:#111827;
+}
+
+.summary-cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.card h2{
+    color:#16a34a;
+    margin-bottom:10px;
+}
+
+.nutrition-plan{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.section-title{
+    color:#16a34a;
+    margin-bottom:20px;
+}
+
+.meal{
+    background:#f8fafc;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+.meal h3{
+    margin-bottom:10px;
+}
+
+.meal ul{
+    padding-left:20px;
+}
+
+.ai-advice{
+    margin-top:25px;
+    background:#ecfdf5;
+    padding:25px;
+    border-left:5px solid #22c55e;
+    border-radius:15px;
+}
+
+.ai-advice h3{
+    color:#16a34a;
+    margin-bottom:15px;
+}
+
+@media(max-width:768px){
+
+.summary-cards{
+    grid-template-columns:1fr;
+}
+
+}
+/* =================================
+   HEALTH SUMMARY
+================================= */
+
+.health-summary {
+    background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #f0fdf4 100%
+    );
+
+    padding: 30px;
+    border-radius: 24px;
+
+    margin-top: 30px;
+    margin-bottom: 35px;
+
+    border: 1px solid #dcfce7;
+
+    box-shadow:
+        0 10px 30px rgba(22, 163, 74, 0.08);
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative background circles */
+
+.health-summary::before {
+    content: "";
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    background: rgba(34, 197, 94, 0.07);
+
+    border-radius: 50%;
+
+    right: -70px;
+    top: -80px;
+}
+
+.health-summary::after {
+    content: "";
+    position: absolute;
+
+    width: 120px;
+    height: 120px;
+
+    background: rgba(34, 197, 94, 0.05);
+
+    border-radius: 50%;
+
+    left: -60px;
+    bottom: -60px;
+}
+
+
+/* Header */
+
+.health-summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 25px;
+
+    position: relative;
+    z-index: 2;
+}
+
+.health-summary-header h2 {
+    margin: 0;
+
+    color: #166534;
+
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.health-summary-header h2 i {
+    margin-right: 8px;
+    color: #16a34a;
+}
+
+.health-summary-header p {
+    margin: 6px 0 0;
+
+    color: #6b7280;
+
+    font-size: 14px;
+}
+
+
+/* Profile status */
+
+.health-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    background: #dcfce7;
+
+    color: #15803d;
+
+    padding: 8px 14px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.health-status i {
+    font-size: 10px;
+}
+
+
+/* Cards Grid */
+
+.health-summary-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 18px;
+
+    position: relative;
+    z-index: 2;
+}
+
+
+/* Individual Card */
+
+.health-card {
+    background: rgba(255,255,255,0.9);
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 18px;
+
+    padding: 20px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    transition: all 0.3s ease;
+}
+
+.health-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 12px 25px rgba(0,0,0,0.08);
+
+    border-color: #bbf7d0;
+}
+
+
+/* Icons */
+
+.health-card-icon {
+    min-width: 55px;
+    height: 55px;
+
+    border-radius: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+}
+
+
+/* BMI */
+
+.bmi-card .health-card-icon {
+    background: #ecfdf5;
+    color: #16a34a;
+}
+
+
+/* Goal */
+
+.goal-card .health-card-icon {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+
+/* Diet */
+
+.diet-card .health-card-icon {
+    background: #fefce8;
+    color: #ca8a04;
+}
+
+
+/* Text */
+
+.health-card-content span {
+    display: block;
+
+    color: #6b7280;
+
+    font-size: 13px;
+
+    margin-bottom: 5px;
+}
+
+.health-card-content h3 {
+    margin: 0;
+
+    color: #111827;
+
+    font-size: 18px;
+
+    font-weight: 800;
+}
+
+.health-card-content small {
+    display: block;
+
+    color: #9ca3af;
+
+    margin-top: 5px;
+
+    font-size: 11px;
+}
+
+
+/* Responsive */
+
+@media (max-width: 900px) {
+
+    .health-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .health-summary {
+        padding: 20px;
+    }
+
+    .health-summary-header {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+}
+</style>
+
+<div class="nutrition-container">
+
+<div class="page-title">
+<h1>🥑 Nutrition Recommendation</h1>
+<p>Personalized nutrition plan generated using AI.</p>
+</div>
+
+<div class="summary-cards">
+
+<div class="card">
+<h2>{{ calories }}</h2>
+<p>Daily Calories</p>
+</div>
+
+<div class="card">
+<h2>{{ protein }} g</h2>
+<p>Protein</p>
+</div>
+
+<div class="card">
+<h2>{{ carbs }} g</h2>
+<p>Carbohydrates</p>
+</div>
+
+<div class="card">
+<h2>{{ fat }} g</h2>
+<p>Healthy Fats</p>
+</div>
+<div class="card">
+<h2>{{ fiber }} g</h2>
+<p>Fiber</p>
+</div>
+
+<div class="card">
+<h2>{{ water }} L</h2>
+<p>Water Intake</p>
+</div>
+</div>
+<div class="health-summary">
+
+    <div class="health-summary-header">
+        <div>
+            <h2>
+                <i class="fas fa-heart-pulse"></i>
+                Health Summary
+            </h2>
+            <p>Your current health profile</p>
+        </div>
+
+        <div class="health-status">
+            <i class="fas fa-circle-check"></i>
+            Profile Active
+        </div>
+    </div>
+
+    <div class="health-summary-grid">
+
+        <!-- BMI -->
+        <div class="health-card bmi-card">
+
+            <div class="health-card-icon">
+                <i class="fas fa-weight-scale"></i>
+            </div>
+
+            <div class="health-card-content">
+                <span>BMI</span>
+                <h3>{{ bmi|round(2) }}</h3>
+                <small>Healthy Range</small>
+            </div>
+
+        </div>
+
+
+        <!-- Goal -->
+        <div class="health-card goal-card">
+
+            <div class="health-card-icon">
+                <i class="fas fa-bullseye"></i>
+            </div>
+
+            <div class="health-card-content">
+                <span>Health Goal</span>
+                <h3>{{ goal }}</h3>
+                <small>Personalized Goal</small>
+            </div>
+
+        </div>
+
+
+        <!-- Diet -->
+        <div class="health-card diet-card">
+
+            <div class="health-card-icon">
+                <i class="fas fa-leaf"></i>
+            </div>
+
+            <div class="health-card-content">
+                <span>Diet Preference</span>
+                <h3>{{ diet }}</h3>
+                <small>Recommended Diet</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="nutrition-plan">
+
+    <h2 class="section-title">
+        Recommended Nutrition Plan
+    </h2>
+
+    <!-- Breakfast -->
+    <div class="meal">
+        <h3>🌅 Breakfast</h3>
+
+        <ul>
+            {% for food in breakfast %}
+            <li>
+                <strong>{{ food.food }}</strong>
+                —
+                {{ food.calories }} kcal,
+                {{ food.protein }}g protein
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+
+    <!-- Lunch -->
+    <div class="meal">
+        <h3>🍛 Lunch</h3>
+
+        <ul>
+            {% for food in lunch %}
+            <li>
+                <strong>{{ food.food }}</strong>
+                —
+                {{ food.calories }} kcal,
+                {{ food.protein }}g protein
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+
+    <!-- Evening Snack -->
+    <div class="meal">
+        <h3>☕ Evening Snack</h3>
+
+        <ul>
+            {% for food in snack %}
+            <li>
+                <strong>{{ food.food }}</strong>
+                —
+                {{ food.calories }} kcal,
+                {{ food.protein }}g protein
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+
+    <!-- Dinner -->
+    <div class="meal">
+        <h3>🌙 Dinner</h3>
+
+        <ul>
+            {% for food in dinner %}
+            <li>
+                <strong>{{ food.food }}</strong>
+                —
+                {{ food.calories }} kcal,
+                {{ food.protein }}g protein
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+
+    <!-- AI Advice -->
+    <div class="ai-advice">
+
+        <h3>🤖 AI Nutrition Advice</h3>
+
+        <ul>
+            {% for item in advice %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+</body>
+</html>

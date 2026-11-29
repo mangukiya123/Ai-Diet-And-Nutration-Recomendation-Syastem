@@ -1,0 +1,1065 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Subscription Plans | AI Diet Dashboard</title>
+
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+    <style>
+
+        /* =========================================
+           PAGE CONTAINER
+        ========================================= */
+
+        .plans-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+
+        /* =========================================
+           PAGE HEADER
+        ========================================= */
+
+        .plans-header {
+            margin-bottom: 28px;
+        }
+
+        .plans-header h1 {
+            margin: 0;
+            color: #1f2937;
+            font-size: 30px;
+        }
+
+        .plans-header p {
+            color: #6b7280;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+
+
+        /* =========================================
+           CURRENT PLAN
+        ========================================= */
+
+        .current-plan {
+            background: linear-gradient(
+                135deg,
+                #ecfdf5,
+                #ffffff
+            );
+
+            border: 2px solid #22c55e;
+            border-radius: 18px;
+
+            padding: 22px 25px;
+            margin-bottom: 28px;
+
+            display: flex;
+            align-items: center;
+            gap: 18px;
+
+            box-shadow:
+                0 6px 20px rgba(22, 163, 74, 0.10);
+        }
+
+        .current-plan-icon {
+            width: 52px;
+            height: 52px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #dcfce7;
+            color: #15803d;
+
+            font-size: 22px;
+        }
+
+        .current-plan-info {
+            flex: 1;
+        }
+
+        .current-plan-label {
+            display: block;
+
+            color: #6b7280;
+            font-size: 11px;
+            font-weight: 700;
+
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .current-plan-info h3 {
+            margin: 0;
+            color: #15803d;
+            font-size: 19px;
+        }
+
+        .current-plan-info p {
+            margin: 5px 0 0;
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .active-badge {
+            background: #dcfce7;
+            color: #15803d;
+
+            padding: 7px 14px;
+
+            border-radius: 20px;
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+
+        /* =========================================
+           PLAN GRID
+        ========================================= */
+
+        .plans-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+
+            align-items: stretch;
+        }
+
+
+        /* =========================================
+           PLAN CARD
+        ========================================= */
+
+        .plan-card {
+            position: relative;
+
+            background: white;
+
+            border-radius: 16px;
+
+            padding: 27px 24px 24px;
+
+            border: 1px solid #e5e7eb;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.06);
+
+            display: flex;
+            flex-direction: column;
+
+            min-height: 510px;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-4px);
+
+            border-color: #86efac;
+
+            box-shadow:
+                0 10px 25px rgba(22, 163, 74, 0.10);
+        }
+
+
+        /* =========================================
+           POPULAR PLAN
+        ========================================= */
+
+        .plan-card.popular {
+            border: 2px solid #22c55e;
+
+            box-shadow:
+                0 8px 25px rgba(22, 163, 74, 0.12);
+        }
+
+        .popular-label {
+            position: absolute;
+
+            top: -13px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            background: #16a34a;
+            color: white;
+
+            padding: 6px 14px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            white-space: nowrap;
+        }
+
+
+        /* =========================================
+           PLAN ICON
+        ========================================= */
+
+        .plan-icon {
+            width: 55px;
+            height: 55px;
+
+            border-radius: 13px;
+
+            background: #ecfdf5;
+            color: #16a34a;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 22px;
+
+            margin-bottom: 18px;
+        }
+
+        .plan-card.premium .plan-icon {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+
+        /* =========================================
+           PLAN TITLE
+        ========================================= */
+
+        .plan-card h2 {
+            margin: 0 0 8px;
+
+            color: #1f2937;
+
+            font-size: 21px;
+        }
+
+        .plan-description {
+            color: #6b7280;
+
+            font-size: 13px;
+            line-height: 1.6;
+
+            min-height: 43px;
+
+            margin-bottom: 18px;
+        }
+
+
+        /* =========================================
+           PRICE
+        ========================================= */
+
+        .price-box {
+            margin-bottom: 4px;
+        }
+
+        .currency {
+            color: #374151;
+
+            font-size: 19px;
+            font-weight: 600;
+        }
+
+        .price {
+            color: #111827;
+
+            font-size: 38px;
+            font-weight: 800;
+        }
+
+        .price-period {
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        .duration {
+            color: #6b7280;
+
+            font-size: 12px;
+
+            margin-bottom: 23px;
+        }
+
+        .duration i {
+            color: #16a34a;
+            margin-right: 5px;
+        }
+
+
+        /* =========================================
+           FEATURES
+        ========================================= */
+
+        .features-title {
+            color: #374151;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            margin-bottom: 12px;
+        }
+
+        .features {
+            list-style: none;
+
+            padding: 0;
+            margin: 0;
+
+            display: flex;
+            flex-direction: column;
+
+            gap: 11px;
+
+            flex: 1;
+        }
+
+        .features li {
+            display: flex;
+            align-items: flex-start;
+
+            gap: 9px;
+
+            color: #4b5563;
+
+            font-size: 13px;
+
+            line-height: 1.45;
+        }
+
+        .features li i {
+            color: #16a34a;
+
+            font-size: 13px;
+
+            margin-top: 2px;
+        }
+
+
+        /* =========================================
+           BUTTON
+        ========================================= */
+
+        .plan-button {
+            width: 100%;
+
+            margin-top: 25px;
+
+            padding: 12px 15px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: #16a34a;
+            color: white;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            transition: 0.2s ease;
+        }
+
+        .plan-button:hover {
+            background: #15803d;
+        }
+
+        .free-button {
+            background: #ecfdf5;
+            color: #15803d;
+        }
+
+        .free-button:hover {
+            background: #dcfce7;
+        }
+
+
+        /* =========================================
+           PAYMENT INFORMATION
+        ========================================= */
+
+        .payment-info {
+            background: white;
+
+            border-radius: 16px;
+
+            padding: 22px;
+
+            margin-top: 25px;
+
+            border: 1px solid #e5e7eb;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.05);
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .payment-item {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+        }
+
+        .payment-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background: #ecfdf5;
+            color: #16a34a;
+        }
+
+        .payment-item strong {
+            display: block;
+
+            color: #374151;
+
+            font-size: 12px;
+
+            margin-bottom: 3px;
+        }
+
+        .payment-item span {
+            color: #6b7280;
+
+            font-size: 11px;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 950px) {
+
+            .plans-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .payment-info {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .plans-container {
+                padding: 20px 15px;
+            }
+
+            .plans-header h1 {
+                font-size: 26px;
+            }
+
+            .plans-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .current-plan {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .active-badge {
+                margin-left: 70px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+{% include 'components/sidebar.html' %}
+
+
+<div class="main">
+
+    <div class="plans-container">
+
+
+        <!-- =========================================
+             HEADER
+        ========================================== -->
+
+        <div class="plans-header">
+
+            <h1>
+                <i
+                    class="fa-solid fa-credit-card"
+                    style="color:#16a34a; margin-right:8px;"
+                ></i>
+
+                Subscription Plans
+            </h1>
+
+            <p>
+                Choose a plan that fits your health goals and
+                unlock personalized AI-powered nutrition features.
+            </p>
+
+        </div>
+
+
+        <!-- =========================================
+             CURRENT SUBSCRIPTION
+        ========================================== -->
+
+        {% if current_subscription %}
+
+        <div class="current-plan">
+
+            <div class="current-plan-icon">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+            </div>
+
+
+            <div class="current-plan-info">
+
+                <span class="current-plan-label">
+                    CURRENT SUBSCRIPTION
+                </span>
+
+                <h3>
+                    {{ current_subscription[2] }}
+                </h3>
+
+                <p>
+                    Active until
+                    <strong>
+                        {{ current_subscription[4] }}
+                    </strong>
+                </p>
+
+            </div>
+
+
+            <span class="active-badge">
+
+                <i class="fa-solid fa-check"></i>
+                Active
+
+            </span>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- =========================================
+             PLANS
+        ========================================== -->
+
+        <div class="plans-grid">
+
+
+            {% for plan in plans %}
+
+
+            <div
+                class="plan-card
+                {% if plan[4] == 499 %}
+                    popular
+                {% elif plan[4] == 999 %}
+                    premium
+                {% endif %}"
+            >
+
+
+                {% if plan[4] == 499 %}
+
+                <span class="popular-label">
+                    <i class="fa-solid fa-star"></i>
+                    MOST POPULAR
+                </span>
+
+                {% endif %}
+
+
+                <!-- PLAN ICON -->
+
+                <div class="plan-icon">
+
+                    {% if plan[4] == 0 %}
+
+                        <i class="fa-solid fa-leaf"></i>
+
+                    {% elif plan[4] == 499 %}
+
+                        <i class="fa-solid fa-bowl-food"></i>
+
+                    {% else %}
+
+                        <i class="fa-solid fa-crown"></i>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- NAME -->
+
+                <h2>
+
+    {% if plan[4] == 499 %}
+
+        Plans for All Goals
+
+    {% else %}
+
+        {{ plan[1] }}
+
+    {% endif %}
+
+</h2>
+
+
+                <!-- DESCRIPTION -->
+
+               <p class="plan-description">
+
+    {% if plan[4] == 499 %}
+
+         Weight Loss • Weight Gain • Weight Maintenance  • Muscle Gain 
+
+    {% elif plan[4] == 999 %}
+
+        Weight Loss • Weight Gain • Weight Maintenance  • Muscle Gain 
+
+
+    {% else %}
+
+        {{ plan[2] }}
+
+    {% endif %}
+
+</p>
+
+
+                <!-- PRICE -->
+
+                <div class="price-box">
+
+                    <span class="currency">
+                        ₹
+                    </span>
+
+                    <span class="price">
+                        {{ "%.0f"|format(plan[4]) }}
+                    </span>
+
+                    {% if plan[4] > 0 %}
+
+                    <span class="price-period">
+                        / plan
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="duration">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    {{ plan[3] }} days access
+
+                </div>
+
+
+                <!-- FEATURES -->
+
+                <div class="features-title">
+                    What's included
+                </div>
+
+
+                <ul class="features">
+
+                    {% if plan[5] %}
+
+                        {% for feature in plan[5].split(',') %}
+
+                        <li>
+
+                            <i
+                                class="fa-solid fa-circle-check"
+                            ></i>
+
+                            <span>
+                                {{ feature.strip() }}
+                            </span>
+
+                        </li>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                </ul>
+
+
+                <!-- BUTTON -->
+
+                {% if plan[4] == 0 %}
+
+                <a
+                    href="{{ url_for('dashboard') }}"
+                    class="plan-button free-button"
+                >
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                    Continue with Free
+
+                </a>
+
+                {% else %}
+
+                <button
+                    type="button"
+                    class="plan-button"
+                    onclick="buyPlan({{ plan[0] }})"
+                >
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    Get {{ plan[1] }}
+
+                </button>
+
+                {% endif %}
+
+
+            </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+        <!-- =========================================
+             PAYMENT SECURITY
+        ========================================== -->
+
+        <div class="payment-info">
+
+
+            <div class="payment-item">
+
+                <div class="payment-icon">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+                <div>
+
+                    <strong>
+                        Secure Payment
+                    </strong>
+
+                    <span>
+                        Protected checkout
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="payment-item">
+
+                <div class="payment-icon">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                </div>
+
+                <div>
+
+                    <strong>
+                        Safe & Secure
+                    </strong>
+
+                    <span>
+                        Your payment is protected
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="payment-item">
+
+                <div class="payment-icon">
+
+                    <i class="fa-solid fa-bolt"></i>
+
+                </div>
+
+                <div>
+
+                    <strong>
+                        Instant Activation
+                    </strong>
+
+                    <span>
+                        Access after successful payment
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     RAZORPAY
+========================================= -->
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+
+<script>
+
+async function buyPlan(planId) {
+
+    try {
+
+        const response = await fetch(
+            `/payment/create-order/${planId}`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            }
+        );
+
+
+        const data = await response.json();
+
+
+        if (!data.success) {
+
+            alert(data.message);
+
+            return;
+
+        }
+
+
+        const options = {
+
+            key: data.key,
+
+            amount: data.amount,
+
+            currency: data.currency,
+
+            name: "AI Diet System",
+
+            description: data.plan_name,
+
+            order_id: data.order_id,
+
+
+            handler: async function(response) {
+
+
+                const verifyResponse =
+                    await fetch(
+                        "/payment/verify",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body: JSON.stringify({
+
+                                razorpay_payment_id:
+                                    response.razorpay_payment_id,
+
+                                razorpay_order_id:
+                                    response.razorpay_order_id,
+
+                                razorpay_signature:
+                                    response.razorpay_signature
+
+                            })
+
+                        }
+                    );
+
+
+                const result =
+                    await verifyResponse.json();
+
+
+                if (result.success) {
+
+                    alert(
+                        "Payment successful! Your subscription is now active."
+                    );
+
+
+                    window.location.href =
+                        result.redirect;
+
+                }
+
+                else {
+
+                    alert(
+                        "Payment verification failed: " +
+                        result.message
+                    );
+
+                }
+
+            },
+
+
+            modal: {
+
+                ondismiss: function() {
+
+                    console.log(
+                        "Payment window closed."
+                    );
+
+                }
+
+            },
+
+
+            theme: {
+
+                color: "#16a34a"
+
+            }
+
+        };
+
+
+        const razorpay =
+            new Razorpay(options);
+
+
+        razorpay.on(
+    "payment.failed",
+    function(response) {
+
+        console.log("RAZORPAY PAYMENT ERROR:");
+        console.log(response.error);
+
+        alert(
+            "Payment failed!\n\n" +
+            "Code: " +
+            response.error.code +
+            "\n\nDescription: " +
+            response.error.description
+        );
+
+    }
+);
+
+
+        razorpay.open();
+
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        alert(
+            "Unable to start payment. Please try again."
+        );
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>
+```

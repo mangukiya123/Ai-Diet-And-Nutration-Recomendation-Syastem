@@ -1,0 +1,218 @@
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#eef5ff,#f8fbff);
+}
+
+.main{
+    padding:40px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
+}
+
+.header h1{
+    font-size:34px;
+    color:#1e293b;
+    font-weight:700;
+}
+
+.card{
+    width:700px;
+    margin:auto;
+    background:white;
+    border-radius:20px;
+    padding:40px;
+    box-shadow:
+        0 20px 40px rgba(0,0,0,.08),
+        0 5px 10px rgba(0,0,0,.05);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+}
+
+.card h2{
+    color:#2563eb;
+    margin-bottom:8px;
+    font-size:28px;
+}
+
+.card p{
+    color:#6b7280;
+    margin-bottom:30px;
+}
+
+label{
+    display:block;
+    font-weight:600;
+    color:#374151;
+    margin-bottom:10px;
+    margin-top:18px;
+}
+
+select{
+    width:100%;
+    height:55px;
+    padding:15px;
+    border:1px solid #d1d5db;
+    border-radius:12px;
+    font-size:16px;
+    transition:.3s;
+    outline:none;
+}
+
+select:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 10px rgba(37,99,235,.2);
+}
+
+input[type=file]{
+    width:100%;
+    padding:18px;
+    border:2px dashed #3b82f6;
+    border-radius:12px;
+    background:#f8fbff;
+    cursor:pointer;
+    transition:.3s;
+}
+
+input[type=file]:hover{
+    background:#eef5ff;
+}
+
+.button-group{
+    display:flex;
+    justify-content:space-between;
+    margin-top:40px;
+}
+
+.import-btn{
+
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    color:white;
+    border:none;
+    padding:14px 35px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 8px 20px rgba(37,99,235,.3);
+
+}
+
+.import-btn:hover{
+
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(37,99,235,.4);
+
+}
+
+.back-btn{
+
+    background:white;
+    color:#374151;
+    text-decoration:none;
+    border:2px solid #d1d5db;
+    padding:14px 35px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    transition:.3s;
+
+}
+
+.back-btn:hover{
+
+    background:#f3f4f6;
+    border-color:#2563eb;
+    color:#2563eb;
+
+}
+
+.upload-box{
+
+    border:2px dashed #3b82f6;
+    border-radius:15px;
+    padding:35px;
+    text-align:center;
+    margin-top:10px;
+    background:#f9fbff;
+    transition:.3s;
+
+}
+
+.upload-box:hover{
+
+    background:#eef5ff;
+
+}
+
+.upload-icon{
+
+    font-size:60px;
+    color:#3b82f6;
+    margin-bottom:15px;
+
+}
+
+.upload-text{
+
+    color:#6b7280;
+    margin-bottom:15px;
+
+}
+</style>
+<div class="header">
+    <h1>Import Dataset</h1>
+</div>
+
+<div class="card">
+
+<form action="{{ url_for('upload_dataset') }}"
+      method="POST"
+      enctype="multipart/form-data">
+
+    <label>Select Dataset Type</label>
+
+    <select name="dataset_type" required>
+        <option value="">Select Dataset</option>
+        <option value="foods">Foods Dataset</option>
+        <option value="nutrition">Nutrition Dataset</option>
+    </select>
+
+    <br><br>
+
+    <label>Select CSV File</label>
+
+    <input type="file"
+           name="dataset"
+           accept=".csv"
+           required>
+
+    <br><br>
+
+    <button type="submit"
+class="import-btn">
+
+🚀 Import Dataset
+
+</button>
+<a href="{{ url_for('dataset_management') }}" class="back-btn">
+        ← Back to Dataset
+    </a>
+</form>
+
+</div>

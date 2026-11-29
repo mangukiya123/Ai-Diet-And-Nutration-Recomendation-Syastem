@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Diet Dashboard</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% include 'components/sidebar.html' %}
+```html
+<div class="main">
+
+<style>
+
+.profile-container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.profile-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.profile-header h1{
+    color:#111827;
+}
+
+.profile-card{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.profile-top{
+    display:flex;
+    align-items:center;
+    gap:25px;
+    margin-bottom:30px;
+}
+
+.profile-img{
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    background:#e5e7eb;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:50px;
+}
+
+.profile-info h2{
+    margin-bottom:8px;
+}
+
+.profile-info p{
+    color:gray;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.form-group label{
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.form-group input,
+.form-group select{
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    outline:none;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+    border-color:#22c55e;
+}
+
+.full-width{
+    grid-column:1/3;
+}
+
+.btn{
+    margin-top:20px;
+    padding:14px 25px;
+    background:#22c55e;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.btn:hover{
+    background:#16a34a;
+}
+
+.stats{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.stat-box{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 3px 15px rgba(0,0,0,.05);
+}
+
+.stat-box h3{
+    color:#22c55e;
+    font-size:28px;
+}
+
+@media(max-width:768px){
+
+.form-grid{
+    grid-template-columns:1fr;
+}
+
+.full-width{
+    grid-column:auto;
+}
+
+.stats{
+    grid-template-columns:1fr 1fr;
+}
+
+.profile-top{
+    flex-direction:column;
+    text-align:center;
+}
+
+}
+
+</style>
+
+<div class="profile-container">
+
+<div class="profile-header">
+    <h1>👤 My Profile</h1>
+</div>
+
+<div class="profile-card">
+
+<div class="profile-top">
+
+<div class="profile-img">
+👩
+</div>
+
+<div class="profile-info">
+<h2>Tanisha Mangukiya</h2>
+<p>AI Diet & Nutrition User</p>
+</div>
+
+</div>
+
+<form>
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Full Name</label>
+<input type="text" placeholder="Enter Full Name">
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<input type="email" placeholder="Enter Email">
+</div>
+
+<div class="form-group">
+<label>Age</label>
+<input type="number" placeholder="Enter Age">
+</div>
+
+<div class="form-group">
+<label>Gender</label>
+<select>
+<option>Female</option>
+<option>Male</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Height (cm)</label>
+<input type="number" placeholder="Enter Height">
+</div>
+
+<div class="form-group">
+<label>Weight (kg)</label>
+<input type="number" placeholder="Enter Weight">
+</div>
+
+<div class="form-group full-width">
+<label>Health Goal</label>
+<select>
+<option>Weight Loss</option>
+<option>Weight Gain</option>
+<option>Maintain Weight</option>
+<option>Muscle Gain</option>
+</select>
+</div>
+
+</div>
+
+<button class="btn">
+Update Profile
+</button>
+
+</form>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-box">
+<h3>22.5</h3>
+<p>BMI</p>
+</div>
+
+<div class="stat-box">
+<h3>2200</h3>
+<p>Calories</p>
+</div>
+
+<div class="stat-box">
+<h3>90g</h3>
+<p>Protein</p>
+</div>
+
+<div class="stat-box">
+<h3>2.5L</h3>
+<p>Water</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+```
+
+
+</body>
+</html>

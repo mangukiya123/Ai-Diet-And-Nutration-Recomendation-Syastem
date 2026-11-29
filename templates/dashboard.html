@@ -1,0 +1,2983 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Diet Dashboard</title>
+
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<style>
+
+/* =========================================================
+   WATER TRACKER BUTTONS
+   ========================================================= */
+
+.water-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.water-buttons form {
+    margin: 0;
+}
+
+.water-buttons button {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #20c56a;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.water-buttons button:hover {
+    transform: translateY(-1px);
+    opacity: 0.9;
+}
+
+.metric-status {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #16a34a;
+}
+
+
+/* ===============================
+   ACTIVE PLAN CARD
+   =============================== */
+
+.active-plan-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e5e7eb;
+}
+
+.active-plan-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.active-plan-header > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.plan-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #ecfdf5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.plan-title {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.plan-title span {
+    color: #16a34a;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.plan-title small {
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+.plan-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #ecfdf5;
+    color: #16a34a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+.plan-name {
+    font-size: 23px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 20px;
+}
+
+.plan-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.plan-detail {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.detail-label {
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.detail-label i {
+    margin-right: 5px;
+}
+
+.plan-detail strong {
+    color: #111827;
+    font-size: 14px;
+}
+
+.plan-detail.highlight {
+    background: #ecfdf5;
+}
+
+.plan-detail.highlight strong {
+    color: #16a34a;
+}
+
+.no-plan-message {
+    color: #6b7280;
+    margin-bottom: 15px;
+}
+
+.choose-plan-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: #22c55e;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.choose-plan-btn:hover {
+    background: #16a34a;
+}
+
+
+/* ===============================
+   RESPONSIVE
+   =============================== */
+
+@media (max-width: 700px) {
+
+    .plan-details {
+        grid-template-columns: 1fr;
+    }
+
+    .active-plan-header {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .plan-status {
+        font-size: 11px;
+    }
+
+}
+
+
+/* =========================================================
+   DAILY MEAL VERIFICATION REMINDER
+   ========================================================= */
+
+.meal-reminder {
+    position: relative;
+    background: linear-gradient(
+        135deg,
+        #fff1f2,
+        #ffffff
+    );
+    border: 1px solid #fecaca;
+    border-left: 5px solid #ef4444;
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 18px rgba(239, 68, 68, 0.10);
+    overflow: visible;
+}
+
+.meal-reminder-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.meal-reminder-cartoon {
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
+    background: #fee2e2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    animation: reminderFloat 2s ease-in-out infinite;
+}
+
+.meal-cartoon-face {
+    width: 46px;
+    height: 42px;
+    background: #ffffff;
+    border: 2px solid #ef4444;
+    border-radius: 50%;
+    position: relative;
+}
+
+/* Cartoon eyes */
+
+.meal-cartoon-face::before {
+    content: "•  •";
+    position: absolute;
+    top: 7px;
+    left: 11px;
+    color: #374151;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+/* Cartoon mouth */
+
+.meal-cartoon-face::after {
+    content: "o";
+    position: absolute;
+    bottom: 5px;
+    left: 18px;
+    color: #ef4444;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Alert symbol */
+
+.meal-alert-symbol {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #ef4444;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    animation: alertPulse 1.2s infinite;
+}
+
+/* Bell */
+
+.meal-reminder-bell {
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    color: #ef4444;
+    font-size: 14px;
+    animation: bellShake 0.9s infinite;
+}
+
+/* Reminder text */
+
+.meal-reminder-text {
+    flex: 1;
+}
+
+.meal-reminder-title {
+    margin: 0 0 5px;
+    color: #b91c1c;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.meal-reminder-message {
+    margin: 0;
+    color: #4b5563;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.meal-reminder-subtext {
+    margin-top: 6px;
+    color: #9ca3af;
+    font-size: 11px;
+}
+
+/* Button */
+
+.meal-reminder-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 15px;
+    background: #ef4444;
+    color: #ffffff;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: 0.2s ease;
+}
+
+.meal-reminder-button:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(239, 68, 68, 0.20);
+}
+
+/* Floating dots */
+
+.meal-reminder-dot {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fca5a5;
+    opacity: 0.7;
+}
+
+.meal-reminder-dot.one {
+    top: 12px;
+    right: 110px;
+    animation: dotFloat 2s infinite ease-in-out;
+}
+
+.meal-reminder-dot.two {
+    bottom: 12px;
+    right: 55px;
+    animation: dotFloat 2.5s infinite ease-in-out;
+}
+
+/* Animations */
+
+@keyframes reminderFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+
+}
+
+@keyframes alertPulse {
+
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35);
+    }
+
+    50% {
+        transform: scale(1.12);
+        box-shadow: 0 0 0 7px rgba(239, 68, 68, 0);
+    }
+
+}
+
+@keyframes bellShake {
+
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    20% {
+        transform: rotate(-12deg);
+    }
+
+    40% {
+        transform: rotate(12deg);
+    }
+
+    60% {
+        transform: rotate(-8deg);
+    }
+
+    80% {
+        transform: rotate(8deg);
+    }
+
+}
+
+@keyframes dotFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translateY(-6px);
+        opacity: 1;
+    }
+
+}
+
+/* Reminder responsive */
+
+@media (max-width: 700px) {
+
+    .meal-reminder-content {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .meal-reminder-button {
+        margin-left: 92px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .meal-reminder {
+        padding: 18px;
+    }
+
+    .meal-reminder-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .meal-reminder-button {
+        margin-left: 0;
+    }
+
+}
+
+
+/* =========================================================
+   AI CHATBOT - FLOATING BUTTON
+   ========================================================= */
+
+.ai-chatbot-button {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 58px;
+    height: 58px;
+    border: none;
+    border-radius: 50%;
+    background: #22c55e;
+    color: white;
+    font-size: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    z-index: 9999;
+    transition: 0.25s ease;
+}
+
+.ai-chatbot-button:hover {
+    transform: scale(1.08);
+    background: #16a34a;
+}
+
+.ai-chatbot-button:active {
+    transform: scale(0.95);
+}
+
+
+/* =========================================================
+   AI CHATBOT - CHAT WINDOW
+   ========================================================= */
+
+.ai-chatbot-window {
+    position: fixed;
+    right: 25px;
+    bottom: 95px;
+    width: 360px;
+    height: 500px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+    display: none;
+    flex-direction: column;
+    z-index: 9998;
+    border: 1px solid #e5e7eb;
+}
+
+
+/* Chat Header */
+
+.ai-chatbot-header {
+    background: #22c55e;
+    color: white;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ai-chatbot-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ai-chatbot-header-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.ai-chatbot-header-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.ai-chatbot-header-text strong {
+    font-size: 15px;
+}
+
+.ai-chatbot-header-text span {
+    font-size: 11px;
+    opacity: 0.9;
+}
+
+.ai-chatbot-close {
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+
+/* Chat Messages */
+
+.ai-chatbot-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f8fafc;
+}
+
+.ai-chat-message {
+    display: flex;
+    margin-bottom: 12px;
+}
+
+.ai-chat-message.bot {
+    justify-content: flex-start;
+}
+
+.ai-chat-message.user {
+    justify-content: flex-end;
+}
+
+.ai-chat-bubble {
+    max-width: 78%;
+    padding: 10px 13px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ai-chat-message.bot .ai-chat-bubble {
+    background: #ffffff;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+    border-bottom-left-radius: 4px;
+}
+
+.ai-chat-message.user .ai-chat-bubble {
+    background: #22c55e;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+
+/* =========================================================
+   AI CHATBOT - THINKING ANIMATION
+   ========================================================= */
+
+.ai-thinking-bubble {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 55px;
+}
+
+.ai-thinking-dot {
+    width: 7px;
+    height: 7px;
+    background: #9ca3af;
+    border-radius: 50%;
+    animation: aiThinking 1.4s infinite ease-in-out;
+}
+
+.ai-thinking-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.ai-thinking-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes aiThinking {
+
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+
+    30% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+
+/* Input Area */
+
+.ai-chatbot-input-area {
+    padding: 12px;
+    background: white;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    gap: 8px;
+}
+
+.ai-chatbot-input {
+    flex: 1;
+    border: 1px solid #d1d5db;
+    border-radius: 22px;
+    padding: 10px 14px;
+    outline: none;
+    font-size: 13px;
+}
+
+.ai-chatbot-input:focus {
+    border-color: #22c55e;
+}
+
+.ai-chatbot-send {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: #22c55e;
+    color: white;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.ai-chatbot-send:hover {
+    background: #16a34a;
+}
+
+
+/* Mobile */
+
+@media (max-width: 500px) {
+
+    .ai-chatbot-window {
+        right: 12px;
+        bottom: 85px;
+        width: calc(100% - 24px);
+        height: 70vh;
+    }
+
+    .ai-chatbot-button {
+        right: 15px;
+        bottom: 15px;
+    }
+
+}
+
+
+/* =========================================================
+   APPROVED USER REVIEWS
+   ========================================================= */
+
+.reviews-section {
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+.reviews-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.reviews-section .section-header h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.reviews-section .section-header h2 i {
+    margin-right: 8px;
+}
+
+.reviews-section .section-header p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: #777;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.review-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 22px;
+    border: 1px solid #eeeeee;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.review-rating {
+    margin-bottom: 15px;
+}
+
+.review-rating i {
+    font-size: 15px;
+    margin-right: 2px;
+    color: #f59e0b;
+}
+
+.review-message {
+    position: relative;
+    min-height: 85px;
+    margin-bottom: 18px;
+}
+
+.quote-icon {
+    font-size: 18px;
+    margin-right: 5px;
+    color: #22c55e;
+}
+
+.review-message p {
+    display: inline;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #555;
+}
+
+
+/* Review Details */
+
+.review-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+.review-detail-tag {
+    background: #ecfdf5;
+    color: #16a34a;
+    border-radius: 20px;
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* User */
+
+.review-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid #eeeeee;
+    padding-top: 15px;
+}
+
+
+/* Profile Image */
+
+.review-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    overflow: visible;
+    flex-shrink: 0;
+    border: 2px solid #dcfce7;
+    background: #ecfdf5;
+    position: relative;
+    cursor: pointer;
+    z-index: 50;
+}
+
+.review-avatar > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 50%;
+}
+
+
+/* Large profile image preview */
+
+.review-avatar-preview {
+    position: fixed;
+
+    width: 420px;
+    height: 420px;
+
+    padding: 10px;
+
+    background: #ffffff;
+
+    border: 2px solid #22c55e;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.30);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: scale(0.75);
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+
+    pointer-events: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 99999;
+}
+
+.review-avatar-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.review-avatar:hover .review-avatar-preview {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+
+/* User Information */
+
+.review-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.review-user-info strong {
+    font-size: 14px;
+    color: #111827;
+}
+
+.review-email {
+    font-size: 11px;
+    color: #777;
+    word-break: break-all;
+}
+
+.review-age {
+    font-size: 11px;
+    color: #777;
+}
+
+.review-age i,
+.review-email i {
+    margin-right: 4px;
+    color: #16a34a;
+}
+
+.review-user-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.review-duration {
+    font-size: 11px;
+    color: #777;
+    margin-top: 10px;
+}
+
+.review-duration i {
+    color: #16a34a;
+    margin-right: 4px;
+}
+
+.review-date {
+    font-size: 11px;
+    color: #9ca3af;
+    margin-top: 5px;
+}
+
+.review-date i {
+    margin-right: 4px;
+}
+
+.review-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 9px;
+    padding: 5px 9px;
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    width: fit-content;
+}
+
+
+/* =========================================================
+   REVIEWS RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .reviews-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* =========================================================
+   REVIEW VIDEO
+   ========================================================= */
+
+.review-video-wrapper {
+    width: 260px;
+    max-width: 100%;
+    margin: 16px 0;
+
+    position: relative;
+    z-index: 20;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+
+    transform-origin: center center;
+}
+
+/* Normal video */
+
+.review-video-wrapper video {
+    width: 100%;
+    height: 150px;
+
+    display: block;
+
+    object-fit: cover;
+
+    background: #000;
+
+    border-radius: 12px;
+
+    border: 2px solid #dcfce7;
+
+    cursor: pointer;
+}
+
+/* Hover = enlarge video */
+
+.review-video-wrapper:hover {
+    z-index: 99999;
+
+    transform: scale(1.7);
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.30);
+}
+
+/* Keep controls usable */
+
+.review-video-wrapper:hover video {
+    cursor: pointer;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+
+    .review-video-wrapper {
+        width: 220px;
+    }
+
+    .review-video-wrapper:hover {
+        transform: scale(1.25);
+    }
+
+}
+</style>
+
+
+<body>
+
+{% include 'components/sidebar.html' %}
+
+
+<!-- Main -->
+
+<div class="main">
+
+
+    <!-- =====================================================
+         TOP BAR
+    ====================================================== -->
+
+    <div class="topbar">
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search..."
+                onkeyup="searchContent()"
+            >
+
+        </div>
+
+
+        <div class="profile">
+
+            <img
+                src="https://i.pravatar.cc/150?img=5"
+                alt="Profile"
+            >
+
+            <h1>
+                Welcome, {{ user[1] }} 👋
+            </h1>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         STATS
+    ====================================================== -->
+
+    <div class="stats">
+
+
+        <!-- BMI -->
+
+        <div class="card">
+
+            <h4>BMI</h4>
+
+            <h2>
+                {{ "%.1f"|format(bmi|float) }}
+            </h2>
+
+            <p class="metric-status">
+
+                {% if bmi < 18.5 %}
+                    Underweight
+                {% elif bmi < 25 %}
+                    Healthy
+                {% elif bmi < 30 %}
+                    Overweight
+                {% else %}
+                    Obese
+                {% endif %}
+
+            </p>
+
+        </div>
+
+
+        <!-- CALORIES -->
+
+        <div class="card">
+
+            <h4>Calories</h4>
+
+            <h2>
+                {{ calories if calories is not none else '0' }}
+            </h2>
+
+        </div>
+
+
+        <!-- PROTEIN -->
+
+        <div class="card">
+
+            <h4>Protein</h4>
+
+            <h2>
+                {{ protein if protein is not none else '0' }}g
+            </h2>
+
+        </div>
+
+
+        <!-- WATER -->
+
+        <div class="card">
+
+            <h4>Water Intake</h4>
+
+            <h2>
+                {{ water if water is not none else '0' }}L
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= ACTIVE PLAN ================= -->
+
+    <div class="active-plan-card">
+
+        <div class="active-plan-header">
+
+            <div>
+
+                <span class="plan-icon">💎</span>
+
+                <div class="plan-title">
+
+                    <span>Current Active Plan</span>
+
+                    <small>Your subscription</small>
+
+                </div>
+
+            </div>
+
+
+            <span class="plan-status">
+
+                <span class="status-dot"></span>
+
+                Active
+
+            </span>
+
+        </div>
+
+
+        <div class="plan-name">
+
+            {{ current_subscription[2] if current_subscription else 'No Active Plan' }}
+
+        </div>
+
+
+        {% if current_subscription %}
+
+        <div class="plan-details">
+
+
+            <div class="plan-detail">
+
+                <span class="detail-label">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    Started
+
+                </span>
+
+                <strong>
+
+                    {{ current_subscription[4] }}
+
+                </strong>
+
+            </div>
+
+
+            <div class="plan-detail">
+
+                <span class="detail-label">
+
+                    <i class="fa-regular fa-calendar-check"></i>
+
+                    Valid Until
+
+                </span>
+
+                <strong>
+
+                    {{ current_subscription[5] }}
+
+                </strong>
+
+            </div>
+
+
+            <div class="plan-detail highlight">
+
+                <span class="detail-label">
+
+                    <i class="fa-regular fa-clock"></i>
+
+                    Remaining
+
+                </span>
+
+                <strong>
+
+                    {% if remaining_days is none %}
+
+                        Unlimited
+
+                    {% else %}
+
+                        {{ remaining_days }} days
+
+                    {% endif %}
+
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        {% else %}
+
+        <div class="no-plan-message">
+
+            You don't currently have an active subscription.
+
+        </div>
+
+
+        <a
+            href="{{ url_for('plans') }}"
+            class="choose-plan-btn"
+        >
+
+            View Plans
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =====================================================
+         DAILY MEAL VERIFICATION REMINDER
+    ====================================================== -->
+
+    {% if today_verification_pending %}
+
+    <div class="meal-reminder">
+
+        <span class="meal-reminder-dot one"></span>
+
+        <span class="meal-reminder-dot two"></span>
+
+
+        <div class="meal-reminder-content">
+
+
+            <!-- Animated Cartoon -->
+
+            <div class="meal-reminder-cartoon">
+
+                <i class="fa-solid fa-bell meal-reminder-bell"></i>
+
+                <div class="meal-cartoon-face"></div>
+
+                <div class="meal-alert-symbol">
+                    !
+                </div>
+
+            </div>
+
+
+            <!-- Reminder Message -->
+
+            <div class="meal-reminder-text">
+
+                <h3 class="meal-reminder-title">
+
+                    🚨 Hey! Your Meal Check Is Waiting!
+
+                </h3>
+
+
+                <p class="meal-reminder-message">
+
+                    Oops! Looks like today's meal verification
+                    is still waiting for you. 😅
+
+                    Your meals are probably wondering,
+
+                    <strong>
+                        "Did we pass the test today?"
+                    </strong>
+
+                </p>
+
+
+                <div class="meal-reminder-subtext">
+
+                    Complete today's quick verification
+                    and keep your progress streak going! 🔥
+
+                </div>
+
+            </div>
+
+
+            <!-- Verification Button -->
+
+            <a
+                href="/progress/verification"
+                class="meal-reminder-button"
+            >
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                Complete Today's Check
+
+            </a>
+
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         MEAL + WATER
+    ====================================================== -->
+
+    <div class="meal-section">
+
+
+        <!-- =================================================
+             TODAY'S MEAL PLAN
+        ================================================== -->
+
+        <div class="meal-card">
+
+
+            <img
+                src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c"
+                alt="Healthy meal"
+            >
+
+
+            <div class="meal-content">
+
+
+                <h2>
+
+                    Today's Meal Plan
+
+                </h2>
+
+
+                <br>
+
+
+                {% if today_meals %}
+
+
+                    {% for meal in today_meals %}
+
+
+                        <p>
+
+
+                            {% if meal.meal_type == 'Breakfast' %}
+
+                                🥣
+
+                            {% elif meal.meal_type == 'Lunch' %}
+
+                                🍛
+
+                            {% elif meal.meal_type == 'Snack' %}
+
+                                🍎
+
+                            {% elif meal.meal_type == 'Dinner' %}
+
+                                🥗
+
+                            {% else %}
+
+                                🍽️
+
+                            {% endif %}
+
+
+                            <strong>
+
+                                {{ meal.meal_type }}
+
+                            </strong>
+
+
+                            :
+
+
+                            {{ meal.food_name }}
+
+
+                            {% if meal.serving_grams %}
+
+                                ({{ meal.serving_grams|round(0)|int }}g)
+
+                            {% endif %}
+
+
+                        </p>
+
+
+                    {% endfor %}
+
+
+                {% else %}
+
+
+                    <p>
+
+                        🥣 Breakfast : No meal planned
+
+                    </p>
+
+
+                    <p>
+
+                        🍛 Lunch : No meal planned
+
+                    </p>
+
+
+                    <p>
+
+                        🍎 Snack : No meal planned
+
+                    </p>
+
+
+                    <p>
+
+                        🥗 Dinner : No meal planned
+
+                    </p>
+
+
+                {% endif %}
+
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             WATER TRACKER
+        ================================================== -->
+
+        <div class="water-card">
+
+            <h3>Water Tracker</h3>
+
+            <br>
+
+            <div class="circle">
+
+                {{ water_percentage }}%
+
+            </div>
+
+            <br>
+
+            <p>
+
+                Consumed :
+
+                {{ "%.1f"|format(water_consumed) }}
+
+                Liters
+
+                <br>
+
+                Goal :
+
+                {{ "%.1f"|format(water) }}
+
+                Liters
+
+            </p>
+
+
+            <!-- Water Buttons -->
+
+            <div class="water-buttons">
+
+
+                <form
+                    action="{{ url_for('add_water') }}"
+                    method="POST"
+                >
+
+                    <input
+                        type="hidden"
+                        name="amount"
+                        value="0.25"
+                    >
+
+                    <button type="submit">
+
+                        +250 ml
+
+                    </button>
+
+                </form>
+
+
+                <form
+                    action="{{ url_for('add_water') }}"
+                    method="POST"
+                >
+
+                    <input
+                        type="hidden"
+                        name="amount"
+                        value="0.50"
+                    >
+
+                    <button type="submit">
+
+                        +500 ml
+
+                    </button>
+
+                </form>
+
+
+                <form
+                    action="{{ url_for('add_water') }}"
+                    method="POST"
+                >
+
+                    <input
+                        type="hidden"
+                        name="amount"
+                        value="1.00"
+                    >
+
+                    <button type="submit">
+
+                        +1 L
+
+                    </button>
+
+                </form>
+
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =====================================================
+         AI RECOMMENDATION
+    ====================================================== -->
+
+    <div class="ai-box">
+
+
+        <h3>
+
+            🤖 AI Recommendation
+
+        </h3>
+
+
+        <ul>
+
+
+            {% if recommendations %}
+
+
+                {% for recommendation in recommendations %}
+
+                    <li>
+
+                        {{ recommendation }}
+
+                    </li>
+
+                {% endfor %}
+
+
+            {% else %}
+
+
+                <li>
+
+                    Follow your personalized meal plan regularly.
+
+                </li>
+
+
+                <li>
+
+                    Stay within your recommended daily calorie target.
+
+                </li>
+
+
+                <li>
+
+                    Make sure you meet your daily protein requirement.
+
+                </li>
+
+
+                <li>
+
+                    Drink enough water throughout the day.
+
+                </li>
+
+
+            {% endif %}
+
+
+        </ul>
+
+
+    </div>
+
+
+    <!-- =====================================================
+         APPROVED USER REVIEWS
+    ====================================================== -->
+
+    {% if approved_reviews %}
+
+    <div class="reviews-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+
+                    <i class="fas fa-star"></i>
+
+                    What Our Users Say
+
+                </h2>
+
+                <p>
+                    Real experiences shared by our users
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="reviews-grid">
+
+            {% for review in approved_reviews %}
+
+            <div class="review-card">
+
+
+                <!-- Rating -->
+
+                <div class="review-rating">
+
+                    {% for i in range(1, 6) %}
+
+                        {% if i <= review.rating|int %}
+
+                            <i class="fas fa-star"></i>
+
+                        {% else %}
+
+                            <i class="far fa-star"></i>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- Review Message -->
+
+                <div class="review-message">
+
+                    <i class="fas fa-quote-left quote-icon"></i>
+
+                    <p>
+
+                        {{ review.message }}
+
+                    </p>
+
+                </div>
+
+
+                <!-- Review Details -->
+
+                <div class="review-details">
+
+
+                    {% if review.goal %}
+
+                        <span class="review-detail-tag">
+
+                            <i class="fa-solid fa-bullseye"></i>
+
+                            {{ review.goal }}
+
+                        </span>
+
+                    {% endif %}
+
+
+                    {% if review.diet %}
+
+                        <span class="review-detail-tag">
+
+                            <i class="fa-solid fa-leaf"></i>
+
+                            {{ review.diet }}
+
+                        </span>
+
+                    {% endif %}
+
+
+                    {% if review.cuisine %}
+
+                        <span class="review-detail-tag">
+
+                            <i class="fa-solid fa-utensils"></i>
+
+                            {{ review.cuisine }}
+
+                        </span>
+
+                    {% endif %}
+
+
+                </div>
+
+
+                <!-- User Information -->
+
+                <div class="review-user">
+
+
+                    <!-- Profile Image -->
+
+                    <div class="review-avatar">
+
+                        {% if review.image %}
+
+                            <img
+                                src="{{ url_for(
+                                    'static',
+                                    filename='uploads/plan_reviews/' ~ review.image
+                                ) }}"
+                                alt="{{ review.name }}"
+                                loading="lazy"
+                            >
+
+
+                            <!-- Large Image Preview -->
+
+                            <div class="review-avatar-preview">
+
+                                <img
+                                    src="{{ url_for(
+                                        'static',
+                                        filename='uploads/plan_reviews/' ~ review.image
+                                    ) }}"
+                                    alt="{{ review.name }}"
+                                >
+
+                            </div>
+
+                        {% else %}
+
+                            <div
+                                style="
+                                    width:100%;
+                                    height:100%;
+                                    display:flex;
+                                    align-items:center;
+                                    justify-content:center;
+                                    color:#16a34a;
+                                    font-size:18px;
+                                    font-weight:700;
+                                "
+                            >
+
+                                {{ review.name[0]|upper }}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+<!-- =========================================================
+     PROGRESS VIDEO
+     ========================================================= -->
+
+{% if review.video %}
+
+<div class="review-video-wrapper">
+
+    <video
+        controls
+        preload="metadata"
+        playsinline
+    >
+
+        <source
+            src="{{ url_for(
+                'static',
+                filename='uploads/plan_reviews/' ~ review.video
+            ) }}"
+        >
+
+        Your browser does not support the video element.
+
+    </video>
+
+</div>
+
+{% endif %}
+                    <div class="review-user-info">
+
+
+                        <strong>
+
+                            {{ review.name }}
+
+                        </strong>
+
+
+                        {% if review.email %}
+
+                            <span class="review-email">
+
+                                <i class="fa-solid fa-envelope"></i>
+
+                                {{ review.email }}
+
+                            </span>
+
+                        {% endif %}
+
+
+                        {% if review.age %}
+
+                            <span class="review-age">
+
+                                <i class="fa-solid fa-user-clock"></i>
+
+                                Age: {{ review.age }}
+
+                            </span>
+
+                        {% endif %}
+
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- Duration -->
+
+                {% if review.duration %}
+
+                    <div class="review-duration">
+
+                        <i class="fa-solid fa-clock"></i>
+
+                        Followed plan:
+
+                        {{ review.duration }}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- Review Date -->
+
+                {% if review.created_at %}
+
+                    <div class="review-date">
+
+                        <i class="fa-regular fa-calendar"></i>
+
+                        Reviewed:
+
+                        {{ review.created_at.strftime('%d %b %Y') }}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- Verified -->
+
+                <div class="review-verified">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Verified Review
+
+                </div>
+
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         WEIGHT PROGRESS ANALYTICS
+    ====================================================== -->
+
+    <div class="chart">
+
+
+        <h3>
+
+            Weight Progress Analytics
+
+        </h3>
+
+
+        {% if weight_dates and weight_values %}
+
+
+            <canvas
+                id="weightChart"
+                height="120"
+            ></canvas>
+
+
+        {% else %}
+
+
+            <div class="graph">
+
+                <p
+                    style="
+                        text-align:center;
+                        padding-top:80px;
+                        color:#888;
+                    "
+                >
+
+                    No weight progress data available yet.
+
+                </p>
+
+            </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =====================================================
+     SEARCH SCRIPT
+====================================================== -->
+
+<script>
+
+function searchContent() {
+
+    const input =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+
+    const main =
+        document.querySelector(".main");
+
+
+    const elements =
+        main.querySelectorAll(
+            "h1, h2, h3, h4, p, li"
+        );
+
+
+    elements.forEach(function(element) {
+
+        const text =
+            element.textContent.toLowerCase();
+
+
+        if (
+            input === "" ||
+            text.includes(input)
+        ) {
+
+            element.style.display = "";
+
+        }
+
+        else {
+
+            element.style.display = "none";
+
+        }
+
+    });
+
+}
+
+</script>
+
+
+<!-- =====================================================
+     WEIGHT CHART
+====================================================== -->
+
+{% if weight_dates and weight_values %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const weightDates =
+    {{ weight_dates | tojson }};
+
+
+const weightValues =
+    {{ weight_values | tojson }};
+
+
+const ctx =
+    document
+    .getElementById("weightChart")
+    .getContext("2d");
+
+
+new Chart(ctx, {
+
+    type: "line",
+
+    data: {
+
+        labels: weightDates,
+
+        datasets: [
+
+            {
+
+                label: "Weight (kg)",
+
+                data: weightValues,
+
+                borderWidth: 2,
+
+                tension: 0.3,
+
+                fill: false,
+
+                pointRadius: 4
+
+            }
+
+        ]
+
+    },
+
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                display: true
+
+            }
+
+        },
+
+
+        scales: {
+
+            y: {
+
+                title: {
+
+                    display: true,
+
+                    text: "Weight (kg)"
+
+                }
+
+            },
+
+
+            x: {
+
+                title: {
+
+                    display: true,
+
+                    text: "Date"
+
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+{% endif %}
+
+
+<!-- =====================================================
+     AI CHATBOT FLOATING BUTTON
+====================================================== -->
+
+<button
+    type="button"
+    class="ai-chatbot-button"
+    id="aiChatbotButton"
+    aria-label="Open AI Diet Assistant"
+    title="AI Diet Assistant"
+>
+
+    <i class="fa-solid fa-robot"></i>
+
+</button>
+
+
+<!-- =====================================================
+     AI CHATBOT WINDOW
+====================================================== -->
+
+<div
+    class="ai-chatbot-window"
+    id="aiChatbotWindow"
+>
+
+
+    <!-- Header -->
+
+    <div class="ai-chatbot-header">
+
+
+        <div class="ai-chatbot-header-left">
+
+
+            <div class="ai-chatbot-header-icon">
+
+                <i class="fa-solid fa-robot"></i>
+
+            </div>
+
+
+            <div class="ai-chatbot-header-text">
+
+                <strong>
+                    AI Diet Assistant
+                </strong>
+
+                <span>
+                    Personalized nutrition support
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+        <button
+            type="button"
+            class="ai-chatbot-close"
+            id="aiChatbotClose"
+            aria-label="Close chatbot"
+        >
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+
+    </div>
+
+
+    <!-- Messages -->
+
+    <div
+        class="ai-chatbot-messages"
+        id="aiChatbotMessages"
+    >
+
+
+        <div class="ai-chat-message bot">
+
+            <div class="ai-chat-bubble">
+
+                Hello {{ user[1] }}! 👋
+
+                <br>
+                <br>
+
+                I'm your AI Diet Assistant.
+                You can ask me questions about
+                your diet, meals, nutrition,
+                calories, protein, water intake,
+                and more.
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- Input -->
+
+    <div class="ai-chatbot-input-area">
+
+
+        <input
+            type="text"
+            id="aiChatbotInput"
+            class="ai-chatbot-input"
+            placeholder="Ask about your diet..."
+            autocomplete="off"
+        >
+
+
+        <button
+            type="button"
+            id="aiChatbotSend"
+            class="ai-chatbot-send"
+            aria-label="Send message"
+        >
+
+            <i class="fa-solid fa-paper-plane"></i>
+
+        </button>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =====================================================
+     AI CHATBOT SCRIPT
+====================================================== -->
+
+<script>
+
+/* =========================================================
+   AI CHATBOT
+   ========================================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    /* =====================================================
+       GET ELEMENTS
+       ===================================================== */
+
+    const aiChatbotButton =
+        document.getElementById("aiChatbotButton");
+
+
+    const aiChatbotWindow =
+        document.getElementById("aiChatbotWindow");
+
+
+    const aiChatbotClose =
+        document.getElementById("aiChatbotClose");
+
+
+    const aiChatbotInput =
+        document.getElementById("aiChatbotInput");
+
+
+    const aiChatbotSend =
+        document.getElementById("aiChatbotSend");
+
+
+    /* =====================================================
+       CHECK ELEMENTS
+       ===================================================== */
+
+    if (!aiChatbotButton) {
+
+        console.error(
+            "Chatbot button not found."
+        );
+
+        return;
+    }
+
+
+    if (!aiChatbotWindow) {
+
+        console.error(
+            "Chatbot window not found."
+        );
+
+        return;
+    }
+
+
+    if (!aiChatbotInput) {
+
+        console.error(
+            "Chatbot input not found."
+        );
+
+        return;
+    }
+
+
+    /* =====================================================
+       OPEN CHATBOT
+       ===================================================== */
+
+    aiChatbotButton.addEventListener(
+        "click",
+        function () {
+
+            console.log(
+                "CHATBOT BUTTON CLICKED"
+            );
+
+
+            aiChatbotWindow.style.display =
+                "flex";
+
+
+            aiChatbotInput.focus();
+
+        }
+    );
+
+
+    /* =====================================================
+       CLOSE CHATBOT
+       ===================================================== */
+
+    if (aiChatbotClose) {
+
+        aiChatbotClose.addEventListener(
+            "click",
+            function () {
+
+                aiChatbotWindow.style.display =
+                    "none";
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       SEND BUTTON
+       ===================================================== */
+
+    if (aiChatbotSend) {
+
+        aiChatbotSend.addEventListener(
+            "click",
+            function () {
+
+                sendChatbotMessage();
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       ENTER KEY
+       ===================================================== */
+
+    aiChatbotInput.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (event.key === "Enter") {
+
+                event.preventDefault();
+
+                sendChatbotMessage();
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       SEND MESSAGE
+       ===================================================== */
+
+    function sendChatbotMessage() {
+
+
+        /* =================================================
+           GET MESSAGE
+           ================================================= */
+
+        const message =
+            aiChatbotInput.value.trim();
+
+
+        if (message === "") {
+
+            return;
+
+        }
+
+
+        /* =================================================
+           GET MESSAGE CONTAINER
+           ================================================= */
+
+        const messagesContainer =
+            document.getElementById(
+                "aiChatbotMessages"
+            );
+
+
+        if (!messagesContainer) {
+
+            console.error(
+                "Chatbot messages container not found."
+            );
+
+            return;
+
+        }
+
+
+        /* =================================================
+           USER MESSAGE
+           ================================================= */
+
+        const userMessage =
+            document.createElement("div");
+
+
+        userMessage.className =
+            "ai-chat-message user";
+
+
+        const userBubble =
+            document.createElement("div");
+
+
+        userBubble.className =
+            "ai-chat-bubble";
+
+
+        userBubble.textContent =
+            message;
+
+
+        userMessage.appendChild(
+            userBubble
+        );
+
+
+        messagesContainer.appendChild(
+            userMessage
+        );
+
+
+        /* =================================================
+           CLEAR INPUT
+           ================================================= */
+
+        aiChatbotInput.value = "";
+
+
+        /* =================================================
+           SCROLL TO BOTTOM
+           ================================================= */
+
+        messagesContainer.scrollTop =
+            messagesContainer.scrollHeight;
+
+
+        /* =================================================
+           SHOW THINKING MESSAGE
+           ================================================= */
+
+        const thinkingMessage =
+            document.createElement("div");
+
+
+        thinkingMessage.className =
+            "ai-chat-message bot";
+
+
+        thinkingMessage.id =
+            "aiThinkingMessage";
+
+
+        const thinkingBubble =
+            document.createElement("div");
+
+
+        thinkingBubble.className =
+            "ai-chat-bubble ai-thinking-bubble";
+
+
+        /* =================================================
+           THREE ANIMATED DOTS
+           ================================================= */
+
+        const dot1 =
+            document.createElement("span");
+
+
+        dot1.className =
+            "ai-thinking-dot";
+
+
+        const dot2 =
+            document.createElement("span");
+
+
+        dot2.className =
+            "ai-thinking-dot";
+
+
+        const dot3 =
+            document.createElement("span");
+
+
+        dot3.className =
+            "ai-thinking-dot";
+
+
+        thinkingBubble.appendChild(
+            dot1
+        );
+
+
+        thinkingBubble.appendChild(
+            dot2
+        );
+
+
+        thinkingBubble.appendChild(
+            dot3
+        );
+
+
+        thinkingMessage.appendChild(
+            thinkingBubble
+        );
+
+
+        messagesContainer.appendChild(
+            thinkingMessage
+        );
+
+
+        /* =================================================
+           SCROLL TO THINKING MESSAGE
+           ================================================= */
+
+        messagesContainer.scrollTop =
+            messagesContainer.scrollHeight;
+
+
+        /* =================================================
+           SEND TO FLASK
+           ================================================= */
+
+        fetch("/chatbot", {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type":
+                    "application/json"
+
+            },
+
+            body: JSON.stringify({
+
+                message: message
+
+            })
+
+        })
+
+
+        /* =================================================
+           GET SERVER RESPONSE
+           ================================================= */
+
+        .then(response => {
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Server returned an error."
+                );
+
+            }
+
+            return response.json();
+
+        })
+
+
+        /* =================================================
+           PROCESS RESPONSE
+           ================================================= */
+
+        .then(data => {
+
+
+            /* =============================================
+               KEEP THINKING ANIMATION
+               ============================================= */
+
+            setTimeout(
+                function () {
+
+
+                    /* =====================================
+                       REMOVE THINKING MESSAGE
+                       ===================================== */
+
+                    const thinking =
+                        document.getElementById(
+                            "aiThinkingMessage"
+                        );
+
+
+                    if (thinking) {
+
+                        thinking.remove();
+
+                    }
+
+
+                    /* =====================================
+                       CREATE BOT MESSAGE
+                       ===================================== */
+
+                    const botMessage =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    botMessage.className =
+                        "ai-chat-message bot";
+
+
+                    const botBubble =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    botBubble.className =
+                        "ai-chat-bubble";
+
+
+                    /* =====================================
+                       SUCCESS RESPONSE
+                       ===================================== */
+
+                    if (data.success) {
+
+                        botBubble.textContent =
+                            data.reply;
+
+                    }
+
+
+                    /* =====================================
+                       SERVER ERROR RESPONSE
+                       ===================================== */
+
+                    else {
+
+                        botBubble.textContent =
+                            data.message ||
+                            "Sorry, I could not process your question.";
+
+                    }
+
+
+                    /* =====================================
+                       ADD BOT MESSAGE
+                       ===================================== */
+
+                    botMessage.appendChild(
+                        botBubble
+                    );
+
+
+                    messagesContainer.appendChild(
+                        botMessage
+                    );
+
+
+                    /* =====================================
+                       SCROLL TO ANSWER
+                       ===================================== */
+
+                    messagesContainer.scrollTop =
+                        messagesContainer.scrollHeight;
+
+
+                },
+                2200
+            );
+
+        })
+
+
+        /* =================================================
+           CATCH ERROR
+           ================================================= */
+
+        .catch(error => {
+
+
+            console.error(
+                "CHATBOT ERROR:",
+                error
+            );
+
+
+            /* =============================================
+               REMOVE THINKING MESSAGE
+               ============================================= */
+
+            const thinking =
+                document.getElementById(
+                    "aiThinkingMessage"
+                );
+
+
+            if (thinking) {
+
+                thinking.remove();
+
+            }
+
+
+            /* =============================================
+               CREATE ERROR MESSAGE
+               ============================================= */
+
+            const errorMessage =
+                document.createElement(
+                    "div"
+                );
+
+
+            errorMessage.className =
+                "ai-chat-message bot";
+
+
+            const errorBubble =
+                document.createElement(
+                    "div"
+                );
+
+
+            errorBubble.className =
+                "ai-chat-bubble";
+
+
+            errorBubble.textContent =
+                "Sorry, something went wrong. Please try again.";
+
+
+            errorMessage.appendChild(
+                errorBubble
+            );
+
+
+            messagesContainer.appendChild(
+                errorMessage
+            );
+
+
+            /* =============================================
+               SCROLL TO ERROR
+               ============================================= */
+
+            messagesContainer.scrollTop =
+                messagesContainer.scrollHeight;
+
+
+        });
+
+
+    }
+
+
+});
+
+</script>
+
+</body>
+
+</html>
